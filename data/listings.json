@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795915945038,
+ "updatedAt": 1795916090734,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -68,6 +68,49 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx162iwnnqxt7",
+   "categories": [
+    "cmww9nm94"
+   ],
+   "category": "cmww9nm94",
+   "style": null,
+   "quality": "unique",
+   "name": "泰坦的復仇",
+   "base": "",
+   "lines": [
+    "尚未鑑定"
+   ],
+   "props": {},
+   "cls": null,
+   "sockets": 0,
+   "unid": true,
+   "reqLevel": 42,
+   "ilvl": null,
+   "eth": true,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 28,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 2,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1795916088887,
+   "status": "active",
+   "image": "images/mx162iwnnqxt7.jpg"
+  },
   {
    "id": "mx15zeesvx6sr",
    "categories": [
