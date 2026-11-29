@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795926630756,
+ "updatedAt": 1795926690021,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -76,6 +76,63 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx1cdp8k2bgde",
+   "categories": [
+    "ring"
+   ],
+   "category": "ring",
+   "style": "ring2",
+   "quality": "rare",
+   "name": "戒指",
+   "base": "",
+   "lines": [
+    "+10% 施法速度",
+    "冰寒抗性 +11%",
+    "電擊抗性 +11%",
+    "火焰抗性 +32%",
+    "毒素抗性 +11%",
+    "+1 擊殺法力恢復",
+    "尋獲魔法物品機率提高(MF] 6%",
+    "等級 4 淬壽比首 (11/30 次)"
+   ],
+   "props": {
+    "fcr": 10,
+    "coldRes": 11,
+    "lightRes": 11,
+    "fireRes": 32,
+    "poisRes": 11,
+    "mf": 6
+   },
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 48,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 2
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1795926688004,
+   "status": "active",
+   "image": "images/mx1cdp8k2bgde.jpg"
+  },
   {
    "id": "mx1ccf3gxnfqr",
    "categories": [
