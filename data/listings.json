@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795915571713,
+ "updatedAt": 1795915818858,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -76,7 +76,7 @@
    "category": "cmww9tf4b",
    "style": null,
    "quality": "normal",
-   "name": "征戰權杖",
+   "name": "特等的征戰權杖",
    "base": "征戰權杖",
    "lines": [
     "+2 準確率",
@@ -86,7 +86,7 @@
    ],
    "props": {
     "ar": 2,
-    "treeSkills": 5,
+    "oneSkill": 3,
     "sockets": 5
    },
    "cls": "聖騎士",
@@ -116,7 +116,8 @@
    "note": "",
    "createdAt": 1795915569814,
    "status": "active",
-   "image": "images/mx15redycylk0.jpg"
+   "image": "images/mx15redycylk0.jpg",
+   "updatedAt": 1795915818856
   },
   {
    "id": "mx15g46rtn9lc",
