@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795916880912,
+ "updatedAt": 1795916914695,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -72,6 +72,58 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx16k6lt5t856",
+   "categories": [
+    "ring",
+    "cmww9nm94"
+   ],
+   "category": "ring",
+   "style": "ring5",
+   "quality": "unique",
+   "name": "蛋白石脈",
+   "base": "戒指",
+   "lines": [
+    "攻擊時有 2% 機率施展等級 15 烈焰湧浪",
+    "+10% 施法速度",
+    "+5% 冰寒技能傷害",
+    "所有抗性 +6",
+    "+3 擊殺生命恢復",
+    "+1 擊殺法力恢復"
+   ],
+   "props": {
+    "fcr": 10,
+    "allRes": 6
+   },
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 50,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 2
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1795916912753,
+   "status": "active",
+   "image": "images/mx16k6lt5t856.jpg"
+  },
   {
    "id": "mx16jfyfuvyzc",
    "categories": [
