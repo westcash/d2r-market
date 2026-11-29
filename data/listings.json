@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795918443987,
+ "updatedAt": 1795918558065,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -76,6 +76,49 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx17jg3jzuquv",
+   "categories": [
+    "cmx17gn7d"
+   ],
+   "category": "cmx17gn7d",
+   "style": null,
+   "quality": "normal",
+   "name": "東方的世界之石碎片",
+   "base": "",
+   "lines": [
+    "無"
+   ],
+   "props": {},
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": null,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 24,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 99,
+   "lot": true,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1795918558015,
+   "status": "active",
+   "image": null
+  },
   {
    "id": "mx17h02rguj7p",
    "categories": [
