@@ -406,6 +406,15 @@ img.cav{border-color:var(--gold)}
 .tooltip .unid,.tt .unid{color:#e05050}
 .fld .chkline+.chkline{margin-top:-8px}
 .chkline{display:flex;align-items:center;gap:6px;height:34px;cursor:pointer;white-space:nowrap}.chkline input{width:auto;margin:0}
+.cols>*{min-width:0}
+.dstyle img{max-width:100%;height:auto}
+.dprice .dp-v{overflow-wrap:anywhere}
+.dprice{max-width:100%;box-sizing:border-box}
+@keyframes swl{from{transform:translateX(40px);opacity:.3}to{transform:none;opacity:1}}
+@keyframes swr{from{transform:translateX(-40px);opacity:.3}to{transform:none;opacity:1}}
+.modal.sw-l{animation:swl .22s ease-out}.modal.sw-r{animation:swr .22s ease-out}
+.swipehint{display:none}
+@media (hover:none) and (pointer:coarse){.swipehint{display:block;text-align:center;font-size:12px;color:var(--muted);padding:4px 0 0}}
 </style>
 </head>
 <body>
@@ -2572,12 +2581,27 @@ function openDetail(id){ if(rangeEditId!==id) rangeEditId=null; if(openDetailId!
 new MutationObserver(()=>{ if(!$('#ovDetail').classList.contains('on')) openDetailId=null; }).observe($('#ovDetail'), {attributes:true, attributeFilter:['class']});
 // previous / next item in the list as it is shown in the shop (same filters and sort)
 function detailNav(){ const list=sortList(applyFilters(Store.listings)); return {list, i:list.findIndex(x=>x.id===openDetailId)}; }
-function stepDetail(d){ const {list,i}=detailNav(); if(i<0) return; const n=list[i+d]; if(n){ openDetail(n.id); $('#dBody').scrollTop=0; } }
+function stepDetail(d){ const {list,i}=detailNav(); if(i<0) return; const n=list[i+d]; if(n){ openDetail(n.id); $('#dBody').scrollTop=0; const m=document.querySelector('#ovDetail .modal'); if(m){ m.scrollTop=0; m.classList.remove('sw-l','sw-r'); void m.offsetWidth; m.classList.add(d>0?'sw-l':'sw-r'); } } return !!n; }
+// phones: swipe left = next item, swipe right = previous item
+{ let t0=null;
+  const ov=$('#ovDetail');
+  ov.addEventListener('touchstart', e=>{
+    if(e.touches.length!==1 || e.target.closest('input,textarea,select,.tblwrap,table,.cropov')) { t0=null; return; }
+    const t=e.touches[0]; t0={x:t.clientX, y:t.clientY, at:Date.now()};
+  }, {passive:true});
+  ov.addEventListener('touchend', e=>{
+    if(!t0) return; const t=e.changedTouches[0], dx=t.clientX-t0.x, dy=t.clientY-t0.y, dt=Date.now()-t0.at; t0=null;
+    if(Math.abs(dx)<60 || Math.abs(dx)<Math.abs(dy)*1.6 || dt>800) return;
+    if(window.getSelection && String(window.getSelection())) return;   // was selecting text
+    if(!stepDetail(dx<0?1:-1)) toast(dx<0?'已經是最後一件':'已經是第一件');
+  }, {passive:true});
+}
 function renderDetail(){
   const l = Store.listings.find(x=>x.id===openDetailId);
   if(!l){ closeOv('ovDetail'); return; }
   { const {list,i}=detailNav();
     $('#dNav').innerHTML = i<0 ? '' : `<button class="btn sm" id="dPrev" ${i>0?'':'disabled'} title="上一件（←）">◀ 上一件</button><span class="muted">${i+1} / ${list.length}</span><button class="btn sm" id="dNext" ${i<list.length-1?'':'disabled'} title="下一件（→）">下一件 ▶</button>`;
+    if(i>=0 && !$('#dSwipeHint')){ const h=document.createElement('div'); h.id='dSwipeHint'; h.className='swipehint'; h.textContent='← 左右滑動切換上一件 / 下一件 →'; $('#dBody').before(h); }
     const p=$('#dPrev'), n=$('#dNext'); if(p) p.onclick=()=>stepDetail(-1); if(n) n.onclick=()=>stepDetail(1); }
   const st=status(l);
   $('#dTitle').innerHTML = `<span class="q-${esc(l.quality)}">${esc(l.name)}</span> <span class="muted">· ${esc(catLabels(l))} · ${esc(QUAL_LABEL[l.quality]||'')}</span>`;
