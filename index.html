@@ -303,9 +303,13 @@ body.pip{margin:0;background:var(--panel);overflow:auto}
 .q-runeword{color:var(--unique)} .chip.q-runeword.on{color:var(--unique)}
 .cropov{position:fixed;inset:0;z-index:9999;background:#050403;display:flex;flex-direction:column}
 .cropbar{display:flex;align-items:center;gap:8px;padding:8px 12px;color:var(--gold2);font-size:14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.cropbody{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:8px}
+.cropbody{flex:1;display:flex;overflow:auto;padding:12px;min-height:0}
+.cropbody .cropstage{margin:auto;flex:0 0 auto}
+.czoom{display:flex;align-items:center;gap:4px;margin-right:8px}.czoom b{min-width:46px;text-align:center;font-weight:normal;font-size:13px}
+.crophelp{padding:4px 12px 6px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+.cropsel .ch{position:absolute;width:9px;height:9px;background:var(--gold2);border:1px solid #000}.cropsel .nw{left:-5px;top:-5px}.cropsel .ne{right:-5px;top:-5px}.cropsel .sw{left:-5px;bottom:-5px}.cropsel .se{right:-5px;bottom:-5px}
 .cropstage{position:relative;display:inline-block;cursor:crosshair;touch-action:none;user-select:none;line-height:0;outline:1px solid var(--line)}
-.cropstage img{display:block;max-width:calc(100vw - 16px);max-height:calc(100vh - 70px);pointer-events:none}
+.cropstage img{display:block;pointer-events:none;image-rendering:auto}
 .cropsel{position:absolute;border:2px solid var(--gold2);box-shadow:0 0 0 9999px #0008;pointer-events:none}
 .cropstage{overflow:hidden}
 .sform{border:1px solid var(--line);border-radius:3px;padding:6px 8px 8px;background:#0b0906}
@@ -662,7 +666,7 @@ img.cav{border-color:var(--gold)}
       <div class="tooltip tt" id="ePreview"></div>
       <div class="pchips" id="eChips"></div>
       <img id="eImg" class="shot" alt="" style="display:none">
-      <div class="row" style="margin-top:8px"><button class="btn sm" id="eRmImg" style="flex:0 0 auto;white-space:nowrap;display:none">移除截圖</button></div>
+      <div class="row" style="margin-top:8px;gap:6px;justify-content:flex-start"><button class="btn sm" id="eCrop" style="flex:0 0 auto;white-space:nowrap;display:none">✂ 重新框選截圖範圍</button><button class="btn sm" id="eRmImg" style="flex:0 0 auto;white-space:nowrap;display:none">移除截圖</button></div>
       <details style="margin-top:10px" id="eRawWrap"><summary class="muted" style="cursor:pointer">辨識原始文字</summary><pre id="eRaw" class="muted" style="white-space:pre-wrap;font-size:12px"></pre></details>
     </div>
   </div>
@@ -734,7 +738,7 @@ img.cav{border-color:var(--gold)}
       <div class="muted rvImgLbl" style="margin-bottom:6px">擷取的圖片</div>
       <img id="rvImg" class="shot" alt="" style="margin-top:0">
       <div id="rvCrop" class="cropwrap" style="display:none"></div>
-      <button type="button" class="btn sm" id="rvCropBtn" style="display:none;margin-top:6px">✂ 方塊沒擷取完整？重新框選</button>
+      <button type="button" class="btn sm" id="rvCropBtn" style="display:none;margin-top:6px">✂ 重新框選截圖範圍</button>
       <div class="muted rvTipLbl" style="margin:10px 0 6px">預覽</div>
       <div class="tooltip tt" id="rvTip"></div>
     </div>
@@ -3430,7 +3434,7 @@ async function handleFiles(files){
       draft = {lines:[], _noOcr:true};
       row.innerHTML=`<img src="${thumb}" alt=""><span style="color:#ffcc80">辨識失敗：${esc(e.message||'未知錯誤')}，請手動填寫</span>`;
     }
-    draft.image = thumb; draft._newImage = true;
+    draft.image = thumb; draft._newImage = true; draft._src = scaleCanvas(im, 3840);
     drafts.push(draft);
   }
   busy=false;
@@ -3501,9 +3505,34 @@ function preview(){
   $('#eChips').innerHTML = chips.length ? chips.join('') : '<span class="muted">尚未解析到可篩選的屬性</span>';
   $('#eImg').style.display = eImage?'block':'none'; if(eImage) $('#eImg').src=imgSrc(eImage);
   $('#eRmImg').style.display = eImage?'':'none';
+  $('#eCrop').style.display = eImage?'':'none';
 }
 $('#ovEdit').addEventListener('input', preview);
 $('#eRmImg').onclick=()=>{ eImage=null; preview(); };
+// re-draw the screenshot box: on the original upload if we still have it, otherwise on the current picture
+$('#eCrop').onclick=async()=>{
+  const d=queue[qi]||{};
+  let src=d._src, init=d._box||null;
+  if(!src){
+    try{ src=await new Promise((ok,no)=>{ const im=new Image(); im.crossOrigin='anonymous'; im.onload=()=>ok(scaleCanvas(im, 3840)); im.onerror=()=>no(new Error('讀不到截圖')); im.src=imgSrc(eImage); }); }
+    catch(e){ toast(e.message, true); return; }
+    init={x:0, y:0, w:src.width, h:src.height};
+  }
+  const b=await openCropper(document, src, init, {zoomSel:!!d._box, ok:'用這個範圍', hint:'拖曳框出要用的範圍；框好後可以拖曳方框或邊緣微調'});
+  if(!b) return;
+  const c=cropCanvas(src, b), cur=collect();
+  eImage=thumbData(c); eNewImage=true;
+  Object.assign(d, cur, {image:eImage, _newImage:true, _src:src, _box:b});
+  const again = await askConfirm('截圖範圍已更新。要用新範圍重新辨識名稱和屬性嗎？（價格、類別等其他欄位會保留）');
+  if(again){
+    $('#edMsg').textContent='重新辨識中…';
+    try{ const nd = SET.engine==='claude' ? await ocrClaude(c) : await ocrTesseract(c, m=>{ $('#edMsg').textContent=m; });
+      Object.assign(d, {name:nd.name||d.name, base:nd.base||d.base, quality:nd.quality||d.quality, lines:nd.lines&&nd.lines.length?nd.lines:d.lines, reqLevel:nd.reqLevel||d.reqLevel, _raw:nd._raw||d._raw});
+    }catch(err){ toast('重新辨識失敗：'+(err.message||err), true); }
+  }
+  d.image=eImage; d._newImage=true;
+  loadDraft();
+};
 $('#edSkip').onclick=()=>nextDraft();
 function nextDraft(){ qi++; if(qi<queue.length) loadDraft(); else closeOv('ovEdit'); }
 $('#edSave').onclick=async()=>{
@@ -4072,48 +4101,109 @@ rvEl('#rvSkip').onclick = ()=>{
   monStatus(`已略過：${(t.edit||t.draft).name||'物品'}`);
   showCurrent();
 };
-/* crop editor: drag a new box over the area around the capture, then OCR it again */
-rvEl('#rvCropBtn').onclick = ()=>{
+/* ---------- crop picker with zoom: drag a box, wheel / buttons to zoom, drag the box or its edges to adjust ---------- */
+// src: canvas or image; init: {x,y,w,h} in source pixels; works in the always-on-top window too (doc)
+function openCropper(doc, src, init, opt={}){
+  return new Promise(resolve=>{
+    const W=src.naturalWidth||src.width, H=src.naturalHeight||src.height;
+    let sel = init && init.w>0 ? {...init} : {x:0, y:0, w:0, h:0};
+    const ov=doc.createElement('div'); ov.className='cropov';
+    ov.innerHTML = `<div class="cropbar"><span>${esc(opt.hint||'拖曳框出整個素質方塊；框好後可以拖曳方框或邊緣微調')}</span><span style="flex:1"></span>
+        <span class="czoom"><button type="button" class="btn sm" data-z="out" title="縮小（−）">－</button><b data-zl>100%</b><button type="button" class="btn sm" data-z="in" title="放大（＋）">＋</button>
+        <button type="button" class="btn sm" data-z="fit" title="整張放進畫面（0）">適合畫面</button><button type="button" class="btn sm" data-z="sel" title="放大到框選範圍">看框選範圍</button></span>
+        <button type="button" class="btn sm pri" data-crop="ok">${esc(opt.ok||'重新辨識這個範圍')}（Enter）</button><button type="button" class="btn sm" data-crop="no">取消（Esc）</button></div>
+      <div class="cropbody"><div class="cropstage"><img alt=""><div class="cropsel"><i class="ch nw"></i><i class="ch ne"></i><i class="ch sw"></i><i class="ch se"></i></div></div></div>
+      <div class="crophelp">滑鼠滾輪：放大縮小　·　按住空白鍵或滑鼠右鍵拖曳：移動畫面　·　方向鍵：微調方框</div>`;
+    doc.body.appendChild(ov);
+    const body=ov.querySelector('.cropbody'), stage=ov.querySelector('.cropstage'), img=stage.querySelector('img'), box=stage.querySelector('.cropsel'), zl=ov.querySelector('[data-zl]');
+    const c0 = src.toDataURL ? src : (()=>{ const c=doc.createElement('canvas'); c.width=W; c.height=H; c.getContext('2d').drawImage(src,0,0); return c; })();
+    img.src = c0.toDataURL('image/jpeg', 0.9);
+    let fit=1, sc=1;
+    const calcFit=()=>{ fit=Math.min((body.clientWidth-24)/W, (body.clientHeight-24)/H); if(!(fit>0)) fit=1; };
+    const draw=()=>{ box.style.display=sel.w>0?'':'none'; box.style.left=sel.x*sc+'px'; box.style.top=sel.y*sc+'px'; box.style.width=sel.w*sc+'px'; box.style.height=sel.h*sc+'px'; };
+    // zoom keeping the source point under (cx,cy) where it is
+    const setScale=(ns, cx, cy)=>{
+      ns=Math.max(fit*0.5, Math.min(Math.max(8, fit*2), ns));
+      const r=stage.getBoundingClientRect(); if(cx==null){ const b=body.getBoundingClientRect(); cx=b.left+b.width/2; cy=b.top+b.height/2; }
+      const px=(cx-r.left)/sc, py=(cy-r.top)/sc;
+      sc=ns; stage.style.width=W*sc+'px'; stage.style.height=H*sc+'px'; img.style.width=W*sc+'px'; img.style.height=H*sc+'px';
+      const r2=stage.getBoundingClientRect(); body.scrollLeft += (r2.left+px*sc)-cx; body.scrollTop += (r2.top+py*sc)-cy;
+      zl.textContent=Math.round(sc*100)+'%'; draw();
+    };
+    const showSel=()=>{ if(!(sel.w>0)) return;
+      const b=body.getBoundingClientRect(); setScale(Math.min((b.width-60)/sel.w, (b.height-60)/sel.h, 6));
+      const r=stage.getBoundingClientRect(); body.scrollLeft += (r.left+(sel.x+sel.w/2)*sc)-(b.left+b.width/2); body.scrollTop += (r.top+(sel.y+sel.h/2)*sc)-(b.top+b.height/2); };
+    requestAnimationFrame(()=>{ calcFit(); setScale(fit); if(opt.zoomSel && sel.w>0) showSel(); });
+    const pt=e=>{ const r=stage.getBoundingClientRect(); return {x:Math.max(0,Math.min(W,(e.clientX-r.left)/sc)), y:Math.max(0,Math.min(H,(e.clientY-r.top)/sc))}; };
+    // what a press at p would do: new box, move it, or drag some edges
+    const modeAt=p=>{ if(!(sel.w>0)) return 'new'; const t=8/sc, L=Math.abs(p.x-sel.x)<t, R=Math.abs(p.x-sel.x-sel.w)<t, T=Math.abs(p.y-sel.y)<t, B=Math.abs(p.y-sel.y-sel.h)<t;
+      const inX=p.x>sel.x-t&&p.x<sel.x+sel.w+t, inY=p.y>sel.y-t&&p.y<sel.y+sel.h+t;
+      const m=(inY&&L?'w':'')+(inY&&R?'e':'')+(inX&&T?'n':'')+(inX&&B?'s':''); if(m) return m;
+      return (p.x>sel.x&&p.x<sel.x+sel.w&&p.y>sel.y&&p.y<sel.y+sel.h) ? 'move' : 'new'; };
+    const CUR={new:'crosshair', move:'move', w:'ew-resize', e:'ew-resize', n:'ns-resize', s:'ns-resize', wn:'nwse-resize', es:'nwse-resize', en:'nesw-resize', ws:'nesw-resize'};
+    let drag=null, space=false;
+    stage.onpointerdown=e=>{ e.preventDefault(); stage.setPointerCapture(e.pointerId);
+      if(space || e.button===1 || e.button===2){ drag={pan:true, x:e.clientX, y:e.clientY, sl:body.scrollLeft, st:body.scrollTop}; stage.style.cursor='grabbing'; return; }
+      const p=pt(e); drag={mode:modeAt(p), p, s:{...sel}}; };
+    stage.onpointermove=e=>{
+      if(!drag){ stage.style.cursor = space?'grab':CUR[modeAt(pt(e))]||'crosshair'; return; }
+      if(drag.pan){ body.scrollLeft=drag.sl-(e.clientX-drag.x); body.scrollTop=drag.st-(e.clientY-drag.y); return; }
+      const p=pt(e), s=drag.s, dx=p.x-drag.p.x, dy=p.y-drag.p.y, m=drag.mode;
+      if(m==='new') sel={x:Math.min(drag.p.x,p.x), y:Math.min(drag.p.y,p.y), w:Math.abs(p.x-drag.p.x), h:Math.abs(p.y-drag.p.y)};
+      else if(m==='move') sel={...s, x:Math.max(0,Math.min(W-s.w,s.x+dx)), y:Math.max(0,Math.min(H-s.h,s.y+dy))};
+      else { let x1=s.x, y1=s.y, x2=s.x+s.w, y2=s.y+s.h;
+        if(m.includes('w')) x1=Math.min(x2-4, s.x+dx); if(m.includes('e')) x2=Math.max(x1+4, s.x+s.w+dx);
+        if(m.includes('n')) y1=Math.min(y2-4, s.y+dy); if(m.includes('s')) y2=Math.max(y1+4, s.y+s.h+dy);
+        sel={x:Math.max(0,x1), y:Math.max(0,y1), w:Math.min(W,x2)-Math.max(0,x1), h:Math.min(H,y2)-Math.max(0,y1)}; }
+      draw(); };
+    stage.onpointerup=()=>{ drag=null; };
+    stage.oncontextmenu=e=>e.preventDefault();
+    body.addEventListener('wheel', e=>{ e.preventDefault(); setScale(sc*(e.deltaY<0?1.2:1/1.2), e.clientX, e.clientY); }, {passive:false});
+    const done=v=>{ ov.remove(); doc.removeEventListener('keydown', onKey, true); doc.removeEventListener('keyup', onUp, true); doc.defaultView.removeEventListener('resize', onRs); resolve(v); };
+    const ok=()=>{ if(sel.w<20 || sel.h<20){ toast('範圍太小，請重新框選', true); return; } done({x:Math.round(sel.x), y:Math.round(sel.y), w:Math.round(sel.w), h:Math.round(sel.h)}); };
+    const onKey=e=>{
+      if(e.target.closest && e.target.closest('input,textarea')) return;
+      if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); done(null); }
+      else if(e.key==='Enter'){ e.preventDefault(); e.stopPropagation(); ok(); }
+      else if(e.key===' '){ e.preventDefault(); space=true; stage.style.cursor='grab'; }
+      else if(e.key==='+'||e.key==='='){ e.preventDefault(); setScale(sc*1.25); }
+      else if(e.key==='-'||e.key==='_'){ e.preventDefault(); setScale(sc/1.25); }
+      else if(e.key==='0'){ e.preventDefault(); setScale(fit); }
+      else if(e.key.startsWith('Arrow') && sel.w>0){ e.preventDefault(); const d=e.shiftKey?10:1;
+        if(e.altKey){ if(e.key==='ArrowRight') sel.w+=d; if(e.key==='ArrowLeft') sel.w=Math.max(4,sel.w-d); if(e.key==='ArrowDown') sel.h+=d; if(e.key==='ArrowUp') sel.h=Math.max(4,sel.h-d); }
+        else { if(e.key==='ArrowRight') sel.x+=d; if(e.key==='ArrowLeft') sel.x-=d; if(e.key==='ArrowDown') sel.y+=d; if(e.key==='ArrowUp') sel.y-=d; }
+        sel.x=Math.max(0,Math.min(W-sel.w,sel.x)); sel.y=Math.max(0,Math.min(H-sel.h,sel.y)); draw(); }
+    };
+    const onUp=e=>{ if(e.key===' '){ space=false; stage.style.cursor=''; } };
+    const onRs=()=>{ const keep=sc===fit; calcFit(); if(keep) setScale(fit); };
+    doc.addEventListener('keydown', onKey, true); doc.addEventListener('keyup', onUp, true); doc.defaultView.addEventListener('resize', onRs);
+    ov.addEventListener('click', e=>{
+      const z=e.target.closest('[data-z]');
+      if(z){ const k=z.dataset.z; if(k==='in') setScale(sc*1.25); else if(k==='out') setScale(sc/1.25); else if(k==='fit') setScale(fit); else showSel(); return; }
+      const b=e.target.closest('[data-crop]'); if(!b) return;
+      if(b.dataset.crop==='no') done(null); else ok();
+    });
+  });
+}
+function cropCanvas(src, b){ const c=document.createElement('canvas'); c.width=b.w; c.height=b.h; c.getContext('2d').drawImage(src, b.x, b.y, b.w, b.h, 0, 0, b.w, b.h); return c; }
+/* review dialog: pick a new box on the area around the capture, then OCR it again */
+rvEl('#rvCropBtn').onclick = async()=>{
   const t=curItem(), cx=t && CROPCTX.get(t.id); if(!cx) return;
-  const doc=rvEl('#rvCropBtn').ownerDocument, W=cx.canvas.width, H=cx.canvas.height;   // works inside the always-on-top window too
-  let sel={...cx.box};
-  const ov=doc.createElement('div'); ov.className='cropov';
-  ov.innerHTML = `<div class="cropbar"><span>在畫面上拖曳，框出整個素質方塊</span><span style="flex:1"></span>
-      <button type="button" class="btn sm pri" data-crop="ok">重新辨識這個範圍</button><button type="button" class="btn sm" data-crop="no">取消（Esc）</button></div>
-    <div class="cropbody"><div class="cropstage"><img alt=""><div class="cropsel"></div></div></div>`;
-  doc.body.appendChild(ov);
-  const stage=ov.querySelector('.cropstage'), img=stage.querySelector('img'), box=stage.querySelector('.cropsel');
-  img.src=cx.canvas.toDataURL('image/jpeg', 0.85);
-  const draw=()=>{ box.style.left=(sel.x/W*100)+'%'; box.style.top=(sel.y/H*100)+'%'; box.style.width=(sel.w/W*100)+'%'; box.style.height=(sel.h/H*100)+'%'; };
-  draw();
-  let start=null;
-  const pt=e=>{ const r=stage.getBoundingClientRect(); return {x:Math.max(0,Math.min(W,(e.clientX-r.left)/r.width*W)), y:Math.max(0,Math.min(H,(e.clientY-r.top)/r.height*H))}; };
-  stage.onpointerdown=e=>{ e.preventDefault(); start=pt(e); stage.setPointerCapture(e.pointerId); };
-  stage.onpointermove=e=>{ if(!start) return; const p=pt(e); sel={x:Math.min(start.x,p.x), y:Math.min(start.y,p.y), w:Math.abs(p.x-start.x), h:Math.abs(p.y-start.y)}; draw(); };
-  stage.onpointerup=()=>{ start=null; };
-  const close=()=>{ ov.remove(); doc.removeEventListener('keydown', onKey, true); };
-  const onKey=e=>{ if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); close(); } };
-  doc.addEventListener('keydown', onKey, true);
-  ov.onclick = async e=>{
-    const b=e.target.closest('[data-crop]'); if(!b) return;
-    if(b.dataset.crop==='no'){ close(); return; }
-    if(sel.w<20 || sel.h<20){ toast('範圍太小，請重新框選', true); return; }
-    const c=document.createElement('canvas'); c.width=Math.round(sel.w); c.height=Math.round(sel.h);
-    c.getContext('2d').drawImage(cx.canvas, sel.x, sel.y, sel.w, sel.h, 0, 0, c.width, c.height);
-    close();
-    const btn=rvEl('#rvCropBtn'); btn.disabled=true; btn.textContent='辨識中…';
-    let draft;
-    try{ draft = SET.engine==='claude' ? await ocrClaude(c) : await ocrTesseract(c, m=>{ btn.textContent=m; }); }
-    catch(err){ draft={lines:[], _noOcr:true, _err:err.message||String(err)}; }
-    const keep = t.edit || t.draft;
-    t.image=c.toDataURL('image/png'); t.draft=draft; delete t.edit;
-    if(keep.price) draft.price=keep.price;
-    if(lcats(keep).length){ draft.categories=lcats(keep); draft.category=lcats(keep)[0]; }
-    cx.box={...sel};
-    btn.disabled=false; btn.textContent='✂ 方塊沒擷取完整？重新框選';
-    if(curItem()===t) showCurrent(); else updatePending();
-    toast('已用新的範圍重新辨識');
-  };
+  const sel = await openCropper(rvEl('#rvCropBtn').ownerDocument, cx.canvas, cx.box, {zoomSel:true});
+  if(!sel) return;
+  const c=cropCanvas(cx.canvas, sel);
+  const btn=rvEl('#rvCropBtn'); btn.disabled=true; btn.textContent='辨識中…';
+  let draft;
+  try{ draft = SET.engine==='claude' ? await ocrClaude(c) : await ocrTesseract(c, m=>{ btn.textContent=m; }); }
+  catch(err){ draft={lines:[], _noOcr:true, _err:err.message||String(err)}; }
+  const keep = t.edit || t.draft;
+  t.image=c.toDataURL('image/png'); t.draft=draft; delete t.edit;
+  if(keep.price) draft.price=keep.price;
+  if(lcats(keep).length){ draft.categories=lcats(keep); draft.category=lcats(keep)[0]; }
+  cx.box={...sel};
+  btn.disabled=false; btn.textContent='✂ 重新框選截圖範圍';
+  if(curItem()===t) showCurrent(); else updatePending();
+  toast('已用新的範圍重新辨識');
 };
 rvEl('#rvSaveAll').onclick = async()=>{
   stash();
@@ -4229,11 +4319,15 @@ $('#shot').onchange=async e=>{
     monCtx.drawImage(im,0,0,monCv.width,monCv.height);
     const box=detectTooltip(monCtx.getImageData(0,0,monCv.width,monCv.height));
     pv.height=Math.round(pv.width*monCv.height/monCv.width); pvCtx.drawImage(monCv,0,0,pv.width,pv.height);
-    if(!box){ monStatus(`「${f.name}」中沒有偵測到素質方塊`); toast('沒有偵測到素質方塊', true); continue; }
-    const k=pv.width/monCv.width; pvCtx.strokeStyle='#e8c87e'; pvCtx.lineWidth=2; pvCtx.strokeRect(box.x*k,box.y*k,box.w*k,box.h*k);
-    const c=document.createElement('canvas'); c.width=Math.round(box.w/s); c.height=Math.round(box.h/s);
-    c.getContext('2d').drawImage(im, box.x/s, box.y/s, box.w/s, box.h/s, 0, 0, c.width, c.height);
-    capture(c);
+    const full=scaleCanvas(im, 3840);   // the whole picture, kept in memory so the box can be re-drawn later
+    const fk=full.width/FW;
+    let b = box ? {x:Math.round(box.x/s*fk), y:Math.round(box.y/s*fk), w:Math.round(box.w/s*fk), h:Math.round(box.h/s*fk)} : null;
+    if(!b){
+      monStatus(`「${f.name}」中沒有自動找到素質方塊，請自己框選`);
+      b = await openCropper(document, full, null, {hint:'沒有自動找到素質方塊，請拖曳框出它（滾輪可以放大）', ok:'辨識這個範圍'});
+      if(!b) continue;
+    } else { const k=pv.width/monCv.width; pvCtx.strokeStyle='#e8c87e'; pvCtx.lineWidth=2; pvCtx.strokeRect(box.x*k,box.y*k,box.w*k,box.h*k); }
+    capture(cropCanvas(full, b), {canvas:full, box:b});
   }
 };
 onCatsChanged = ()=>render();
