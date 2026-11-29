@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795916090734,
+ "updatedAt": 1795916709672,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -13,6 +13,10 @@
   {
    "id": "cmx155a57",
    "label": "頭盔"
+  },
+  {
+   "id": "cmx16eo27",
+   "label": "盔甲"
   }
  ],
  "rangeFix": {},
@@ -68,6 +72,51 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx16fsf65eb9k",
+   "categories": [
+    "cmww9tf4b",
+    "cmx16eo27"
+   ],
+   "category": "cmww9tf4b",
+   "style": null,
+   "quality": "magic",
+   "name": "特等的聖甲蟲皮甲",
+   "base": "",
+   "lines": [
+    "+15% 防禦強化",
+    "耐久度上限提高 10%"
+   ],
+   "props": {},
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 51,
+   "ilvl": null,
+   "eth": true,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 27,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1795916707746,
+   "status": "active",
+   "image": "images/mx16fsf65eb9k.jpg"
+  },
   {
    "id": "mx162iwnnqxt7",
    "categories": [
