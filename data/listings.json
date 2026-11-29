@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795915045076,
+ "updatedAt": 1795915089944,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -77,7 +77,7 @@
    "category": "cmww9nm94",
    "style": null,
    "quality": "unique",
-   "name": "惡魔頭骨 精英",
+   "name": "安達莉爾的面貌",
    "base": "",
    "lines": [
     "尚未鑑定"
@@ -85,8 +85,8 @@
    "props": {},
    "cls": null,
    "sockets": 0,
-   "unid": false,
-   "reqLevel": null,
+   "unid": true,
+   "reqLevel": 83,
    "ilvl": null,
    "eth": true,
    "ladder": "nonladder",
@@ -110,7 +110,8 @@
    "note": "",
    "createdAt": 1795915043379,
    "status": "active",
-   "image": "images/mx15g46rtn9lc.jpg"
+   "image": "images/mx15g46rtn9lc.jpg",
+   "updatedAt": 1795915089943
   },
   {
    "id": "mwwai2yscdcex",
