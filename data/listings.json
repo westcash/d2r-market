@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795918840700,
+ "updatedAt": 1795919014569,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -76,6 +76,64 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx17t739vscmy",
+   "categories": [
+    "ring",
+    "cmww9nm94"
+   ],
+   "category": "ring",
+   "style": "ring5",
+   "quality": "unique",
+   "name": "投索",
+   "base": "戒指",
+   "lines": [
+    "+10% 施法速度",
+    "敵人魔法抗性 -5%",
+    "+1 至城鎮傳送",
+    "使目標減慢 15%",
+    "+10 能量",
+    "尋獲魔法物品機率提高 19%"
+   ],
+   "props": {
+    "fcr": 10,
+    "oneSkill": 1,
+    "ene": 10,
+    "mf": 19
+   },
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 50,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 1
+     },
+     {
+      "n": 28,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1795919012901,
+   "status": "active",
+   "image": "images/mx17t739vscmy.jpg"
+  },
   {
    "id": "mx17otb1ay3at",
    "categories": [
