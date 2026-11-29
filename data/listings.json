@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795926792872,
+ "updatedAt": 1795926938452,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -76,6 +76,66 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx1cj16byrjlo",
+   "categories": [
+    "amulet"
+   ],
+   "category": "amulet",
+   "style": null,
+   "quality": "crafted",
+   "name": "石岩之扣",
+   "base": "護身符",
+   "lines": [
+    "+2 刺客技能等級",
+    "+10% 施法速度",
+    "+10 能量",
+    "+12 法力",
+    "法力恢復 10%",
+    "冰寒抗性 +11%",
+    "電擊抗性 +11%",
+    "火焰抗性 +42%",
+    "毒素抗性 +11%"
+   ],
+   "props": {
+    "classSkills": 2,
+    "fcr": 10,
+    "ene": 10,
+    "mana": 12,
+    "coldRes": 11,
+    "lightRes": 11,
+    "fireRes": 42,
+    "poisRes": 11
+   },
+   "cls": "刺客",
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 89,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1795926936755,
+   "status": "active",
+   "image": "images/mx1cj16byrjlo.jpg"
+  },
   {
    "id": "mx1cfwttljwal",
    "categories": [
