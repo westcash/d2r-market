@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795918810657,
+ "updatedAt": 1795918840700,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -86,7 +86,7 @@
    "style": null,
    "quality": "unique",
    "name": "奧瑪斯之袍",
-   "base": "灰暮罩衣 精英 輕玄",
+   "base": "灰暮罩衣",
    "lines": [
     "+20% 施法速度",
     "+15% 火焰技能傷害",
@@ -127,7 +127,8 @@
    "note": "",
    "createdAt": 1795918808413,
    "status": "active",
-   "image": "images/mx17otb1ay3at.jpg"
+   "image": "images/mx17otb1ay3at.jpg",
+   "updatedAt": 1795918840699
   },
   {
    "id": "mx17jg3jzuquv",
