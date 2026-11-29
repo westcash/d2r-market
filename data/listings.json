@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795926938452,
+ "updatedAt": 1795953741358,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -263,7 +263,7 @@
    "name": "戒指",
    "base": "",
    "lines": [
-    "+100% 施法速度",
+    "+10% 施法速度",
     "+8 敏捷",
     "冰寒抗性 +6%",
     "電擊抗性 +24%",
@@ -272,7 +272,7 @@
     "被凍結的時效減半"
    ],
    "props": {
-    "fcr": 100,
+    "fcr": 10,
     "dex": 8,
     "coldRes": 6,
     "lightRes": 24,
@@ -306,7 +306,8 @@
    "note": "",
    "createdAt": 1795926628204,
    "status": "active",
-   "image": "images/mx1ccf3gxnfqr.jpg"
+   "image": "images/mx1ccf3gxnfqr.jpg",
+   "updatedAt": 1795953741357
   },
   {
    "id": "mx1c9u8yl65gg",
