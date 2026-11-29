@@ -415,6 +415,10 @@ img.cav{border-color:var(--gold)}
 .modal.sw-l{animation:swl .22s ease-out}.modal.sw-r{animation:swr .22s ease-out}
 .swipehint{display:none}
 @media (hover:none) and (pointer:coarse){.swipehint{display:block;text-align:center;font-size:12px;color:var(--muted);padding:4px 0 0}}
+.badge.hold{position:static;display:inline-block;background:#2a2410;border:1px solid #8a6a2a;color:#f0c870;font-size:11.5px;padding:1px 7px;border-radius:3px;white-space:nowrap}
+.badge.hold.mine{background:#10301a;border-color:#2a6a3a;color:#9fe0a9}
+.chold{text-align:center;padding:8px 8px 0}
+.st.hold{color:#f0c870}
 </style>
 </head>
 <body>
@@ -667,6 +671,8 @@ img.cav{border-color:var(--gold)}
         <div class="fld"><label>區域</label><select id="eRegion"></select></div>
       </div>
       <div class="fld"><label>價格</label><div id="ePrice"></div></div>
+      <div class="fld" id="eHoldRow"><label>交易狀態</label><div class="row" style="gap:8px;justify-content:flex-start"><select id="eHold" style="flex:0 0 auto;width:auto"><option value="">販售中</option><option value="hold">約定交易進行中</option></select>
+        <label class="chkline" id="eHideLbl" style="flex:0 0 auto"><input type="checkbox" id="eHide"> 只讓保留的買家看到</label></div></div>
       <div class="fld"><label>聯絡方式（BattleTag / 遊戲角色名）</label><input type="text" id="eContact" maxlength="40" placeholder="例如 Player#1234"></div>
       <div class="fld"><label>備註</label><input type="text" id="eNote" maxlength="120" placeholder="例如：可換貝、晚上 9 點後在線"></div>
     </div>
@@ -773,6 +779,19 @@ img.cav{border-color:var(--gold)}
     <div class="fld"><label id="askItemLbl">物品訊息（可補充想說的話）</label><textarea id="askItem" rows="6"></textarea></div>
   </div>
   <div class="mf"><button class="btn" data-close>取消</button><button class="btn pri" id="askOk">確認，傳送至聊天室</button></div>
+</div></div>
+
+<!-- Hold: 約定交易進行中 -->
+<div class="ov" id="ovHold"><div class="modal sm">
+  <div class="mh"><h2>🤝 設為交易進行中</h2><button class="x" data-close>✕</button></div>
+  <div class="mb">
+    <div id="hItem" style="margin-bottom:10px"></div>
+    <div class="fld"><label>保留給哪個聊天室的買家</label><select id="hRoom"></select>
+      <div class="muted" style="font-size:12px;margin-top:3px">選了買家，他在自己的「我的詢問」和拍賣所裡會看到「🔒 為你保留中」，也會收到系統訊息。</div></div>
+    <label class="chkline" style="height:auto;margin:6px 0"><input type="checkbox" id="hHide"> 交易進行中時，拍賣所只讓這位買家看到（其他人看不到這件）</label>
+    <div class="fld"><label>備註（只有你看得到的地方會顯示；但資料檔是公開的，不要寫個資）</label><input type="text" id="hNote" maxlength="60" placeholder="例如：約週六晚上 9 點"></div>
+  </div>
+  <div class="mf"><button class="btn" data-close>取消</button><button class="btn pri" id="hOk">確定</button></div>
 </div></div>
 
 <!-- Confirm -->
@@ -2016,6 +2035,12 @@ const F0 = () => ({cat:'all', attrs:[], q:'', quals:[], status:'active', stats:[
 let F = (()=>{ const o=ls.get('d2r_filters2', {}); return Object.assign(F0(), {q:o.q||'', sort:(o.sort&&!String(o.sort).startsWith('stat:'))?o.sort:'new', view:o.view==='list'?'list':'card', attrs:Array.isArray(o.attrs)?o.attrs.map(x=>typeof x==='string'?{id:x,min:'',max:''}:{id:x.id,min:x.min??'',max:x.max??''}):[]}); })();
 function saveF(){ const {cat, ...rest} = F; ls.set('d2r_filters2', rest); }
 const status = l => l.status==='sold' ? 'sold' : l.status==='cancelled' ? 'cancelled' : 'active';
+// 「約定交易進行中」: still on sale technically, but promised to one buyer (l.hold = {room, hide, at, note})
+const isHeld = l => status(l)==='active' && !!(l.hold && typeof l.hold==='object');
+const myHold = l => isHeld(l) && !!l.hold.room && !!Chat.be && Chat.be.rooms(false).some(r=>r.id===l.hold.room);
+// hidden holds are only listed for the seller and for the buyer it is held for
+const canSee = l => !(isHeld(l) && l.hold.hide) || Store.admin || myHold(l);
+const holdTag = l => !isHeld(l) ? '' : (myHold(l) && !Store.admin) ? '<span class="badge hold mine">🔒 為你保留中</span>' : `<span class="badge hold">🤝 交易進行中${Store.admin&&l.hold.hide?'（隱藏中）':''}</span>`;
 const stockOf = l => Math.max(0, Math.round(l.qty==null ? 1 : +l.qty || 0));
 const soldUnits = l => (l.sales||[]).reduce((a,x)=>a+(+x.n||1),0);
 const isLot = l => !!l.lot && stockOf(l)>1;
@@ -2028,6 +2053,7 @@ function applyFilters(list, ignoreCat){
     if(!ignoreCat && F.cat!=='all' && !lcats(l).includes(F.cat)) return false;
     const st = status(l);
     if(st==='cancelled') return false;
+    if(!canSee(l)) return false;
     if(F.status!=='all' && st!==F.status) return false;
     if(F.quals.length && !F.quals.includes(l.quality)) return false;
     if(F.hc!=='any' && l.hc!==F.hc) return false;
@@ -2173,7 +2199,7 @@ function cardHTML(l){
   const st=status(l);
   const p = st==='sold' && l.finalPrice ? l.finalPrice : l.price;
   return `<article class="card ${st!=='active'?'dim':''}" data-id="${esc(l.id)}">
-    ${st==='sold'?'<span class="badge sold">已售出</span>':''}${stockTag(l)?`<div class="cstock">${stockTag(l)}</div>`:''}
+    ${st==='sold'?'<span class="badge sold">已售出</span>':''}${isHeld(l)?`<div class="chold">${holdTag(l)}</div>`:''}${stockTag(l)?`<div class="cstock">${stockTag(l)}</div>`:''}
     ${l.style?`<div class="cstyle">${styleImg(l.style)}</div>`:''}
     <div class="tt">${tooltipHTML(l)}</div>
     <div class="tags">
@@ -2192,7 +2218,7 @@ function renderTabs(){
   const base = applyFilters(Store.listings, true);
   const n = {all:base.length}; for(const l of base) for(const c of lcats(l)) n[c]=(n[c]||0)+1;
   // only categories that have something on sale (plus 全部 and the one you are looking at)
-  const has = new Set(Store.listings.filter(l=>status(l)==='active').flatMap(lcats));
+  const has = new Set(Store.listings.filter(l=>status(l)==='active'&&canSee(l)).flatMap(lcats));
   $('#tabs').innerHTML = getCats().filter(c=>c.id==='all' || has.has(c.id) || (view==='shop' && F.cat===c.id)).map(c=>`<button class="tab ${view==='shop'&&F.cat===c.id?'on':''}" data-cat="${c.id}">${c.icon||''}${c.label}<span class="n">${n[c.id]||0}</span></button>`).join('');
 }
 function renderGrid(){
@@ -2233,7 +2259,7 @@ function rowHTML(l){
   const tags = [...lcats(l).map(catLabel).filter(Boolean), ...(l.hc==='hc'?['專家']:[]), l.platform, REGION_LABEL[l.region]||l.region];
   return `<div class="lrow card ${st!=='active'?'dim':''}" data-id="${esc(l.id)}">
     <div class="lthumb">${l.image?`<img src="${esc(imgSrc(l.image))}" alt="">`:(l.style?styleImg(l.style,'lst'):'')}</div>
-    <div class="lname"><div class="${q}" style="font-weight:600">${esc(l.name||'(未命名)')}${st==='sold'?' <span class="badge sold" style="position:static">已售出</span>':''} ${stockTag(l)}</div>
+    <div class="lname"><div class="${q}" style="font-weight:600">${esc(l.name||'(未命名)')}${st==='sold'?' <span class="badge sold" style="position:static">已售出</span>':''} ${holdTag(l)} ${stockTag(l)}</div>
       <div class="${q}" style="font-size:12.5px">${esc(l.base&&l.base!==l.name?l.base:'')}${l.reqLevel?` <span class="muted">· 需要等級 ${esc(l.reqLevel)}</span>`:''}</div>
       <div class="ltags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>
     <div class="lstats">${(l.lines||[]).slice(0,6).map(x=>`<span>${esc(x)}</span>`).join('')}${(l.lines||[]).length>6?'<span class="muted">…</span>':''}</div>
@@ -2520,7 +2546,7 @@ function bindRangeEdit(l){
 // same item listed by others: compare their rolls side by side
 function sameItemHTML(l){
   const m = matchItemDb(l);
-  const others = Store.listings.filter(x=>x.id!==l.id && status(x)==='active' && (m ? (matchItemDb(x)||{}).e===m.e : dbKey(x.name)===dbKey(l.name)));
+  const others = Store.listings.filter(x=>x.id!==l.id && status(x)==='active' && canSee(x) && (m ? (matchItemDb(x)||{}).e===m.e : dbKey(x.name)===dbKey(l.name)));
   if(!others.length) return '';
   const rows = [l, ...others].slice(0,8);
   const cols = m ? m.e[4].map(([code])=>({code, label: code[0]==='@' ? '隨機屬性' : rowLabel(code)})) : [];
@@ -2577,7 +2603,7 @@ function charmAffixHTML(l){
   return out.length ? `<div class="sec">咒符詞綴範圍（${SIZE_LABEL[sz]}）</div><table class="rtable cafx"><tr><th>屬性</th><th>詞綴</th><th>範圍</th><th>需要等級</th></tr>${out.join('')}</table>` : '';
 }
 let detailShot=false, detailFull=false;
-function openDetail(id){ if(rangeEditId!==id) rangeEditId=null; if(openDetailId!==id){ detailShot=false; detailFull=false; } openDetailId=id; renderDetail(); openOv('ovDetail'); }
+function openDetail(id){ { const l=Store.listings.find(x=>x.id===id); if(l && !canSee(l)){ toast('這件物品目前不公開'); return; } } if(rangeEditId!==id) rangeEditId=null; if(openDetailId!==id){ detailShot=false; detailFull=false; } openDetailId=id; renderDetail(); openOv('ovDetail'); }
 new MutationObserver(()=>{ if(!$('#ovDetail').classList.contains('on')) openDetailId=null; }).observe($('#ovDetail'), {attributes:true, attributeFilter:['class']});
 // previous / next item in the list as it is shown in the shop (same filters and sort)
 function detailNav(){ const list=sortList(applyFilters(Store.listings)); return {list, i:list.findIndex(x=>x.id===openDetailId)}; }
@@ -2618,7 +2644,7 @@ function renderDetail(){
         return `<div class="dprice ${st}">
           <div class="dp-l">${st==='sold'?'成交價':st==='cancelled'?'售價（已下架）':'售價'}${st==='active'&&stockOf(l)>1?`<span class="muted">　${isLot(l)?`整批 ${stockOf(l)} 件的價格`:`每件・庫存 ${stockOf(l)} 件`}</span>`:''}</div>
           <div class="dp-v">${esc(fmtPzh(pp))}</div>
-          <div class="dp-s">${worthTag(pp)?`<span class="muted">符文價值</span>${worthTag(pp)}`:''}${l.negotiable&&st==='active'?'<span class="dp-neg">可議價</span>':''}${st==='sold'?'<span class="dp-neg sold">已售出</span>':''}</div>
+          <div class="dp-s">${worthTag(pp)?`<span class="muted">符文價值</span>${worthTag(pp)}`:''}${l.negotiable&&st==='active'&&!isHeld(l)?'<span class="dp-neg">可議價</span>':''}${holdTag(l)}${st==='sold'?'<span class="dp-neg sold">已售出</span>':''}</div>
         </div>`; })()}
       <dl class="info">
         ${stockOf(l)>1||soldUnits(l)?`<dt>庫存</dt><dd>${st==='active'?stockOf(l)+' 件'+(stockOf(l)>1?(isLot(l)?'（整批出售，售價是全部的價格）':'（一件一件賣，售價是每件）'):''):'—'}${soldUnits(l)?` <span class="muted">（已賣出 ${soldUnits(l)} 件）</span>`:''}</dd>`:''}
@@ -2634,12 +2660,16 @@ function renderDetail(){
       ${sameItemHTML(l)}
       ${similar.length?`<div class="sec">近期同名成交</div><div class="atable">${similar.map(s=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #241d15"><span class="price" style="font-size:14px">${esc(fmtP(s.finalPrice||s.price))}</span><span class="muted">${esc((s.lines||[]).slice(0,2).join(' / '))}</span></div>`).join('')}</div>`:''}
     </div>`;
-  let f = `<button class="btn" id="dCopy">複製交易訊息</button>${(Chat.be||(Store.chat&&Store.chat.tawk))&&st==='active'?'<button class="btn pri" id="dAsk">💬 詢問這件</button>':''}<span style="flex:1"></span>`;
+  const canAsk = (Chat.be||(Store.chat&&Store.chat.tawk)) && st==='active';
+  let f = `<button class="btn" id="dCopy">複製交易訊息</button>${!canAsk?'':isHeld(l)&&!myHold(l)&&!Store.admin?'<button class="btn" disabled title="賣家正在和其他買家交易這件">🤝 交易進行中</button>':`<button class="btn pri" id="dAsk">💬 ${myHold(l)?'回到聊天室':'詢問這件'}</button>`}<span style="flex:1"></span>`;
   if(Store.admin){
     f += `<button class="btn" id="dEdit">編輯</button>`;
+    if(st==='active') f += isHeld(l) ? `<button class="btn" id="dUnhold">恢復販售中</button>` : `<button class="btn" id="dHold">設為交易進行中</button>`;
     if(st==='active') f += `<button class="btn" id="dSold">標記已售出</button>`;
   }
   $('#dFoot').innerHTML = f;
+  if($('#dHold')) $('#dHold').onclick=()=>openHold(l);
+  if($('#dUnhold')) $('#dUnhold').onclick=()=>setHold(l, null);
   const on=(id,fn)=>{ const el=$(id); if(el) el.onclick=fn; };
   $('#dBody').querySelectorAll('[data-goto]').forEach(tr=>tr.onclick=()=>openDetail(tr.dataset.goto));
   bindRangeEdit(l);
@@ -2888,6 +2918,33 @@ function renderBuyerChat(){
 
 /* ---------- seller side: 「聊天」page in the admin ---------- */
 const SC = {room:null, f:'open', q:''};
+function openHold(l, roomId){
+  $('#hItem').innerHTML = `<b class="q-${esc(l.quality||'normal')}">${esc(l.name)}</b> <span class="price" style="font-size:14px">${esc(fmtP(l.price))}</span>`;
+  const rooms = Chat.be && Chat.be.isAdmin ? Chat.be.rooms(true).filter(r=>r.listingId===l.id && r.status!=='closed') : [];
+  $('#hRoom').innerHTML = '<option value="">（不指定買家）</option>' + rooms.map(r=>`<option value="${esc(r.id)}">${esc(r.buyer&&r.buyer.name||'買家')}・${esc(r.buyer&&r.buyer.time||'')}・${fmtClock(r.updatedAt)}</option>`).join('');
+  $('#hRoom').value = roomId || (l.hold&&l.hold.room) || (rooms[0]&&rooms[0].id) || '';
+  $('#hRoom').disabled = !rooms.length; $('#hRoom').title = rooms.length?'':'這件目前沒有買家聊天室';
+  $('#hHide').checked = l.hold ? !!l.hold.hide : !!SET.holdHide;
+  $('#hNote').value = (l.hold&&l.hold.note) || '';
+  $('#hOk').onclick = async()=>{
+    const hide=$('#hHide').checked; SET.holdHide=hide; saveSet();
+    if(hide && !$('#hRoom').value && !await askConfirm('沒有指定買家又設成隱藏，除了你之外沒有人看得到這件。確定嗎？')) return;
+    closeOv('ovHold');
+    await setHold(l, {room:$('#hRoom').value, hide, note:$('#hNote').value.trim().slice(0,60)});
+  };
+  openOv('ovHold');
+}
+// hold = null → back to 販售中
+async function setHold(l, hold){
+  const prev = l.hold && l.hold.room;
+  const h = hold ? {room:hold.room||'', hide:!!hold.hide, note:hold.note||'', at:Date.now()} : null;
+  try{ await Store.update(l.id, {hold:h}, (h?'hold ':'unhold ')+l.name); }catch(e){ return; }
+  toast(h ? (h.hide?'已設為交易進行中（其他人看不到）':'已設為交易進行中') : '已恢復販售中');
+  if(Chat.be && Chat.be.isAdmin){
+    if(h && h.room && h.room!==prev) Chat.be.send(h.room, 'seller', `🔒 我已經把「${l.name}」保留給你，交易進行中。`);
+    if(!h && prev && Chat.be.room(prev) && Chat.be.room(prev).status!=='closed') Chat.be.send(prev, 'seller', `「${l.name}」的保留已取消，恢復販售中。`);
+  }
+}
 function sellerUnread(){ return Chat.be ? Chat.be.rooms(true).reduce((a,r)=>a+(r.unreadSeller||0),0) : 0; }
 function renderSellerChat(){
   if(view!=='chat' || !Chat.be) return;
@@ -2926,13 +2983,15 @@ function renderSellerChat(){
     <div class="chh3">${roomTag(r)}<span class="sp"></span>
       ${r.status!=='deal'?'<button class="btn sm" data-st="deal">✔ 標記已成交</button>':''}
       ${r.status!=='closed'?'<button class="btn sm" data-st="closed">結束聊天室</button>':'<button class="btn sm" data-st="open">重新開啟</button>'}
-      ${l&&status(l)==='active'?'<button class="btn sm pri" id="chSold">標記物品已售出</button>':''}
+      ${l&&status(l)==='active'?(isHeld(l)&&l.hold.room===r.id?'<button class="btn sm" id="chUnhold">取消保留</button>':'<button class="btn sm" id="chHold">🔒 保留給這位買家</button>')+'<button class="btn sm pri" id="chSold">標記物品已售出</button>':''}
       ${window.CHAT_DEMO?'<button class="btn sm demo-sim" id="chSim">🧪 模擬買家回覆</button>':''}
       <button class="btn sm danger" id="chDel" title="刪除這個聊天室">🗑</button></div></div>`;
   $('#chBack').onclick=()=>{ $('#chMain').classList.remove('inroom'); SC.room=null; renderSellerChat(); };
   if(l) $('#chItem').onclick=()=>openDetail(l.id);
   $('#chHead').querySelectorAll('[data-st]').forEach(el=>el.onclick=()=>Chat.be.setStatus(r.id, el.dataset.st));
   if($('#chSold')) $('#chSold').onclick=()=>openSold(l);
+  if($('#chHold')) $('#chHold').onclick=()=>openHold(l, r.id);
+  if($('#chUnhold')) $('#chUnhold').onclick=()=>setHold(l, null);
   if($('#chSim')) $('#chSim').onclick=()=>Chat.be.send(r.id,'buyer','（模擬）好的，那今晚 9 點遊戲裡見！');
   $('#chDel').onclick=async()=>{ if(!await askConfirm(`刪除與「${b.name||'買家'}」關於「${it.name||''}」的聊天室？買家那邊也會一起消失。`)) return; Chat.be.remove(r.id); SC.room=null; $('#chMain').classList.remove('inroom'); };
   fillMsgs($('#chMsgs'), r.id, 'seller');
@@ -2968,6 +3027,7 @@ Chat.on(()=>{
     }
   }
   chatSeen={buyer, seller};
+  { const k=Store.listings.filter(l=>isHeld(l)&&l.hold.hide&&canSee(l)).map(l=>l.id).join(); if(k!==Chat._holdKey){ const first=Chat._holdKey===undefined; Chat._holdKey=k; if(!first) render(); } }
   renderBuyerChat(); renderSellerChat(); renderNavBadge();
 });
 function renderNavBadge(){
@@ -3187,7 +3247,7 @@ function exportListings(){
   toast(`已匯出 ${list.length} 件販售中的裝備`);
 }
 let aStatus='active', aQ='';
-const ST_LABEL={active:'販售中', sold:'已售出', cancelled:'已下架'};
+const ST_LABEL={active:'販售中', sold:'已售出', cancelled:'已下架', hold:'交易進行中'};
 function sumRunes(list){
   const m={}; let trade=0;
   for(const p0 of list){ const p=normPrice(p0); if(!p) continue; if(p.type==='trade'){ trade++; continue; } for(const r of p.runes||[]) if(r.qty>0) m[r.n]=(m[r.n]||0)+(+r.qty); }
@@ -3233,7 +3293,7 @@ function renderAdmin(){
     const st=status(l), p = st==='sold' ? (l.finalPrice||l.price) : l.price;
     const time = st==='sold'&&l.soldAt ? '售於 '+fmtAgo(l.soldAt) : fmtAgo(l.createdAt);
     let acts = `<button class="btn sm" data-a="edit">編輯</button>`;
-    if(st==='active') acts += `<button class="btn sm" data-a="sold">售出</button><button class="btn sm" data-a="cancel">下架</button>`;
+    if(st==='active') acts += (isHeld(l)?`<button class="btn sm" data-a="unhold">恢復販售</button>`:`<button class="btn sm" data-a="hold">交易中</button>`)+`<button class="btn sm" data-a="sold">售出</button><button class="btn sm" data-a="cancel">下架</button>`;
     else acts += `<button class="btn sm" data-a="relist">重新上架</button>`;
     acts += `<button class="btn sm danger" data-a="del">刪除</button>`;
     return `<tr data-id="${esc(l.id)}">
@@ -3243,7 +3303,7 @@ function renderAdmin(){
       <td class="muted">${esc((l.lines||[]).slice(0,3).join(' / '))}${(l.lines||[]).length>3?' …':''}</td>
       <td class="price" style="font-size:14px;white-space:nowrap">${esc(fmtP(p))}</td>
       <td>${iss.length?`<a href="javascript:void 0" data-a="open" class="rgbadge" title="${esc(iss.join('\n'))}">⚠ ${iss.length}</a>`:(matchItemDb(l)?'<span class="ok" style="font-size:12px">✓</span>':'')}</td>
-      <td><span class="st ${st}">${ST_LABEL[st]}</span></td>
+      <td><span class="st ${isHeld(l)?'hold':st}">${ST_LABEL[isHeld(l)?'hold':st]}${isHeld(l)&&l.hold.hide?' 🙈':''}</span></td>
       <td class="muted" style="white-space:nowrap">${esc(time)}</td>
       <td class="acts">${acts}</td></tr>`;
   }).join('');
@@ -3259,8 +3319,10 @@ $('#aTable').addEventListener('click', async e=>{
     if(a==='open') openDetail(id);
     else if(a==='edit') editListing(l);
     else if(a==='sold') openSold(l);
+    else if(a==='hold') openHold(l);
+    else if(a==='unhold') await setHold(l, null);
     else if(a==='cancel'){ if(await askConfirm('確定下架「'+l.name+'」？')) await Store.update(id,{status:'cancelled'},'cancel '+l.name); }
-    else if(a==='relist') await Store.update(id,{status:'active', soldAt:null, finalPrice:null, qty:Math.max(1, stockOf(l)), createdAt:Date.now()},'relist '+l.name);
+    else if(a==='relist') await Store.update(id,{status:'active', hold:null, soldAt:null, finalPrice:null, qty:Math.max(1, stockOf(l)), createdAt:Date.now()},'relist '+l.name);
     else if(a==='del'){ if(await askConfirm('確定刪除「'+l.name+'」？刪除後無法復原。')){ await Store.remove(id); toast('已刪除'); } }
   }catch(err){}
 });
@@ -3492,6 +3554,8 @@ function loadDraft(){
   v('#ePlat', d.platform || mem.platform || 'PC'); v('#eRegion', d.region || mem.region || 'Asia');
   { const pp = normPrice(d.price); ePE.set(pp ? Object.assign({}, pp, {negotiable: pp.negotiable ?? !!d.negotiable}) : null); ePE.setQty(d.qty, d.lot); }
   v('#eContact', d.contact || SET.contact || ''); v('#eNote', d.note);
+  $('#eHold').value = d.hold ? 'hold' : ''; $('#eHide').checked = !!(d.hold&&d.hold.hide); $('#eHideLbl').style.display = d.hold?'':'none';
+  $('#eHoldRow').dataset.room = (d.hold&&d.hold.room)||''; $('#eHoldRow').dataset.note = (d.hold&&d.hold.note)||'';
   eImage = d.image || null; eNewImage = !!d._newImage;
   $('#eRaw').textContent = d._raw || ''; $('#eRawWrap').style.display = d._raw ? '' : 'none';
   let w='';
@@ -3520,6 +3584,7 @@ function collect(){
     ladder:'nonladder', hc: $('#eHc').value, platform: $('#ePlat').value, region: $('#eRegion').value,
     price: ePE.get(), negotiable: ePE.get().negotiable, qty: ePE.getQty(), lot: ePE.getLot(),
     contact: $('#eContact').value.trim().slice(0,40), note: $('#eNote').value.trim().slice(0,120),
+    hold: $('#eHold').value ? {room:$('#eHoldRow').dataset.room||'', hide:$('#eHide').checked, note:$('#eHoldRow').dataset.note||'', at:Date.now()} : null,
   };
 }
 function preview(){
@@ -3533,6 +3598,7 @@ function preview(){
 }
 $('#ovEdit').addEventListener('input', preview);
 $('#eRmImg').onclick=()=>{ eImage=null; preview(); };
+$('#eHold').onchange=()=>{ $('#eHideLbl').style.display=$('#eHold').value?'':'none'; };
 // re-draw the screenshot box: on the original upload if we still have it, otherwise on the current picture
 $('#eCrop').onclick=async()=>{
   const d=queue[qi]||{};
@@ -3609,7 +3675,7 @@ $('#sOk').onclick=async()=>{
   const have=Math.max(1, stockOf(l)), n=isLot(l) ? have : Math.min(have, Math.max(1, Math.round(+$('#sQty').value||1)));
   closeOv('ovSold');
   const now=Date.now(), price=sPE.get(), sales=[...(l.sales||[]), isLot(l) ? {at:now, price, n, lot:true} : {at:now, price, n}], left=have-n;
-  const patch = left>0 ? {qty:left, sales, lastSoldAt:now} : {qty:0, sales, status:'sold', soldAt:now, finalPrice:price};
+  const patch = left>0 ? {qty:left, sales, lastSoldAt:now, hold:null} : {qty:0, sales, status:'sold', hold:null, soldAt:now, finalPrice:price};
   try{ await Store.update(soldId, patch, 'sold '+n+' x '+l.name); toast(left>0 ? `已賣出 ${n} 件，還剩 ${left} 件` : '已標記售出'); }catch(e){}
 };
 
