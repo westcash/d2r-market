@@ -797,7 +797,7 @@ const REGION_LABEL = Object.fromEntries(REGIONS);
 const CLASSES = ['亞馬遜','刺客','野蠻人','德魯伊','死靈法師','聖騎士','法師','術士'];
 // rune tier (game rune number) – used only to order prices of different runes
 const PROPS = [
-  ['allSkills','所有技能'],['classSkills','職業技能'],['treeSkills','技能樹技能'],
+  ['allSkills','所有技能'],['classSkills','職業技能'],['treeSkills','技能樹技能'],['oneSkill','單一技能'],
   ['fcr','施法速度 FCR'],['frw','跑速 FRW'],['ias','攻速 IAS'],['fhr','受擊恢復 FHR'],
   ['mf','魔法尋獲 MF'],['gf','金幣尋獲 GF'],
   ['str','力量'],['dex','敏捷'],['vit','體力'],['ene','精力'],
@@ -910,6 +910,7 @@ const RULES = [
   [/所有技能|全部技能|所有技能等級/, 'allSkills'],
   [/所有抗性|全部抗性|全抗/, 'allRes'],
   [new RegExp(CLS_RE+'(職業)?技能'), 'classSkills', 1],
+  [/^[+\-]?\d+\s*至\s*\S/, 'oneSkill'],   // 「+2 至專注 （只限聖騎士）」: one skill, not a whole tree
   [/\(只?限/, 'treeSkills'],
   [/施法|施展速度|FCR/i, 'fcr'],
   [/跑步|行走|奔跑|移動速度|FRW/i, 'frw'],
@@ -949,7 +950,7 @@ function parseLine(raw){
     if(num==null) return null;
     const out = {key, val:num};
     if(clsGroup) out.cls = m[1];
-    if(key==='treeSkills'){ const c = l.match(new RegExp('限\\s*'+CLS_RE)); if(c) out.cls=c[1]; }
+    if(key==='treeSkills'||key==='oneSkill'){ const c = l.match(new RegExp('限\\s*'+CLS_RE)); if(c) out.cls=c[1]; }
     return out;
   }
   return null;
@@ -961,7 +962,8 @@ function parseProps(lines){
     if(r.key==='reqLevel'){ reqLevel=r.val; continue; }
     if(r.key==='ilvl'){ ilvl=r.val; continue; }
     if(r.key==='eth'){ eth=true; continue; }
-    props[r.key] = (props[r.key]||0) + r.val;
+    // single skills: keep the highest (+2 專注 and +3 祝福之鎚 is not "+5")
+    props[r.key] = r.key==='oneSkill' ? Math.max(props[r.key]||0, r.val) : (props[r.key]||0) + r.val;
     if(r.cls && !cls) cls = r.cls;
   }
   return {props, cls, reqLevel, ilvl, eth};
@@ -1368,8 +1370,11 @@ const skel = s => norm(s||'').replace(/：/g,':').replace(/（/g,'(').replace(/�
 const stripTags = s => String(s||'').replace(/\s*[(（][A-Za-z][A-Za-z0-9 .+%-]{0,9}[)）]/g,'');
 const lineSkel = s => skel(stripTags(s)).replace(NUM_RX(), m=> /^[+\-]/.test(m)?'±#':'#');
 let _snapT=null, _snapN=null;
+// every class skill (game names), for 「+# 至 技能 （只限 職業）」 stats
+const CLASS_SKILLS={"亞馬遜":["魔法箭","火焰箭","心靈視野","致命攻勢","戳刺","冷霜箭","多重箭","閃躲","充能強擊","劇毒標槍","爆裂箭","緩箭術","閃身","穿刺","閃電槍","寒冰箭","導引箭","精準攻勢","聚能強擊","瘟疫標槍","掃射","熾炎箭","替身","閃避","疾刺","冰凍箭","女武神","貫穿攻勢","閃電強擊","閃電烈怒"],"魔法使":["火焰彈","暖流","電能彈","寒冰彈","冰封甲","煉獄之火","靜電力場","心靈傳動","冰霜新星","寒冰球","熾烈之徑","火球術","閃電新星","閃電箭","碎冰甲","火牆術","附魔","連鎖閃電","傳送術","冰川之槍","隕石術","雷電風暴","能量護盾","暴風雪","寒冰甲","火焰專精","多頭蛇","閃電專精","冰封球","冰寒專精"],"死靈法師":["傷害加深","剔骨之牙","骸骨護甲","骷髏專精","復生骷髏","昏暗視野","削弱","淬毒匕首","屍爆","黏土魔像","攻擊反噬","恐懼","骨牆","魔像專精","復生骷髏法師","混亂","偷取生命","毒爆","骨矛","鮮血魔像","致命吸引","衰老","骨牢","召喚物抗性","鋼鐵魔像","降低抗性","劇毒新星","骸骨之魂","火焰魔像","重生"],"聖騎士":["犧牲打擊","盾牌重擊","力量","祈禱","抗火","聖光彈","神聖火焰","荊棘","反抗","抗寒","熱忱打擊","衝鋒打擊","精準祝福","淨化","抗電","復仇打擊","祝福之鎚","專注","神聖冰凍","活力","招降打擊","神聖之盾","神聖電擊","庇護","冥想","天堂之拳","狂熱","信念","救贖","聖護"],"野蠻人":["猛擊","利刃專精","斧術專精","釘鎚專精","狂嗥","尋找藥水","跳躍","雙手揮擊","長武專精","投擲專精","長矛專精","嘲諷","大吼","擊昏","雙手投擲","提高精力","尋找物品","躍擊","專注打擊","鋼鐵之膚","戰鬥怒吼","狂亂連擊","提高速度","戰鬥命令","恐怖圖騰","旋風斬","狂暴之擊","自然抵抗","戰爭狂嘯","戰鬥指揮"],"德魯伊":["掠鴉","食屍藤蔓","狼人變化","變形術","火焰風暴","橡木智者","召喚幽靈狼","熊人變化","熔火巨石","極地寒風","太陽藤蔓","野性狂暴","槌擊","裂地之火","氣旋護甲","狼獾之心","召喚恐狼","狂犬撕咬","烈焰爪擊","旋風術","劇毒藤蔓","飢餓噬咬","震波衝擊","火山噴發","龍捲風","荊棘之靈","召喚灰熊","狂怒連擊","毀天滅地","颶風術"],"刺客":["火焰轟擊","利爪專精","心靈之鎚","猛虎擊","龍爪踢","雷電網","戒衛旋刃","速度爆發","烈火拳","雙龍爪","電能衛哨","焰痕衛哨","武器格擋","魔影斗蓬","靈蛇擊","狂怒旋刃","影散","暗影戰士","雷電爪","龍擺尾","雷光衛哨","獄火衛哨","心靈震爆","寒冰刃","翔龍腳","死亡衛哨","利刃之盾","淬毒","暗影宗師","鳳凰擊"],"術士":["召喚羊頭人","惡魔專精","死亡印記","召喚魔汙怪","召喚褻瀆者","血誓","吞食","沸血術","吞噬","束縛惡魔","懸浮精通","邪異轟擊","邪咒：災禍","邪咒：虹吸","靈能護盾","迴響打擊","邪咒：消滅","飛刃躍傳","斬劈","鏡像之刃","咒印：昏沉","火焰之環","瘴氣彈","咒印：冤仇","增強混亂","烈焰湧浪","瘴氣鎖鏈","咒印：死亡","天啟末日","深淵裂口"]};
+const CLASS_SKILL_TPLS = Object.entries(CLASS_SKILLS).flatMap(([c,list])=>list.map(sk=>`±# 至${sk} （只限${c}）`));
 function snapTemplates(){
-  return _snapT || (_snapT = SNAP_MODS.map(t=>{ const wild=t.endsWith(' *'), disp=wild?t.slice(0,-2):t, k=skel(disp).replace(/-#/g,'±#');
+  return _snapT || (_snapT = [...SNAP_MODS, ...CLASS_SKILL_TPLS].map(t=>{ const wild=t.endsWith(' *'), disp=wild?t.slice(0,-2):t, k=skel(disp).replace(/-#/g,'±#');
     return {disp, k, n:(k.match(/#/g)||[]).length, wild, len:k.length}; }));
 }
 const snapAllow = L => L<=4?1 : L<=9?2 : L<=15?3 : 4;
@@ -1592,6 +1597,7 @@ function addableTpls(){
     if((treeNoNote.has(t) && t!=='±# 火焰技能') || have.has(t) || !/[#@]/.test(t) || /。|點擊|物品欄|藥水|靈藥|卷軸|鑰匙|徽章|：$|，$/.test(t) || t.length>26 || !isZh(t)) continue;
     have.add(t); ITEMROWS.t.push(t);
   }
+  for(const t of CLASS_SKILL_TPLS) if(!have.has(t)){ have.add(t); ITEMROWS.t.push(t); }
   const seen=new Set(); _addable=[];
   ITEMROWS.t.forEach((t,i)=>{ const k=t.replace(/[（(]只限.*?[)）]/,''); if(!seen.has(t)){ seen.add(t); _addable.push(i); } });
   return _addable;
@@ -2045,7 +2051,7 @@ function attrList(){
   const A = (id, code, aliases, extra) => Object.assign({id, code, aliases}, extra||{});
   _attrs = [
     A('allSkills','allskills',['全技能','所有技能','技能']), A('classSkills',null,['職業技能','技能等級','技能'],{name:'職業技能等級'}),
-    A('treeSkills','skilltab',['技能樹','技能']),
+    A('treeSkills','skilltab',['技能樹','技能']), A('oneSkill',null,['單一技能','單項技能','技能'],{name:'單一技能等級'}),
     A('fcr','cast1',['施法','快施','fcr'],{name:'施法速度 %'}), A('frw','move1',['跑速','跑步','行走','frw'],{name:'跑步 / 行走速度 %'}),
     A('ias','swing1',['攻速','攻擊速度','ias'],{name:'攻擊速度 %'}), A('fhr','balance1',['打擊恢復','受擊','fhr'],{name:'打擊恢復 %'}),
     A('mf','mag%',['mf','魔法物品','尋獲','掉寶']), A('gf','gold%',['金幣','gf','錢']),
@@ -3491,7 +3497,7 @@ function collect(){
 function preview(){
   const d=collect();
   $('#ePreview').innerHTML = tooltipHTML(d);
-  const chips = Object.entries(d.props).map(([k,v])=>`<span class="pchip">${esc(PROP_LABEL[k]||k)} ${v}${(k==='classSkills'||k==='treeSkills')&&d.cls?' ('+esc(d.cls)+')':''}</span>`);
+  const chips = Object.entries(d.props).map(([k,v])=>`<span class="pchip">${esc(PROP_LABEL[k]||k)} ${v}${(k==='classSkills'||k==='treeSkills'||k==='oneSkill')&&d.cls?' ('+esc(d.cls)+')':''}</span>`);
   $('#eChips').innerHTML = chips.length ? chips.join('') : '<span class="muted">尚未解析到可篩選的屬性</span>';
   $('#eImg').style.display = eImage?'block':'none'; if(eImage) $('#eImg').src=imgSrc(eImage);
   $('#eRmImg').style.display = eImage?'':'none';
@@ -4012,7 +4018,7 @@ function rvPreview(){
   const a = rvCollect(); const pp = parseProps(a.lines); pp.props = withSock(pp.props, a.sockets);
   rvEl('#rvPriceSum').textContent = '（'+fmtP(a.price)+'）';
   rvEl('#rvTip').innerHTML = tooltipLite(a);
-  rvEl('#rvChips').innerHTML = Object.entries(pp.props).map(([k,v])=>`<span class="pchip">${esc(PROP_LABEL[k]||k)} ${v}${(k==='classSkills'||k==='treeSkills')&&pp.cls?' ('+esc(pp.cls)+')':''}</span>`).join('') || '<span class="muted">沒有可篩選的數值</span>';
+  rvEl('#rvChips').innerHTML = Object.entries(pp.props).map(([k,v])=>`<span class="pchip">${esc(PROP_LABEL[k]||k)} ${v}${(k==='classSkills'||k==='treeSkills'||k==='oneSkill')&&pp.cls?' ('+esc(pp.cls)+')':''}</span>`).join('') || '<span class="muted">沒有可篩選的數值</span>';
 }
 function tooltipLite(l){
   const q='q-'+(l.quality||'normal');
@@ -4189,7 +4195,7 @@ function showItem(t){
   $('#iQual').value = d.quality||'normal'; iCats.set(lcats(d)); iStyle.set(d.style); $('#iReq').value = d.reqLevel||'';
   iPE.set(d.price || null); iPE.setQty(d.qty, d.lot);
   $('#iRaw').textContent = d._raw || '（無）'; $('#iSnap').innerHTML='';
-  const chips = ()=>{ const pp=parseProps($('#iLinesEd').value.split('\n')); $('#iChips').innerHTML = Object.entries(pp.props).map(([k,v])=>`<span class="pchip">${esc(PROP_LABEL[k]||k)} ${v}${(k==='classSkills'||k==='treeSkills')&&pp.cls?' ('+esc(pp.cls)+')':''}</span>`).join('') || '<span class="muted">沒有可篩選的數值</span>'; };
+  const chips = ()=>{ const pp=parseProps($('#iLinesEd').value.split('\n')); $('#iChips').innerHTML = Object.entries(pp.props).map(([k,v])=>`<span class="pchip">${esc(PROP_LABEL[k]||k)} ${v}${(k==='classSkills'||k==='treeSkills'||k==='oneSkill')&&pp.cls?' ('+esc(pp.cls)+')':''}</span>`).join('') || '<span class="muted">沒有可篩選的數值</span>'; };
   chips(); $('#iLinesEd').oninput = chips; autoForm($('#iLinesEd'), d.name, d.base);
   const save = async (andList)=>{
     const pv = iPE.valid(); if(pv && andList){ toast(pv, true); return; }
