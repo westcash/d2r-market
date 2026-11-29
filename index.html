@@ -400,6 +400,7 @@ img.cav{border-color:var(--gold)}
 .dprice.sold,.dprice.cancelled{border-color:var(--line2);box-shadow:none}.dprice.sold .dp-v,.dprice.cancelled .dp-v{color:var(--gold2);text-shadow:none}
 @media (max-width:820px){.dprice .dp-v{font-size:22px}}
 .tooltip .unid,.tt .unid{color:#e05050}
+.fld .chkline+.chkline{margin-top:-8px}
 .chkline{display:flex;align-items:center;gap:6px;height:34px;cursor:pointer;white-space:nowrap}.chkline input{width:auto;margin:0}
 </style>
 </head>
@@ -643,7 +644,7 @@ img.cav{border-color:var(--gold)}
         <div class="fld"><label>需要等級</label><input type="number" id="eReq" min="1" max="99"></div>
         <div class="fld"><label>物品等級（可留空）</label><input type="number" id="eIlvl" min="1" max="99"></div>
         <div class="fld"><label>鑲孔數量</label><select id="eSock"></select></div>
-        <div class="fld"><label>辨識狀態</label><label class="chkline"><input type="checkbox" id="eUnid"> 未辨識</label></div>
+        <div class="fld"><label>其他</label><label class="chkline"><input type="checkbox" id="eUnid"> 未辨識</label><label class="chkline"><input type="checkbox" id="eEth"> 無形</label></div>
       </div>
       <div class="row">
         <div class="fld"><label>模式</label><select id="eHc"><option value="sc">普通 (SC)</option><option value="hc">專家 (HC)</option></select></div>
@@ -720,7 +721,7 @@ img.cav{border-color:var(--gold)}
         <div class="fld" style="flex:2"><label>類別（可多選）</label><div id="rvCat"></div><div id="rvCatStyle"></div></div>
         <div class="fld" style="flex:0 0 90px"><label>需要等級</label><input type="number" id="rvReq" min="1" max="99"></div>
         <div class="fld" style="flex:0 0 90px"><label>鑲孔數量</label><select id="rvSock"></select></div>
-        <div class="fld" style="flex:0 0 auto"><label>辨識狀態</label><label class="chkline"><input type="checkbox" id="rvUnid"> 未辨識</label></div>
+        <div class="fld" style="flex:0 0 auto"><label>其他</label><label class="chkline"><input type="checkbox" id="rvUnid"> 未辨識</label><label class="chkline"><input type="checkbox" id="rvEth"> 無形</label></div>
       </div>
       <div class="fld"><label>屬性（一行一條，改錯字會被記住，下次自動修正）</label><textarea id="rvLines" rows="8"></textarea></div>
       <div class="pchips" id="rvChips"></div>
@@ -2118,16 +2119,24 @@ function sortList(list){
 /* ================= rendering ================= */
 // 「未辨識」and the socket count are their own fields; OCR'd / typed lines are folded into them
 const SOCK_RE = /^(?:鑲孔|插槽|孔數|凹槽)\s*[（(]?\s*(\d)\s*[)）]?$/, UNID_RE = /^(?:未辨識|未鑑定|未鑒定)$/;
+// also splits the game's combined line 「無形（無法修復），鑲孔 (4)」
 function splitSockUnid(lines){
-  let sockets=0, unid=false; const out=[];
+  let sockets=0, unid=false, eth=false; const out=[];
   for(const ln of lines||[]){ const t=norm(ln), m=t.match(SOCK_RE);
     if(m){ sockets=Math.min(6, +m[1]); continue; }
     if(UNID_RE.test(t)){ unid=true; continue; }
+    if(/無形/.test(t)){
+      eth=true;
+      const sm=t.match(/(?:鑲孔|插槽|孔數|凹槽)\s*[（(]?\s*(\d)/); if(sm) sockets=Math.min(6, +sm[1]);
+      const rest=t.replace(/無形\s*([（(]\s*無法修復\s*[)）])?/,'').replace(/(?:鑲孔|插槽|孔數|凹槽)\s*[（(]?\s*\d\s*[)）]?/,'').replace(/^[\s,，、]+|[\s,，、]+$/g,'');
+      if(rest) out.push(rest);
+      continue;
+    }
     out.push(ln); }
-  return {lines:out, sockets, unid};
+  return {lines:out, sockets, unid, eth};
 }
 const sockLine = l => +l.sockets>0 ? `鑲孔 (${+l.sockets})` : '';
-const allLines = l => [...(l.unid?['未辨識']:[]), ...(l.lines||[]), ...(sockLine(l)?[sockLine(l)]:[])];
+const allLines = l => [...(l.unid?['未辨識']:[]), ...(l.lines||[]), ...(sockLine(l)?[sockLine(l)]:[]), ...(l.eth?['無形']:[])];
 function withSock(props, sockets){ const p=Object.assign({}, props||{}); if(+sockets>0) p.sockets=+sockets; return p; }
 function tooltipHTML(l){
   const q='q-'+(l.quality||'normal');
@@ -2138,7 +2147,7 @@ function tooltipHTML(l){
   if(l.unid) h += `<div class="unid">未辨識</div>`;
   for(const ln of (l.lines||[])) h += `<div class="stat">${esc(ln)}</div>`;
   if(+l.sockets>0) h += `<div class="stat">${sockLine(l)}</div>`;
-  if(l.eth) h += `<div class="eth">無形</div>`;
+  if(l.eth) h += `<div class="eth">無形（無法修復）</div>`;
   return h;
 }
 function cardHTML(l){
@@ -3442,14 +3451,14 @@ function loadDraft(){
   { const cs = lcats(d).filter(c=>catLabel(c)); eCats.set(cs.length ? cs : [F.cat!=='all'?F.cat:'ring']); eStyle.set(d.style); }
   v('#eQual', d.quality || 'rare');
   v('#eName', d.name); v('#eBase', d.base); $('#eSnap').innerHTML='';
-  { const sp=splitSockUnid(d.lines); v('#eLines', sp.lines.join('\n')); $('#eSock').value=String(+d.sockets||sp.sockets||0); $('#eUnid').checked=!!(d.unid||sp.unid); }
+  { const sp=splitSockUnid(d.lines); v('#eLines', sp.lines.join('\n')); $('#eSock').value=String(+d.sockets||sp.sockets||0); $('#eUnid').checked=!!(d.unid||sp.unid); $('#eEth').checked=!!(d.eth||sp.eth||(d.lines||[]).some(x=>parseLine(x)&&parseLine(x).key==='eth')); }
   autoForm($('#eLines'), d.name, d.base);
   v('#eReq', d.reqLevel); v('#eIlvl', d.ilvl);
   v('#eHc', d.hc || mem.hc || 'sc');
   v('#ePlat', d.platform || mem.platform || 'PC'); v('#eRegion', d.region || mem.region || 'Asia');
   { const pp = normPrice(d.price); ePE.set(pp ? Object.assign({}, pp, {negotiable: pp.negotiable ?? !!d.negotiable}) : null); ePE.setQty(d.qty, d.lot); }
   v('#eContact', d.contact || SET.contact || ''); v('#eNote', d.note);
-  eImage = d.image || null; eNewImage = !!d._newImage; eEth = !!d.eth;
+  eImage = d.image || null; eNewImage = !!d._newImage;
   $('#eRaw').textContent = d._raw || ''; $('#eRawWrap').style.display = d._raw ? '' : 'none';
   let w='';
   if(d._noOcr) w='<div class="warn">⚠ 截圖未能自動辨識，請手動輸入名稱與屬性（截圖仍會附在刊登中）。</div>';
@@ -3466,14 +3475,14 @@ function loadDraft(){
 }
 function collect(){
   const sp = splitSockUnid($('#eLines').value.split(/\r?\n/).map(norm).filter(Boolean));
-  const lines = sp.lines, sockets = +$('#eSock').value || sp.sockets, unid = $('#eUnid').checked || sp.unid;
+  const lines = sp.lines.filter(x=>{ const r=parseLine(x); return !(r&&r.key==='eth'); }), sockets = +$('#eSock').value || sp.sockets, unid = $('#eUnid').checked || sp.unid, eth = $('#eEth').checked || sp.eth;
   const parsed = parseProps(lines);
   return {
     categories: eCats.get(), category: eCats.get()[0] || null, style: eStyle.get(), quality: $('#eQual').value,
     name: norm($('#eName').value).slice(0,40), base: norm($('#eBase').value).slice(0,20),
     lines: lines.filter(l=>{ const r=parseLine(l); return !(r && (r.key==='reqLevel'||r.key==='ilvl')); }).slice(0,20),
     props: withSock(parsed.props, sockets), cls: parsed.cls, sockets, unid,
-    reqLevel: +$('#eReq').value || parsed.reqLevel || null, ilvl: +$('#eIlvl').value || parsed.ilvl || null, eth: eEth||parsed.eth,
+    reqLevel: +$('#eReq').value || parsed.reqLevel || null, ilvl: +$('#eIlvl').value || parsed.ilvl || null, eth,
     ladder:'nonladder', hc: $('#eHc').value, platform: $('#ePlat').value, region: $('#eRegion').value,
     price: ePE.get(), negotiable: ePE.get().negotiable, qty: ePE.getQty(), lot: ePE.getLot(),
     contact: $('#eContact').value.trim().slice(0,40), note: $('#eNote').value.trim().slice(0,120),
@@ -3800,13 +3809,13 @@ async function publishTray(ts, force){
     for(let i=0;i<ts.length;i++){
       const t=ts[i], d=t.draft;
       monStatus(`上架中 ${i+1} / ${ts.length}：${d.name}`); setSync(`上架中 ${i+1}/${ts.length}…`);
-      const sp=splitSockUnid(d.lines), sockets=+d.sockets||sp.sockets, unid=!!(d.unid||sp.unid);
+      const sp=splitSockUnid(d.lines), sockets=+d.sockets||sp.sockets, unid=!!(d.unid||sp.unid), eth=!!(d.eth||sp.eth);
       const lines=sp.lines.filter(l=>{ const r=parseLine(l); return !(r && (r.key==='reqLevel'||r.key==='ilvl')); }).slice(0,20);
       const parsed=parseProps(lines); const price=normPrice(d.price);
       const id=newId();
       const cs=lcats(d).filter(catLabel);
       const item={id, categories:cs, category:cs[0], style:(d.style && STYLE_BY_ID[d.style] && cs.includes(STYLE_BY_ID[d.style].cat)) ? d.style : null, quality:d.quality||'normal', name:d.name.slice(0,40), base:(d.base||'').slice(0,20), lines,
-        props:withSock(parsed.props, sockets), cls:parsed.cls, sockets, unid, reqLevel:d.reqLevel||parsed.reqLevel||null, ilvl:d.ilvl||null, eth:!!(d.eth||parsed.eth),
+        props:withSock(parsed.props, sockets), cls:parsed.cls, sockets, unid, reqLevel:d.reqLevel||parsed.reqLevel||null, ilvl:d.ilvl||null, eth:!!(eth||parsed.eth),
         ladder:def.ladder, hc:def.hc, platform:def.platform, region:def.region, price, negotiable:!!price.negotiable, qty:Math.max(1, Math.round(+d.qty||1)), lot:!!d.lot && (+d.qty||1)>1,
         contact:def.contact, note:'', createdAt:Date.now(), status:'active', image:null};
       try{ item.image = await Store.putImage(id, await toJpeg(t.image)); }catch(e){ toast('截圖上傳失敗，物品仍會上架：'+(e.message||e), true); }
@@ -3913,7 +3922,7 @@ async function monTick(){
 /* ---------- capture -> OCR -> review dialog (multi-item) -> save ---------- */
 const _rvCache={};
 const rvEl = sel => _rvCache[sel] || (_rvCache[sel]=document.querySelector(sel));
-['#rvImg','#rvCrop','#rvCropBtn','#rvSnap','#rvName','#rvBase','#rvQual','#rvCat','#rvReq','#rvSock','#rvUnid','#rvLines','#rvRaw','#rvWarn','#rvTip','#rvChips','#rvSave','#rvSaveList','#rvSkip','#rvPrice','#rvPriceSum',
+['#rvImg','#rvCrop','#rvCropBtn','#rvSnap','#rvName','#rvBase','#rvQual','#rvCat','#rvReq','#rvSock','#rvUnid','#rvEth','#rvLines','#rvRaw','#rvWarn','#rvTip','#rvChips','#rvSave','#rvSaveList','#rvSkip','#rvPrice','#rvPriceSum',
  '#rvPrev','#rvNext','#rvPos','#rvThumbs','#rvSaveAll'].forEach(rvEl);
 rvEl('#rvSock').innerHTML = SOCK_OPTS;
 const rvCats = new CatPicker(rvEl('#rvCat'));
@@ -3981,7 +3990,7 @@ function showCurrent(){
   rvEl('#rvName').value = d.name||''; rvEl('#rvBase').value = d.base||'';
   rvEl('#rvQual').value = d.quality||'normal'; rvCats.set(lcats(d)); rvStyle.set(d.style);
   rvEl('#rvReq').value = d.reqLevel||'';
-  { const sp=splitSockUnid(d.lines); rvEl('#rvLines').value = sp.lines.join('\n'); rvEl('#rvSock').value=String(+d.sockets||sp.sockets||0); rvEl('#rvUnid').checked=!!(d.unid||sp.unid); }
+  { const sp=splitSockUnid(d.lines); rvEl('#rvLines').value = sp.lines.join('\n'); rvEl('#rvSock').value=String(+d.sockets||sp.sockets||0); rvEl('#rvUnid').checked=!!(d.unid||sp.unid); rvEl('#rvEth').checked=!!(d.eth||sp.eth); }
   autoForm(rvEl('#rvLines'), d.name, d.base);
   rvPE.set(d.price || null); rvPE.setQty(d.qty, d.lot);
   rvEl('#rvRaw').textContent = t.draft._raw || '（無）';
@@ -3996,7 +4005,7 @@ function rvCollect(){
   return { name:norm(rvEl('#rvName').value), base:norm(rvEl('#rvBase').value), quality:rvEl('#rvQual').value,
     categories: rvCats.get(), category: rvCats.get()[0] || null, style: rvStyle.get(), reqLevel: +rvEl('#rvReq').value || null,
     ...(()=>{ const sp=splitSockUnid(rvEl('#rvLines').value.split('\n').map(norm).filter(Boolean));
-      return {lines:sp.lines, sockets:+rvEl('#rvSock').value||sp.sockets, unid:rvEl('#rvUnid').checked||sp.unid}; })(),
+      return {lines:sp.lines, sockets:+rvEl('#rvSock').value||sp.sockets, unid:rvEl('#rvUnid').checked||sp.unid, eth:rvEl('#rvEth').checked||sp.eth}; })(),
     price: rvPE.get(), negotiable: rvPE.get().negotiable, qty: rvPE.getQty(), lot: rvPE.getLot() };
 }
 function rvPreview(){
@@ -4013,6 +4022,7 @@ function tooltipLite(l){
   if(l.unid) h += `<div class="unid">未辨識</div>`;
   for(const ln of l.lines) h += `<div class="stat">${esc(ln)}</div>`;
   if(+l.sockets>0) h += `<div class="stat">${sockLine(l)}</div>`;
+  if(l.eth) h += `<div class="eth">無形（無法修復）</div>`;
   return h;
 }
 async function saveItem(t, a){
