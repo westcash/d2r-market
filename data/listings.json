@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795918558065,
+ "updatedAt": 1795918578575,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -127,7 +127,7 @@
    "category": "cmx17gn7d",
    "style": null,
    "quality": "normal",
-   "name": "西方的世界之石碎片(第一章)",
+   "name": "西方的世界之石碎片",
    "base": "",
    "lines": [
     "無"
@@ -160,7 +160,8 @@
    "note": "",
    "createdAt": 1795918443939,
    "status": "active",
-   "image": null
+   "image": null,
+   "updatedAt": 1795918578573
   },
   {
    "id": "mx173v3q1bmae",
