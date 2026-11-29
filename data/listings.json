@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795918578575,
+ "updatedAt": 1795918810657,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -76,6 +76,59 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx17otb1ay3at",
+   "categories": [
+    "cmx16eo27",
+    "cmww9nm94"
+   ],
+   "category": "cmx16eo27",
+   "style": null,
+   "quality": "unique",
+   "name": "奧瑪斯之袍",
+   "base": "灰暮罩衣 精英 輕玄",
+   "lines": [
+    "+20% 施法速度",
+    "+15% 火焰技能傷害",
+    "+13% 冰寒技能傷害",
+    "+15% 閃電技能傷害",
+    "+3 至閃電新星 (只限魔法使)",
+    "+17 防禦",
+    "法力恢復 14%"
+   ],
+   "props": {
+    "fcr": 20,
+    "oneSkill": 3
+   },
+   "cls": "法師",
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 75,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1795918808413,
+   "status": "active",
+   "image": "images/mx17otb1ay3at.jpg"
+  },
   {
    "id": "mx17jg3jzuquv",
    "categories": [
