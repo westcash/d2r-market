@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795992872721,
+ "updatedAt": 1795992916537,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -360,7 +360,14 @@
    "note": "",
    "createdAt": 1795926507874,
    "status": "active",
-   "image": "images/mx1c9u8yl65gg.jpg"
+   "image": "images/mx1c9u8yl65gg.jpg",
+   "hold": {
+    "room": "",
+    "hide": false,
+    "note": "",
+    "at": 1795992916509
+   },
+   "updatedAt": 1795992916509
   },
   {
    "id": "mx1bf2ek096mq",
