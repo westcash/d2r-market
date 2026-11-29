@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795916709672,
+ "updatedAt": 1795916772070,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -80,7 +80,7 @@
    ],
    "category": "cmww9tf4b",
    "style": null,
-   "quality": "magic",
+   "quality": "normal",
    "name": "特等的聖甲蟲皮甲",
    "base": "",
    "lines": [
@@ -115,7 +115,8 @@
    "note": "",
    "createdAt": 1795916707746,
    "status": "active",
-   "image": "images/mx16fsf65eb9k.jpg"
+   "image": "images/mx16fsf65eb9k.jpg",
+   "updatedAt": 1795916772068
   },
   {
    "id": "mx162iwnnqxt7",
