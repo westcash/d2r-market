@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795953741358,
+ "updatedAt": 1795992872721,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -474,7 +474,14 @@
    "note": "",
    "createdAt": 1795921969721,
    "status": "active",
-   "image": "images/mx19kkl52pwyt.jpg"
+   "image": "images/mx19kkl52pwyt.jpg",
+   "hold": {
+    "room": "",
+    "hide": false,
+    "note": "",
+    "at": 1795992872705
+   },
+   "updatedAt": 1795992872705
   },
   {
    "id": "mx19irrel3f18",
