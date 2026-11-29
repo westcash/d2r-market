@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795916772070,
+ "updatedAt": 1795916801256,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -85,7 +85,8 @@
    "base": "",
    "lines": [
     "+15% 防禦強化",
-    "耐久度上限提高 10%"
+    "耐久度上限提高 10%",
+    "防禦:818"
    ],
    "props": {},
    "cls": null,
@@ -116,7 +117,7 @@
    "createdAt": 1795916707746,
    "status": "active",
    "image": "images/mx16fsf65eb9k.jpg",
-   "updatedAt": 1795916772068
+   "updatedAt": 1795916801255
   },
   {
    "id": "mx162iwnnqxt7",
