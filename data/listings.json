@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795919098669,
+ "updatedAt": 1795919153622,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -90,7 +90,7 @@
    "lines": [
     "攻擊時有 2% 機率施展等級 15 烈焰涌浪",
     "+10% 施法速度",
-    "+2% 火焰技能傷害",
+    "+4% 火焰技能傷害",
     "所有抗性 +7",
     "+3 擊殺生命恢復",
     "+2 擊殺法力恢復"
@@ -126,7 +126,8 @@
    "note": "",
    "createdAt": 1795919096587,
    "status": "active",
-   "image": "images/mx17uznvhijd6.jpg"
+   "image": "images/mx17uznvhijd6.jpg",
+   "updatedAt": 1795919153620
   },
   {
    "id": "mx17toreylqpl",
