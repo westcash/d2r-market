@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795921173064,
+ "updatedAt": 1795921309169,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -76,6 +76,60 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx196ddf1to3m",
+   "categories": [
+    "circlet"
+   ],
+   "category": "circlet",
+   "style": null,
+   "quality": "rare",
+   "name": "頭環",
+   "base": "寶冠",
+   "lines": [
+    "+2 亞馬遜技能等級",
+    "+20% 施法速度",
+    "擊中竊取 6% 法力",
+    "+9 生命",
+    "+87 法力",
+    "所有抗性 +19"
+   ],
+   "props": {
+    "classSkills": 2,
+    "fcr": 20,
+    "life": 9,
+    "mana": 87,
+    "allRes": 19
+   },
+   "cls": "亞馬遜",
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 67,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 9
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1795921307187,
+   "status": "active",
+   "image": "images/mx196ddf1to3m.jpg"
+  },
   {
    "id": "mx193gkylbaqy",
    "categories": [
