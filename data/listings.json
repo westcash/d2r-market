@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795919153622,
+ "updatedAt": 1795919171224,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -136,7 +136,7 @@
     "cmww9nm94"
    ],
    "category": "ring",
-   "style": null,
+   "style": "ring5",
    "quality": "unique",
    "name": "投索",
    "base": "戒指",
@@ -181,7 +181,8 @@
    "note": "",
    "createdAt": 1795919035802,
    "status": "active",
-   "image": "images/mx17toreylqpl.jpg"
+   "image": "images/mx17toreylqpl.jpg",
+   "updatedAt": 1795919171223
   },
   {
    "id": "mx17t739vscmy",
