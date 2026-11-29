@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>D2R 非天梯拍賣所</title>
+<title>D2R 非天梯拍賣市集</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -407,7 +407,7 @@ img.cav{border-color:var(--gold)}
 <header>
   <div class="wrap">
     <div class="top">
-      <div class="logo">D2R 非天梯拍賣所<small>暗黑破壞神 II 獄火重生 · 非天梯物品交易</small></div>
+      <div class="logo"><span id="siteTitle">D2R 非天梯拍賣市集</span><small id="siteSub">暗黑破壞神 II 獄火重生 · 非天梯物品交易</small></div>
       <div class="sp"></div>
       <span class="sync" id="sync"></span>
       <span class="nav" id="infoBtns"><button class="btn" id="bRunes">💎 符文價值參考</button><button class="btn" id="bAbout">ℹ 網站說明</button></span>
@@ -518,6 +518,9 @@ img.cav{border-color:var(--gold)}
             <div class="row" style="gap:6px;margin-top:6px"><input type="text" id="sFireAdmin" placeholder="站長的 Google 信箱（例如 you@gmail.com）" autocomplete="off"><button class="btn sm pri" id="sFireSave" style="flex:0 0 auto">儲存</button><button class="btn sm" id="sFireRules" style="flex:0 0 auto">產生安全規則</button></div>
             <div class="muted" id="sFireInfo" style="font-size:12px;margin-top:3px"></div>
             <textarea id="sFireRulesOut" rows="10" readonly style="width:100%;display:none;margin-top:6px;font-family:monospace;font-size:12px"></textarea></div>
+          <div class="fld"><label>網站標題（顯示在左上角和瀏覽器分頁，留空 = 「D2R 非天梯拍賣市集」）</label>
+            <div class="row" style="gap:6px"><input type="text" id="sTitle" maxlength="40" placeholder="D2R 非天梯拍賣市集"><button class="btn sm pri" id="sTitleSave" style="flex:0 0 auto">儲存</button></div>
+            <input type="text" id="sSub" maxlength="60" placeholder="副標題：暗黑破壞神 II 獄火重生 · 非天梯物品交易" style="margin-top:6px"></div>
           <div class="fld"><label>聊天室顯示的賣家名稱（買家看到你回覆時顯示的名字，留空 = 「賣家」）</label>
             <div class="row" style="gap:6px"><input type="text" id="sSeller" maxlength="20" placeholder="例如：拍賣所站長"><button class="btn sm pri" id="sSellerSave" style="flex:0 0 auto">儲存</button></div>
             <div class="row" style="gap:10px;margin-top:8px;justify-content:flex-start"><span id="sAvatarPrev" style="flex:0 0 auto"></span>
@@ -1924,7 +1927,7 @@ const Store = {
     const job = this.q.then(async()=>{
       setSync('儲存中…');
       const used = new Set(this.listings.flatMap(lcats));
-      const body = JSON.stringify({version:2, updatedAt:Date.now(), categories:customCats.filter(c=>used.has(c.id)), rangeFix:this.rangeFix, labelFix:this.labelFix, chat:publicChat(this.chat), styleImgs:this.styleImgs||{}, runeValues:this.runeValues||{}, about:this.about||'', seller:this.seller||'', sellerAvatar:this.sellerAvatar||'', listings:this.listings}, null, 1);
+      const body = JSON.stringify({version:2, updatedAt:Date.now(), categories:customCats.filter(c=>used.has(c.id)), rangeFix:this.rangeFix, labelFix:this.labelFix, chat:publicChat(this.chat), styleImgs:this.styleImgs||{}, runeValues:this.runeValues||{}, about:this.about||'', title:this.title||'', subtitle:this.subtitle||'', seller:this.seller||'', sellerAvatar:this.sellerAvatar||'', listings:this.listings}, null, 1);
       for(let attempt=0; attempt<2; attempt++){
         const r = await this.api(DATA_PATH, {method:'PUT', body:{message:msg, content:b64encUtf8(body), branch:GH.branch, ...(this.sha?{sha:this.sha}:{})}});
         if(r.ok){ const j=await r.json(); this.sha=j.content.sha; setSync('已儲存 · 網站約 1 分鐘後更新'); setTimeout(()=>setSync(''),6000); return; }
@@ -1965,6 +1968,8 @@ function parseData(text){
     Store.runeValues = {}; if(j && j.runeValues && typeof j.runeValues==='object') for(const [k,v] of Object.entries(j.runeValues)){ const n=+k; if(n>=1 && n<=33 && typeof v==='number' && isFinite(v) && v>=0) Store.runeValues[n]=v; }
     Store.about = (j && typeof j.about==='string') ? j.about.slice(0,8000) : '';
     Store.seller = (j && typeof j.seller==='string') ? j.seller.trim().slice(0,20) : '';
+    Store.title = (j && typeof j.title==='string') ? j.title.trim().slice(0,40) : '';
+    Store.subtitle = (j && typeof j.subtitle==='string') ? j.subtitle.trim().slice(0,60) : '';
     Store.sellerAvatar = (j && typeof j.sellerAvatar==='string' && /^(images\/|data:image\/)/.test(j.sellerAvatar)) ? j.sellerAvatar : '';
     { const c=(j&&j.chat&&typeof j.chat==='object')?j.chat:{}, t=parseTawk(c.tawk), f=c.fire&&typeof c.fire==='object'?parseFireCfg(JSON.stringify(c.fire)):null;
       if(f && typeof c.fire.adminHash==='string' && /^[0-9a-f]{64}$/.test(c.fire.adminHash)) f.adminHash=c.fire.adminHash;
@@ -2217,7 +2222,7 @@ function render(){
   else if(view==='capture'){ $('#capLogin').style.display = Store.admin?'none':''; $('#capBody').style.display = Store.admin?'':'none'; }
   else { renderSide(); renderGrid(); }
   if(openDetailId) renderDetail();
-  loadChat(); syncChat(); loadFire();
+  applyTitle(); loadChat(); syncChat(); loadFire();
   if(Chat.be){ renderBuyerChat(); renderSellerChat(); renderNavBadge(); chatNotifyBtn(); }
 }
 
@@ -2733,6 +2738,12 @@ const LocalChat = {
 };
 
 const sellerName = () => Store.seller || '賣家';
+const TITLE_DEF = 'D2R 非天梯拍賣市集', SUB_DEF = '暗黑破壞神 II 獄火重生 · 非天梯物品交易';
+const siteTitle = () => Store.title || TITLE_DEF;
+function applyTitle(){
+  $('#siteTitle').textContent = siteTitle(); $('#siteSub').textContent = Store.subtitle || SUB_DEF;
+  document.title = siteTitle() + (window.CHAT_DEMO ? '（單機測試版）' : '');
+}
 // round avatar: the seller's uploaded picture, otherwise the first character of the name
 function avatarHTML(from, r){
   if(from==='seller' && Store.sellerAvatar) return `<img class="cav" src="${esc(imgSrc(Store.sellerAvatar))}" alt="">`;
@@ -2909,7 +2920,7 @@ Chat.on(()=>{
       chatBeep();
       if(document.hidden && typeof Notification!=='undefined' && Notification.permission==='granted'){
         const r=Chat.be.rooms(true).find(x=>x.unreadSeller);
-        try{ const n=new Notification('D2R 拍賣所：新訊息', {body: r ? `${r.buyer&&r.buyer.name||'買家'}（${r.item&&r.item.name||''}）：${String(r.last||'').slice(0,60)}` : '有買家傳訊息給你', tag:'d2r-chat'}); n.onclick=()=>{ window.focus(); if(r){ SC.room=r.id; } location.hash='chat'; }; }catch(e){}
+        try{ const n=new Notification(siteTitle()+'：新訊息', {body: r ? `${r.buyer&&r.buyer.name||'買家'}（${r.item&&r.item.name||''}）：${String(r.last||'').slice(0,60)}` : '有買家傳訊息給你', tag:'d2r-chat'}); n.onclick=()=>{ window.focus(); if(r){ SC.room=r.id; } location.hash='chat'; }; }catch(e){}
       }
     }
   }
@@ -3116,7 +3127,7 @@ function exportListings(){
   const d2 = n=>String(n).padStart(2,'0');
   const day = t=>{ const d=new Date(t); return `${d.getFullYear()}/${d2(d.getMonth()+1)}/${d2(d.getDate())}`; };
   const now=new Date();
-  const out=[`D2R 非天梯拍賣所 · 上架清單`, `匯出時間：${day(now)} ${d2(now.getHours())}:${d2(now.getMinutes())}　共 ${list.length} 項（${list.reduce((a,l)=>a+stockOf(l),0)} 件）`, '='.repeat(40)];
+  const out=[`${siteTitle()} · 上架清單`, `匯出時間：${day(now)} ${d2(now.getHours())}:${d2(now.getMinutes())}　共 ${list.length} 項（${list.reduce((a,l)=>a+stockOf(l),0)} 件）`, '='.repeat(40)];
   list.forEach((l,i)=>{
     out.push(`${i+1}. ${l.name}${l.base&&l.base!==l.name?'（'+l.base+'）':''}　${QUAL_LABEL[l.quality]||''}　［${catLabels(l)}］${l.style&&STYLE_BY_ID[l.style]?'　樣式：'+(STYLE_BY_ID[l.style].size||STYLES[STYLE_BY_ID[l.style].cat].label)+' '+l.style.replace(/\D/g,''):''}`);
     if(l.reqLevel) out.push(`   需要等級 ${l.reqLevel}`);
@@ -3145,6 +3156,8 @@ function renderAdmin(){
   if(typeof tawkInfo==='function' && document.activeElement!==$('#sTawk')) tawkInfo();
   if(typeof fireInfo==='function') fireInfo();
   if(document.activeElement!==$('#sSeller')) $('#sSeller').value = Store.seller || '';
+  if(document.activeElement!==$('#sTitle')) $('#sTitle').value = Store.title || '';
+  if(document.activeElement!==$('#sSub')) $('#sSub').value = Store.subtitle || '';
   avatarPrev();
   renderStyleSettings(); renderRuneSettings();
   if(document.activeElement!==$('#sAbout')) $('#sAbout').value = Store.about || ABOUT_DEFAULT;
@@ -3346,6 +3359,11 @@ $('#sAvatarDel').onclick = async()=>{
   const old=Store.sellerAvatar; Store.sellerAvatar='';
   try{ await Store.commit('Remove seller avatar'); if(old) Store.delImage(old); toast('已移除頭像'); avatarPrev(); render(); }catch(err){ toast('儲存失敗：'+(err.message||err), true); }
 };
+$('#sTitleSave').onclick = async()=>{
+  Store.title = $('#sTitle').value.trim().slice(0,40); Store.subtitle = $('#sSub').value.trim().slice(0,60);
+  try{ await Store.commit('Set site title'); applyTitle(); toast('已更新網站標題'); }catch(e){ toast('儲存失敗：'+(e.message||e), true); }
+};
+$('#sTitle').oninput = $('#sSub').oninput = ()=>{ $('#siteTitle').textContent = $('#sTitle').value.trim() || TITLE_DEF; $('#siteSub').textContent = $('#sSub').value.trim() || SUB_DEF; };
 $('#sSellerSave').onclick = async()=>{
   Store.seller = $('#sSeller').value.trim().slice(0,20);
   try{ await Store.commit('Set seller name'); toast(Store.seller?`已儲存，買家會看到「${Store.seller}」`:'已改回顯示「賣家」'); render(); }catch(e){ toast('儲存失敗：'+(e.message||e), true); }
