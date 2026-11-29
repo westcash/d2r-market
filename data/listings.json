@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795915089944,
+ "updatedAt": 1795915571713,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -68,6 +68,56 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx15redycylk0",
+   "categories": [
+    "cmww9tf4b"
+   ],
+   "category": "cmww9tf4b",
+   "style": null,
+   "quality": "normal",
+   "name": "征戰權杖",
+   "base": "征戰權杖",
+   "lines": [
+    "+2 準確率",
+    "耐久度上限提高 12%",
+    "+2 至專注 (只限聖騎士)",
+    "+3 至祝福之鎚 (只限聖騎士)"
+   ],
+   "props": {
+    "ar": 2,
+    "treeSkills": 5,
+    "sockets": 5
+   },
+   "cls": "聖騎士",
+   "sockets": 5,
+   "unid": false,
+   "reqLevel": 18,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 32,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1795915569814,
+   "status": "active",
+   "image": "images/mx15redycylk0.jpg"
+  },
   {
    "id": "mx15g46rtn9lc",
    "categories": [
