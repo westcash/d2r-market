@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795922007305,
+ "updatedAt": 1795922020469,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -716,14 +716,9 @@
    "name": "獅鷲之眼",
    "base": "",
    "lines": [
-    "+1 所有技能",
-    "+25% 施法速度",
     "尚未辨識"
    ],
-   "props": {
-    "allSkills": 1,
-    "fcr": 25
-   },
+   "props": {},
    "cls": null,
    "sockets": 0,
    "unid": true,
@@ -752,7 +747,7 @@
    "createdAt": 1795917830966,
    "status": "active",
    "image": null,
-   "updatedAt": 1795922007303
+   "updatedAt": 1795922020467
   },
   {
    "id": "mx16k6lt5t856",
