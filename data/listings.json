@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795916914695,
+ "updatedAt": 1795917831007,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -72,6 +72,50 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx173v3q1bmae",
+   "categories": [
+    "cmww9nm94",
+    "cmx155a57"
+   ],
+   "category": "cmww9nm94",
+   "style": null,
+   "quality": "unique",
+   "name": "獅鷲之眼",
+   "base": "",
+   "lines": [
+    "當未辨識"
+   ],
+   "props": {},
+   "cls": null,
+   "sockets": 0,
+   "unid": true,
+   "reqLevel": 76,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1795917830966,
+   "status": "active",
+   "image": null
+  },
   {
    "id": "mx16k6lt5t856",
    "categories": [
