@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795917831007,
+ "updatedAt": 1795918443987,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -17,6 +17,10 @@
   {
    "id": "cmx16eo27",
    "label": "盔甲"
+  },
+  {
+   "id": "cmx17gn7d",
+   "label": "其它"
   }
  ],
  "rangeFix": {},
@@ -72,6 +76,49 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx17h02rguj7p",
+   "categories": [
+    "cmx17gn7d"
+   ],
+   "category": "cmx17gn7d",
+   "style": null,
+   "quality": "normal",
+   "name": "西方的世界之石碎片(第一章)",
+   "base": "",
+   "lines": [
+    "無"
+   ],
+   "props": {},
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": null,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 26,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 99,
+   "lot": true,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1795918443939,
+   "status": "active",
+   "image": null
+  },
   {
    "id": "mx173v3q1bmae",
    "categories": [
