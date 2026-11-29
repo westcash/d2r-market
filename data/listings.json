@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795921856797,
+ "updatedAt": 1795921887266,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -76,6 +76,60 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx19irrel3f18",
+   "categories": [
+    "circlet"
+   ],
+   "category": "circlet",
+   "style": null,
+   "quality": "rare",
+   "name": "頭環",
+   "base": "寶冠",
+   "lines": [
+    "+2 刺客技能等級",
+    "+20% 施法速度",
+    "附加 17 - 40 火焰傷害",
+    "+6 敏捷",
+    "+17 能量",
+    "所有抗性 +19"
+   ],
+   "props": {
+    "classSkills": 2,
+    "fcr": 20,
+    "dex": 6,
+    "ene": 17,
+    "allRes": 19
+   },
+   "cls": "刺客",
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 67,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1795921885706,
+   "status": "active",
+   "image": "images/mx19irrel3f18.jpg"
+  },
   {
    "id": "mx19i49o02wz0",
    "categories": [
