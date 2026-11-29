@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795823581106,
+ "updatedAt": 1795915045076,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -9,6 +9,10 @@
   {
    "id": "cmww9tf4b",
    "label": "鑲材"
+  },
+  {
+   "id": "cmx155a57",
+   "label": "頭盔"
   }
  ],
  "rangeFix": {},
@@ -20,7 +24,7 @@
    "authDomain": "d2r-salewebsite.firebaseapp.com",
    "projectId": "d2r-salewebsite",
    "appId": "1:971622129480:web:7e05174102af46e7199d7d",
-   "admin": "o78821@gmail.com"
+   "adminHash": "7348d5aa52b555a77cbbb2cfac5a920b23b6766ff015360974121138493c9be1"
   }
  },
  "styleImgs": {},
@@ -59,9 +63,55 @@
   "33": 1.5
  },
  "about": "",
+ "title": "",
+ "subtitle": "",
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx15g46rtn9lc",
+   "categories": [
+    "cmww9nm94",
+    "cmx155a57"
+   ],
+   "category": "cmww9nm94",
+   "style": null,
+   "quality": "unique",
+   "name": "惡魔頭骨 精英",
+   "base": "",
+   "lines": [
+    "尚未鑑定"
+   ],
+   "props": {},
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": null,
+   "ilvl": null,
+   "eth": true,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1795915043379,
+   "status": "active",
+   "image": "images/mx15g46rtn9lc.jpg"
+  },
   {
    "id": "mwwai2yscdcex",
    "categories": [
