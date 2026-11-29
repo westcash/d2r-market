@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1795915818858,
+ "updatedAt": 1795915945038,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -68,6 +68,57 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx15zeesvx6sr",
+   "categories": [
+    "cmww9nm94",
+    "cmx155a57"
+   ],
+   "category": "cmww9nm94",
+   "style": null,
+   "quality": "unique",
+   "name": "夜翼面紗",
+   "base": "",
+   "lines": [
+    "+2 所有技能",
+    "+15% 冰寒技能傷害",
+    "+106% 防禦強化",
+    "+18 敏捷",
+    "+8 冰寒吸收"
+   ],
+   "props": {
+    "allSkills": 2,
+    "dex": 18
+   },
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 67,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1795915943092,
+   "status": "active",
+   "image": "images/mx15zeesvx6sr.jpg"
+  },
   {
    "id": "mx15redycylk0",
    "categories": [
