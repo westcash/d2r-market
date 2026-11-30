@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1796032165067,
+ "updatedAt": 1796036512352,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -475,20 +475,50 @@
     "negotiable": false
    },
    "negotiable": false,
-   "qty": 1,
+   "qty": 0,
    "lot": false,
    "contact": "GoldenPika#3811",
    "note": "",
    "createdAt": 1795921969721,
-   "status": "active",
+   "status": "sold",
    "image": "images/mx19kkl52pwyt.jpg",
-   "hold": {
-    "room": "",
-    "hide": true,
-    "note": "",
-    "at": 1796032164987
-   },
-   "updatedAt": 1796032164987
+   "hold": null,
+   "updatedAt": 1796032164987,
+   "sales": [
+    {
+     "at": 1796036512344,
+     "price": {
+      "type": "rune",
+      "runes": [
+       {
+        "n": 31,
+        "qty": 1
+       },
+       {
+        "n": 28,
+        "qty": 1
+       }
+      ],
+      "negotiable": false
+     },
+     "n": 1
+    }
+   ],
+   "soldAt": 1796036512344,
+   "finalPrice": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 1
+     },
+     {
+      "n": 28,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   }
   },
   {
    "id": "mx19irrel3f18",
