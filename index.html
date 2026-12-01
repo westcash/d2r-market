@@ -419,6 +419,9 @@ img.cav{border-color:var(--gold)}
 .badge.hold.mine{background:#10301a;border-color:#2a6a3a;color:#9fe0a9}
 .chold{text-align:center;padding:8px 8px 0}
 .st.hold{color:#f0c870}
+.q-superior{color:#e8e8e8}
+.toolbar .qsel{flex:0 0 auto;width:auto;min-width:110px;cursor:pointer}
+.toolbar .qsel.on{border-color:var(--gold);color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -442,6 +445,7 @@ img.cav{border-color:var(--gold)}
     <main>
       <div class="toolbar">
         <div class="qwrap"><input type="search" class="search" id="fQ" autocomplete="off" placeholder="搜尋名稱或屬性…（例如：火、施法、喬丹）"><div class="qsug" id="qSug"></div></div>
+        <select class="search qsel" id="fQual" title="品質"><option value="">全部品質</option><option value="normal">普通</option><option value="magic">魔法</option><option value="rare">稀有</option><option value="unique">暗金</option><option value="superior">特等</option><option disabled>──────</option><option value="set">套裝</option><option value="runeword">符文之語</option><option value="crafted">手工</option></select>
         <div class="qwrap swrap"><input type="text" class="search" id="fSortQ" autocomplete="off" placeholder="排序：輸入屬性…"><div class="qsug" id="sSug"></div></div>
         <button class="btn" id="fClear" style="display:none">✕ 清除篩選與排序</button>
         <div class="vtoggle" id="vToggle"><button type="button" data-view="card" title="方塊">▦ 方塊</button><button type="button" data-view="list" title="條列">☰ 條列</button></div>
@@ -627,7 +631,7 @@ img.cav{border-color:var(--gold)}
     <div>
       <div class="row"><div class="fld"><label>名稱</label><input type="text" id="iName"></div><div class="fld"><label>基底</label><input type="text" id="iBase"></div></div>
       <div class="row">
-        <div class="fld"><label>品質</label><select id="iQual"><option value="unique">暗金</option><option value="set">套裝</option><option value="runeword">符文之語</option><option value="rare">稀有</option><option value="magic">魔法</option><option value="crafted">手工</option><option value="normal">普通</option></select></div>
+        <div class="fld"><label>品質</label><select id="iQual"><option value="unique">暗金</option><option value="set">套裝</option><option value="runeword">符文之語</option><option value="rare">稀有</option><option value="magic">魔法</option><option value="crafted">手工</option><option value="normal">普通</option><option value="superior">特等</option></select></div>
         <div class="fld" style="flex:2"><label>類別（可多選）</label><div id="iCat"></div><div id="iCatStyle"></div></div>
         <div class="fld" style="flex:0 0 90px"><label>需要等級</label><input type="number" id="iReq" min="1" max="99"></div>
       </div>
@@ -736,7 +740,7 @@ img.cav{border-color:var(--gold)}
         <div class="fld"><label>基底</label><input type="text" id="rvBase"></div>
       </div>
       <div class="row">
-        <div class="fld"><label>品質</label><select id="rvQual"><option value="unique">暗金</option><option value="set">套裝</option><option value="runeword">符文之語</option><option value="rare">稀有</option><option value="magic">魔法</option><option value="crafted">手工</option><option value="normal">普通</option></select></div>
+        <div class="fld"><label>品質</label><select id="rvQual"><option value="unique">暗金</option><option value="set">套裝</option><option value="runeword">符文之語</option><option value="rare">稀有</option><option value="magic">魔法</option><option value="crafted">手工</option><option value="normal">普通</option><option value="superior">特等</option></select></div>
         <div class="fld" style="flex:2"><label>類別（可多選）</label><div id="rvCat"></div><div id="rvCatStyle"></div></div>
         <div class="fld" style="flex:0 0 90px"><label>需要等級</label><input type="number" id="rvReq" min="1" max="99"></div>
         <div class="fld" style="flex:0 0 90px"><label>鑲孔數量</label><select id="rvSock"></select></div>
@@ -821,8 +825,10 @@ const CATS_BASE = [
   {id:'charm', hash:'charms', label:'咒符', icon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M12 7v10M9 12h6"/></svg>'},
 ];
 const getCats = () => [...CATS_BASE, ...customCats.map(c=>({id:c.id, hash:'c-'+c.id, label:c.label}))];
-const QUALS = [['unique','暗金'],['set','套裝'],['runeword','符文之語'],['rare','稀有'],['magic','魔法'],['crafted','手工'],['normal','普通']];
+const QUALS = [['unique','暗金'],['set','套裝'],['runeword','符文之語'],['rare','稀有'],['magic','魔法'],['crafted','手工'],['normal','普通'],['superior','特等']];
 const QUAL_LABEL = Object.fromEntries(QUALS);
+// 「特等的…」 white items count as 特等 even if they were listed as 普通
+const qualOf = l => l.quality==='superior' || ((!l.quality||l.quality==='normal') && /^特等/.test(l.name||'')) ? 'superior' : (l.quality||'normal');
 const PLATS = ['PC','PlayStation','Xbox','Switch'];
 const REGIONS = [['Asia','亞洲'],['Americas','美洲'],['Europe','歐洲']];
 const REGION_LABEL = Object.fromEntries(REGIONS);
@@ -2032,7 +2038,7 @@ function hideBanner(){ $('#banner').style.display='none'; }
 /* ================= filter state ================= */
 try{ localStorage.removeItem('d2r_watch'); }catch(e){}   // old bookmark list, no longer used
 const F0 = () => ({cat:'all', attrs:[], q:'', quals:[], status:'active', stats:[], cls:'any', req:'', rune:'any', pmin:'', pmax:'', nego:false, ladder:'any', hc:'any', plat:'any', region:'any', sort:'new'});
-let F = (()=>{ const o=ls.get('d2r_filters2', {}); return Object.assign(F0(), {q:o.q||'', sort:(o.sort&&!String(o.sort).startsWith('stat:'))?o.sort:'new', view:o.view==='list'?'list':'card', attrs:Array.isArray(o.attrs)?o.attrs.map(x=>typeof x==='string'?{id:x,min:'',max:''}:{id:x.id,min:x.min??'',max:x.max??''}):[]}); })();
+let F = (()=>{ const o=ls.get('d2r_filters2', {}); return Object.assign(F0(), {quals:Array.isArray(o.quals)?o.quals.filter(q=>QUAL_LABEL[q]).slice(0,1):[], q:o.q||'', sort:(o.sort&&!String(o.sort).startsWith('stat:'))?o.sort:'new', view:o.view==='list'?'list':'card', attrs:Array.isArray(o.attrs)?o.attrs.map(x=>typeof x==='string'?{id:x,min:'',max:''}:{id:x.id,min:x.min??'',max:x.max??''}):[]}); })();
 function saveF(){ const {cat, ...rest} = F; ls.set('d2r_filters2', rest); }
 const status = l => l.status==='sold' ? 'sold' : l.status==='cancelled' ? 'cancelled' : 'active';
 // 「約定交易進行中」: still on sale technically, but promised to one buyer (l.hold = {room, hide, at, note})
@@ -2055,7 +2061,7 @@ function applyFilters(list, ignoreCat){
     if(st==='cancelled') return false;
     if(!canSee(l)) return false;
     if(F.status!=='all' && st!==F.status) return false;
-    if(F.quals.length && !F.quals.includes(l.quality)) return false;
+    if(F.quals.length && !F.quals.includes(qualOf(l))) return false;
     if(F.hc!=='any' && l.hc!==F.hc) return false;
     if(F.plat!=='any' && l.platform!==F.plat) return false;
     if(F.region!=='any' && l.region!==F.region) return false;
@@ -2075,7 +2081,7 @@ function applyFilters(list, ignoreCat){
     for(const s of F.stats){ if(s.min!=='' && s.min!=null && eff(l, s.key) < +s.min) return false; }
     for(const fa of F.attrs||[]){ const at=attrById(fa.id); if(!at) continue; const v=attrVal(l, at); if(v==null) return false; if(fa.min!==''&&v<+fa.min) return false; if(fa.max!==''&&v>+fa.max) return false; }
     if(q){
-      const hay = [l.name,l.base,allLines(l).join(' '),l.note,fmtPzh(l.price),QUAL_LABEL[l.quality],catLabels(l),l.cls].join(' ').toLowerCase();
+      const hay = [l.name,l.base,allLines(l).join(' '),l.note,fmtPzh(l.price),QUAL_LABEL[l.quality],QUAL_LABEL[qualOf(l)],catLabels(l),l.cls].join(' ').toLowerCase();
       if(!q.split(' ').every(w=>hay.includes(w))) return false;
     }
     return true;
@@ -2235,7 +2241,7 @@ function renderGrid(){
     : list.map(cardHTML).join('');
 }
 function sortLabel(v){ const o=sortOptions().find(x=>x[0]===v); return o?o[1]:'最新上架'; }
-const filterActive = () => !!(F.q || (F.attrs||[]).length || F.sort!=='new');
+const filterActive = () => !!(F.q || (F.attrs||[]).length || (F.quals||[]).length || F.sort!=='new');
 // values present among current listings for an attribute (for range placeholders)
 function attrSpan(at){ const vs=(Store.listings||[]).filter(l=>status(l)!=='cancelled').map(l=>attrVal(l,at)).filter(v=>v!=null); return vs.length?[Math.min(...vs),Math.max(...vs)]:null; }
 function renderChips(){
@@ -2252,6 +2258,7 @@ function renderSide(){
   if(document.activeElement!==$('#fQ')) $('#fQ').value=F.q;
   if(document.activeElement!==$('#fSortQ')) $('#fSortQ').value=sortLabel(F.sort);
   renderChips();
+  $('#fQual').value = (F.quals||[])[0] || ''; $('#fQual').classList.toggle('on', !!(F.quals||[]).length);
   $('#fClear').style.display = filterActive() ? '' : 'none'; $('#vToggle').querySelectorAll('button').forEach(b=>b.classList.toggle('on', b.dataset.view===(F.view||'card'))); }
 // list view: one row per item
 function rowHTML(l){
@@ -2354,7 +2361,8 @@ $('#aChips').addEventListener('click', e=>{ const c=e.target.closest('[data-arm]
 let rT;
 $('#aChips').addEventListener('input', e=>{ const inp=e.target.closest('input[data-k]'); if(!inp) return; const fa=F.attrs.find(x=>x.id===inp.closest('.achip').dataset.aid); if(!fa) return;
   fa[inp.dataset.k]=inp.value.trim(); saveF(); clearTimeout(rT); rT=setTimeout(()=>{ renderTabs(); renderGrid(); },200); });
-$('#fClear').onclick=()=>{ F.q=''; F.attrs=[]; F.sort='new'; $('#fQ').value=''; saveF(); render(); };
+$('#fQual').onchange=e=>{ F.quals = e.target.value ? [e.target.value] : []; saveF(); render(); };
+$('#fClear').onclick=()=>{ F.q=''; F.attrs=[]; F.quals=[]; F.sort='new'; $('#fQ').value=''; saveF(); render(); };
 $('#grid').addEventListener('click', e=>{
   const c=e.target.closest('.card'); if(c) openDetail(c.dataset.id);
 });
