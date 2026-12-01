@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1796138161499,
+ "updatedAt": 1796138629365,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -117,11 +117,7 @@
     "runes": [
      {
       "n": 31,
-      "qty": 1
-     },
-     {
-      "n": 28,
-      "qty": 1
+      "qty": 3
      }
     ],
     "negotiable": false
@@ -133,7 +129,9 @@
    "note": "",
    "createdAt": 1796138159207,
    "status": "active",
-   "image": "images/mx4ua9gnlwh2a.jpg"
+   "image": "images/mx4ua9gnlwh2a.jpg",
+   "hold": null,
+   "updatedAt": 1796138629363
   },
   {
    "id": "mx4tz16robpd2",
