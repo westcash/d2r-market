@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1796138949342,
+ "updatedAt": 1796139023112,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -197,7 +197,7 @@
     "ring"
    ],
    "category": "ring",
-   "style": null,
+   "style": "ring2",
    "quality": "rare",
    "name": "兇殘旋螺",
    "base": "戒指",
@@ -246,7 +246,7 @@
    "status": "active",
    "image": "images/mx4ua9gnlwh2a.jpg",
    "hold": null,
-   "updatedAt": 1796138629363
+   "updatedAt": 1796139023110
   },
   {
    "id": "mx4tz16robpd2",
