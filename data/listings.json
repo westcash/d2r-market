@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1796036512352,
+ "updatedAt": 1796136562289,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -1101,9 +1101,14 @@
    "name": "獅鷲之眼",
    "base": "",
    "lines": [
+    "+1 所有技能",
+    "+25% 施法速度",
     "尚未辨識"
    ],
-   "props": {},
+   "props": {
+    "allSkills": 1,
+    "fcr": 25
+   },
    "cls": null,
    "sockets": 0,
    "unid": true,
@@ -1118,21 +1123,22 @@
     "type": "rune",
     "runes": [
      {
-      "n": 31,
+      "n": 28,
       "qty": 1
      }
     ],
     "negotiable": false
    },
    "negotiable": false,
-   "qty": 1,
+   "qty": 2,
    "lot": false,
    "contact": "GoldenPika#3811",
    "note": "",
    "createdAt": 1795917830966,
    "status": "active",
    "image": null,
-   "updatedAt": 1795922020467
+   "updatedAt": 1796136562285,
+   "hold": null
   },
   {
    "id": "mx16k6lt5t856",
