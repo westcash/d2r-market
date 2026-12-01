@@ -325,7 +325,7 @@ body.pip{margin:0;background:var(--panel);overflow:auto}
 .srow input.bad{border-color:#d55;background:#2a1010}
 .sadd{margin-top:6px}.sadd .saddq{width:100%;font-size:13px}
 .sadd .qsug{min-width:280px}
-.srow .sdel{background:none;border:0;color:var(--muted);cursor:pointer;font-size:14px;padding:0 4px;margin-left:auto}
+.srow .sdel{background:none;border:0;color:var(--muted);cursor:pointer;font-size:14px;padding:0 4px;margin-left:2px}
 .srow .sdel:hover{color:#e66}
 .srow.cust .stxt{color:#a7a7ff}
 .srow select.salt{width:auto;height:26px;padding:1px 4px;font-size:12.5px}
@@ -422,6 +422,19 @@ img.cav{border-color:var(--gold)}
 .q-superior{color:#e8e8e8}
 .toolbar .qsel{flex:0 0 auto;width:auto;min-width:110px;cursor:pointer}
 .toolbar .qsel.on{border-color:var(--gold);color:var(--gold2)}
+.sfmode{display:inline-flex;width:auto!important;border:1px solid var(--line2);border-radius:3px;overflow:hidden;margin-bottom:6px}
+.sfmode button{background:transparent;border:0;color:var(--muted);padding:4px 12px;cursor:pointer;font-size:13px}
+.sfmode button+button{border-left:1px solid var(--line2)}
+.sfmode button.on{background:#2a1e0c;color:var(--gold2)}
+.sgrip{cursor:grab;color:#6a5a40;user-select:none;padding:0 2px;font-size:13px;letter-spacing:-2px}
+.sgrip:active{cursor:grabbing}
+.smv{display:inline-flex;gap:2px;margin-left:auto}
+.smv button{background:transparent;border:1px solid #3a3022;color:var(--muted);font-size:10px;width:22px;height:20px;padding:0;border-radius:2px;cursor:pointer;line-height:1}
+.smv button:hover:not(:disabled){color:var(--gold2);border-color:var(--gold)}
+.smv button:disabled{opacity:.25;cursor:default}
+.srow.dragging{opacity:.4}
+.srow.drop-a{box-shadow:inset 0 2px 0 var(--gold2)}.srow.drop-b{box-shadow:inset 0 -2px 0 var(--gold2)}
+.srow.moved{background:#2a1e0c55;transition:background .5s}
 </style>
 </head>
 <body>
@@ -1697,18 +1710,39 @@ class StatForm{
     this.ta=ta; ta._sf=this; this.it=null;
     this.box=document.createElement('div'); this.box.className='sform'; this.box.style.display='none';
     this.back=document.createElement('a'); this.back.href='#'; this.back.className='sfback'; this.back.style.display='none'; this.back.textContent='↩ 改回屬性表單';
+    // 「屬性表單 / 純文字」 switch, remembered per browser
+    this.mbar=document.createElement('div'); this.mbar.className='sfmode';
+    this.mbar.innerHTML='<button type="button" data-m="form" title="一條一列，只填數值，可以調整順序">📋 屬性表單</button><button type="button" data-m="text" title="直接編輯文字，一行一條">📝 純文字</button>';
+    this.mbar.addEventListener('click', e=>{ const b=e.target.closest('[data-m]'); if(!b) return; SET.sfMode=b.dataset.m; saveSet();
+      if(b.dataset.m==='form') this.open(this.last||null, this.ta.value.split('\n')); else this.toText(); });
     this.adder=document.createElement('div'); this.adder.className='sadd nsugwrap';
     this.adder.innerHTML='<input type="text" class="saddq" placeholder="＋ 新增詞條：輸入字查詢，例如 火、施法、抗性、mf">';
-    ta.parentNode.insertBefore(this.box, ta); ta.after(this.back); this.back.after(this.adder);
+    ta.parentNode.insertBefore(this.mbar, ta); ta.parentNode.insertBefore(this.box, ta); ta.after(this.back); this.back.after(this.adder);
     attachStatSug(this.adder.querySelector('input'), (ti,rg,af)=>{ if(!this.box.innerHTML) this.open(this.last||null, this.ta.value.split('\n')); this.addRow(ti,rg,af); }, ()=>this.adderSize());
     this.box.addEventListener('input', e=>this.onInput(e));
     this.box.addEventListener('change', e=>this.onChange(e));
     this.box.addEventListener('click', e=>{
       const a=e.target.closest('[data-sf]'); if(a){ e.preventDefault(); this.toText(); return; }
-      const d=e.target.closest('[data-del]'); if(d){ this.rows.splice(+d.dataset.del,1); this.render(); this.sync(); }
+      const d=e.target.closest('[data-del]'); if(d){ this.rows.splice(+d.dataset.del,1); this.render(); this.sync(); return; }
+      const m=e.target.closest('[data-mv]'); if(m){ const [i,dir]=m.dataset.mv.split(':').map(Number); this.move(i, i+dir); }
     });
+    // drag a row by its ⋮⋮ handle to reorder
+    this.box.addEventListener('dragstart', e=>{ const g=e.target.closest('[data-grip]'); if(!g){ return; } this.dragI=+g.dataset.grip; e.dataTransfer.effectAllowed='move'; try{ e.dataTransfer.setData('text/plain',''); }catch(_){}
+      const el=this.rowEl(this.dragI); if(el){ el.classList.add('dragging'); try{ e.dataTransfer.setDragImage(el, 10, 10); }catch(_){} } });
+    this.box.addEventListener('dragover', e=>{ if(this.dragI==null) return; const r=e.target.closest('[data-row]'); if(!r) return; e.preventDefault();
+      const b=r.getBoundingClientRect(), after=e.clientY>b.top+b.height/2;
+      this.box.querySelectorAll('.drop-a,.drop-b').forEach(x=>x.classList.remove('drop-a','drop-b')); r.classList.add(after?'drop-b':'drop-a'); });
+    this.box.addEventListener('drop', e=>{ if(this.dragI==null) return; e.preventDefault(); const r=e.target.closest('[data-row]'); const from=this.dragI; this.dragI=null; if(!r) { this.render(); return; }
+      const b=r.getBoundingClientRect(); let to=+r.dataset.row + (e.clientY>b.top+b.height/2?1:0); if(to>from) to--; this.move(from, to); });
+    this.box.addEventListener('dragend', ()=>{ if(this.dragI!=null){ this.dragI=null; this.render(); } });
     this.back.addEventListener('click', e=>{ e.preventDefault(); this.open(this.last||null, this.ta.value.split('\n')); });
   }
+  move(from, to){
+    to=Math.max(0, Math.min(this.rows.length-1, to)); if(from===to||from<0||from>=this.rows.length) return;
+    const [R]=this.rows.splice(from,1); this.rows.splice(to,0,R); this.render(); this.sync();
+    const el=this.rowEl(to); if(el){ el.classList.add('moved'); setTimeout(()=>el.classList.remove('moved'), 500); }
+  }
+  setMode(m){ this.mbar.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on', b.dataset.m===m)); }
   // the text-mode adder offers charm affixes when the item is a magic charm
   adderSize(){ const n=this.last; return n && n[2]==='c' ? n[6] : null; }
   open(it, lines){
@@ -1724,7 +1758,7 @@ class StatForm{
     const usedR=new Set(), usedL=new Set();
     for(const [,ri,oi,li] of pairs){
       if(usedR.has(ri)||usedL.has(li)) continue; usedR.add(ri); usedL.add(li);
-      const R=this.rows[ri], v=rowValues(R.opts[oi], lines[li]); Object.assign(R, {sel:oi, vals:v.vals, skill:v.skill, on:true});
+      const R=this.rows[ri], v=rowValues(R.opts[oi], lines[li]); Object.assign(R, {sel:oi, vals:v.vals, skill:v.skill, on:true, li});
     }
     for(const R of this.rows) if(!R.vals) this.defaults(R);
     for(const R of this.rows){ const o=R.opts[R.sel]; o.r.forEach((g,i)=>{ if(g[0]!=null && g[0]===g[1]) R.vals[i]=g[0]; }); }
@@ -1737,17 +1771,20 @@ class StatForm{
           const v=rowValues(o, lines[li]), sc=c-(v.vals.every((x,i)=>inRange(x,o.r[i]))?0.2:0);
           if(!best || sc<best.sc) best={sc, o, v, af:{n:a.n, k:a.k, lv:a.lv}};
         } }
-      if(best){ this.rows.push({opts:[best.o], sel:0, on:true, vals:best.v.vals, skill:best.v.skill, custom:true, af:best.af}); usedL.add(li); }
+      if(best){ this.rows.push({opts:[best.o], sel:0, on:true, vals:best.v.vals, skill:best.v.skill, custom:true, af:best.af, li}); usedL.add(li); }
     }
     // leftover lines that read exactly like a game stat become editable rows too
     for(let li=0; li<lines.length; li++){
       if(usedL.has(li)) continue;
       let best=null, bc=0.12;
       for(const ti of addableTpls()){ const o={t:ti, r:tplNums(ti).map(()=>[null,null])}, c=rowCost(o, lines[li]); if(c<=bc){ bc=c; best=o; } }
-      if(best){ const v=rowValues(best, lines[li]); this.rows.push({opts:[best], sel:0, on:true, vals:v.vals, skill:v.skill, custom:true}); usedL.add(li); }
+      if(best){ const v=rowValues(best, lines[li]); this.rows.push({opts:[best], sel:0, on:true, vals:v.vals, skill:v.skill, custom:true, li}); usedL.add(li); }
+    }
+    // keep the order the lines were written in (the seller may have reordered them); empty rows follow
+    { const rs=this.rows.map((R,i)=>[R,i]); rs.sort((a,b)=>((a[0].li??1e9)-(b[0].li??1e9))||(a[1]-b[1])); this.rows=rs.map(x=>x[0]);
     }
     this.other=lines.filter((_,i)=>!usedL.has(i));
-    this.render(); this.box.style.display=''; this.ta.style.display='none'; this.back.style.display='none'; this.adder.style.display='none';
+    this.render(); this.box.style.display=''; this.ta.style.display='none'; this.back.style.display='none'; this.adder.style.display='none'; this.setMode('form');
     this.sync();
     return {matched:usedL.size, other:this.other.length};
   }
@@ -1757,15 +1794,15 @@ class StatForm{
     const hasSk=ITEMROWS.t[o.t].includes('@'); R.skill = hasSk && isZh(o.s) ? o.s : '';
     R.on = R.opts.length===1 && R.vals.every(v=>v!=null) && (!hasSk || !!R.skill);
   }
-  close(){ this.it=null; this.box.style.display='none'; this.box.innerHTML=''; this.ta.style.display=''; this.back.style.display='none'; this.adder.style.display=''; }
+  close(){ this.it=null; this.box.style.display='none'; this.box.innerHTML=''; this.ta.style.display=''; this.back.style.display='none'; this.adder.style.display=''; this.setMode('text'); }
   addRow(ti, rg, af){
     this.rows.push({opts:[{t:ti, r:rg || tplNums(ti).map(()=>[null,null])}], sel:0, on:true, vals:tplNums(ti).map(()=>null), skill:'', custom:true, af:af||null});
     this.render(); this.sync();
     const el=this.rowEl(this.rows.length-1), inp=el && el.querySelector('input.sin'); if(inp) inp.focus();
   }
-  toText(){ this.close(); this.back.style.display=''; }
+  toText(){ this.close(); }
   render(){
-    const h=[`<div class="sfhead"><span>${this.charm ? `${SIZE_LABEL[this.charm]}的詞綴 · 框內填數值，灰字是這個詞綴的數值範圍` : this.it ? `「${esc(this.it[0])}」的屬性 · 框內填數值，灰字是這件物品的數值範圍` : '屬性 · 用下方「新增詞條」加入，框內填數值'}</span><a href="#" data-sf="text">改用文字編輯</a></div>`];
+    const h=[`<div class="sfhead"><span>${this.charm ? `${SIZE_LABEL[this.charm]}的詞綴 · 框內填數值，灰字是這個詞綴的數值範圍` : this.it ? `「${esc(this.it[0])}」的屬性 · 框內填數值，灰字是這件物品的數值範圍` : '屬性 · 用下方「新增詞條」加入，框內填數值'}</span><span>拖曳 ⋮⋮ 或按 ▲▼ 調整順序</span></div>`];
     this.rows.forEach((R,ri)=>{
       const o=R.opts[R.sel], parts=ITEMROWS.t[o.t].split(SF_TOK); let vi=0, inner='';
       for(const p of parts){
@@ -1779,7 +1816,7 @@ class StatForm{
         else inner += esc(p);
       }
       const sel = R.opts.length>1 ? `<select class="salt" data-r="${ri}" title="這條屬性是隨機其中一種">${R.opts.map((x,i)=>`<option value="${i}" ${i===R.sel?'selected':''}>${esc(rowText(x,null,'',true))}</option>`).join('')}</select>` : '';
-      h.push(`<div class="srow ${R.on?'':'off'} ${R.custom?'cust':''}" data-row="${ri}"><input type="checkbox" class="son" data-on="${ri}" ${R.on?'checked':''} title="這件有這條屬性">${sel}${R.af?`<span class="fdk ${R.af.k==='p'?'pre':'suf'}" title="${R.af.lv?'需要等級 '+R.af.lv:''}">${R.af.k==='p'?'前綴':'後綴'} ${esc(R.af.n)}</span>`:''}<span class="stxt">${inner}</span>${R.custom?`<button type="button" class="sdel" data-del="${ri}" title="移除這條">✕</button>`:''}</div>`);
+      h.push(`<div class="srow ${R.on?'':'off'} ${R.custom?'cust':''}" data-row="${ri}"><span class="sgrip" draggable="true" data-grip="${ri}" title="拖曳調整順序">⋮⋮</span><input type="checkbox" class="son" data-on="${ri}" ${R.on?'checked':''} title="這件有這條屬性">${sel}${R.af?`<span class="fdk ${R.af.k==='p'?'pre':'suf'}" title="${R.af.lv?'需要等級 '+R.af.lv:''}">${R.af.k==='p'?'前綴':'後綴'} ${esc(R.af.n)}</span>`:''}<span class="stxt">${inner}</span><span class="smv"><button type="button" data-mv="${ri}:-1" title="往上移" ${ri===0?'disabled':''}>▲</button><button type="button" data-mv="${ri}:1" title="往下移" ${ri===this.rows.length-1?'disabled':''}>▼</button></span>${R.custom?`<button type="button" class="sdel" data-del="${ri}" title="移除這條">✕</button>`:''}</div>`);
     });
     h.push(`<div class="sadd nsugwrap"><input type="text" class="saddq" placeholder="＋ 新增詞條：輸入字查詢，例如 火、施法、抗性、mf"></div>`);
     h.push(`<div class="sother"><div class="muted">其他屬性（資料庫裡沒有的行，例如套裝加成、無形、鑲孔），一行一條</div><textarea rows="${Math.max(2,this.other.length)}" data-other="1">${esc(this.other.join('\n'))}</textarea></div>`);
@@ -1820,6 +1857,8 @@ const statForm = ta => ta._sf || new StatForm(ta);
 // open the form when the name is a database item; otherwise plain text
 function autoForm(ta, name, base){
   const it=dbItemByName(name), sz=!it && charmSize({name, base});
+  if(SET.sfMode==='text'){ const f=statForm(ta); f.close(); f.last = it || (sz ? CHARM_BASES.find(c=>c[6]===sz) : null); return; }
+  if(SET.sfMode==='form' && !it && !sz){ statForm(ta).open(null, ta.value.split('\n')); return; }
   if(it && (rowsForItem(it)||[]).length) statForm(ta).open(it, ta.value.split('\n'));
   else if(sz) statForm(ta).open(CHARM_BASES.find(c=>c[6]===sz), ta.value.split('\n'));
   else { statForm(ta).close(); ta._sf.last=null; }
