@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1796138918628,
+ "updatedAt": 1796138949342,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -82,7 +82,7 @@
     "ring"
    ],
    "category": "ring",
-   "style": null,
+   "style": "ring1",
    "quality": "rare",
    "name": "戒指",
    "base": "",
@@ -106,7 +106,7 @@
    },
    "cls": null,
    "sockets": 0,
-   "unid": true,
+   "unid": false,
    "reqLevel": 48,
    "ilvl": null,
    "eth": false,
@@ -137,7 +137,7 @@
    "status": "active",
    "image": "images/mx4ulej8t75gw.jpg",
    "hold": null,
-   "updatedAt": 1796138918626
+   "updatedAt": 1796138949340
   },
   {
    "id": "mx4ukx06ha0m9",
