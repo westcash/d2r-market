@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1796138629365,
+ "updatedAt": 1796138657929,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -76,6 +76,58 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx4ukx06ha0m9",
+   "categories": [
+    "amulet"
+   ],
+   "category": "amulet",
+   "style": null,
+   "quality": "crafted",
+   "name": "護身符",
+   "base": "",
+   "lines": [
+    "+2 刺客技能等級",
+    "+19% 施法速度",
+    "+99 法力",
+    "法力恢復 6%",
+    "火焰抗性 +15%"
+   ],
+   "props": {
+    "classSkills": 2,
+    "fcr": 19,
+    "mana": 99,
+    "fireRes": 15
+   },
+   "cls": "刺客",
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 89,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 4
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1796138656278,
+   "status": "active",
+   "image": "images/mx4ukx06ha0m9.jpg"
+  },
   {
    "id": "mx4ua9gnlwh2a",
    "categories": [
