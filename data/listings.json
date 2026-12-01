@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1796137657708,
+ "updatedAt": 1796138161499,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -76,6 +76,65 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx4ua9gnlwh2a",
+   "categories": [
+    "ring"
+   ],
+   "category": "ring",
+   "style": null,
+   "quality": "rare",
+   "name": "兇殘旋螺",
+   "base": "戒指",
+   "lines": [
+    "+10% 施法速度",
+    "擊中竊取 7% 生命",
+    "電擊抗性 +10%",
+    "火焰抗性 +10%",
+    "毒素抗性 +10%",
+    "中毒的時效縮短 25%",
+    "冰寒抗性 +38%"
+   ],
+   "props": {
+    "fcr": 10,
+    "lightRes": 10,
+    "fireRes": 10,
+    "poisRes": 10,
+    "coldRes": 38
+   },
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 65,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 1
+     },
+     {
+      "n": 28,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1796138159207,
+   "status": "active",
+   "image": "images/mx4ua9gnlwh2a.jpg"
+  },
   {
    "id": "mx4tz16robpd2",
    "categories": [
