@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1796137416770,
+ "updatedAt": 1796137637591,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -76,6 +76,62 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mx4tz16robpd2",
+   "categories": [
+    "ring"
+   ],
+   "category": "ring",
+   "style": null,
+   "quality": "rare",
+   "name": "蛇魔旋迴",
+   "base": "戒指",
+   "lines": [
+    "+10% 施法速度",
+    "+5 最小傷害",
+    "附加 1 - 4 火焰傷害",
+    "冰寒抗性 +11%",
+    "電擊抗性 +19%",
+    "火焰抗性 +11%",
+    "毒素抗性 +36%"
+   ],
+   "props": {
+    "fcr": 10,
+    "minDmg": 5,
+    "coldRes": 11,
+    "lightRes": 19,
+    "fireRes": 11,
+    "poisRes": 36
+   },
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 48,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 28,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1796137635267,
+   "status": "active",
+   "image": "images/mx4tz16robpd2.jpg"
+  },
   {
    "id": "mx4tub1zo08sr",
    "categories": [
