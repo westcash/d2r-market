@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1796209340475,
+ "updatedAt": 1796217030738,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -1828,8 +1828,37 @@
    "contact": "GoldenPika#3811",
    "note": "",
    "createdAt": 1795621202308,
-   "status": "active",
-   "image": "images/mwwai2yscdcex.jpg"
+   "status": "sold",
+   "image": "images/mwwai2yscdcex.jpg",
+   "qty": 0,
+   "sales": [
+    {
+     "at": 1796217030728,
+     "price": {
+      "type": "rune",
+      "runes": [
+       {
+        "n": 31,
+        "qty": 1
+       }
+      ],
+      "negotiable": false
+     },
+     "n": 1
+    }
+   ],
+   "hold": null,
+   "soldAt": 1796217030728,
+   "finalPrice": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   }
   },
   {
    "id": "mwwaelv44l9wy",
