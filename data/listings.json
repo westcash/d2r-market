@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797008042924,
+ "updatedAt": 1797008050183,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -1840,7 +1840,7 @@
    "contact": "GoldenPika#3811",
    "note": "",
    "createdAt": 1795915043379,
-   "status": "active",
+   "status": "cancelled",
    "image": "images/mx15g46rtn9lc.jpg",
    "updatedAt": 1795915089943
   },
