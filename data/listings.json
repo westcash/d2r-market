@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797008031983,
+ "updatedAt": 1797008039402,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -1762,14 +1762,42 @@
     "negotiable": false
    },
    "negotiable": false,
-   "qty": 1,
+   "qty": 0,
    "lot": false,
    "contact": "GoldenPika#3811",
    "note": "",
    "createdAt": 1795915569814,
-   "status": "active",
+   "status": "sold",
    "image": "images/mx15redycylk0.jpg",
-   "updatedAt": 1795915818856
+   "updatedAt": 1795915818856,
+   "sales": [
+    {
+     "at": 1797008039305,
+     "price": {
+      "type": "rune",
+      "runes": [
+       {
+        "n": 32,
+        "qty": 1
+       }
+      ],
+      "negotiable": false
+     },
+     "n": 1
+    }
+   ],
+   "hold": null,
+   "soldAt": 1797008039305,
+   "finalPrice": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 32,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   }
   },
   {
    "id": "mx15g46rtn9lc",
