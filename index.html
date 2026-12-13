@@ -479,7 +479,7 @@ img.cav{border-color:var(--gold)}
       <div class="logo"><span id="siteTitle">D2R 非天梯拍賣市集</span><small id="siteSub">暗黑破壞神 II 獄火重生 · 非天梯物品交易</small></div>
       <div class="sp"></div>
       <span class="sync" id="sync"></span>
-      <span class="nav" id="infoBtns"><button class="btn" id="bWants" style="display:none">📝 求購板</button><button class="btn" id="bRunes">💎 符文價值參考</button><button class="btn" id="bAbout">ℹ 網站說明</button></span>
+      <span class="nav" id="infoBtns"><button class="btn" id="bWants" style="display:none">📥 站長收購</button><button class="btn" id="bRunes">💎 符文價值參考</button><button class="btn" id="bAbout">ℹ 網站說明</button></span>
       <span class="nav" id="navBtns"></span>
     </div>
     <nav class="tabs" id="tabs"></nav>
@@ -494,21 +494,17 @@ img.cav{border-color:var(--gold)}
     <div class="hcats" id="hCats"></div>
   </section>
 
-  <!-- ===== 求購板 ===== -->
+  <!-- ===== 站長收購 ===== -->
   <section id="viewWants" style="display:none;padding:18px 0 60px">
-    <div class="wants-h"><div><h2>📝 求購板</h2><div class="muted">找不到想要的物品？留下求購，賣家有貨會在聊天室通知你。</div></div><span class="sp"></span><button class="btn pri" id="wNewBtn">＋ 我要求購</button></div>
+    <div class="wants-h"><div><h2>📥 站長收購</h2><div class="muted">以下是我正在收的物品。你有的話，按「💬 我有這件」跟我聯絡。</div></div><span class="sp"></span><button class="btn pri" id="wNewBtn" style="display:none">＋ 新增收購</button></div>
     <div class="apanel wform" id="wForm" style="display:none">
       <div class="row" style="gap:10px;flex-wrap:wrap">
-        <div class="fld" style="flex:2 1 260px"><label>想要的物品 *</label><input type="text" id="wItem" maxlength="60" placeholder="例如：謎團 盔甲 3孔、+2 至專注權杖"></div>
-        <div class="fld" style="flex:1 1 180px"><label>願意出價</label><input type="text" id="wOffer" maxlength="60" placeholder="例如：#30 貝 ×1，或可議"></div>
+        <div class="fld" style="flex:2 1 260px"><label>要收的物品 *</label><input type="text" id="wItem" maxlength="60" placeholder="例如：謎團 盔甲 3孔、+2 至專注權杖"></div>
+        <div class="fld" style="flex:1 1 180px"><label>收購價</label><input type="text" id="wOffer" maxlength="60" placeholder="例如：#30 貝 ×1，或可議"></div>
+        <div class="fld" style="flex:0 0 110px"><label>數量（0 = 不限）</label><input type="number" id="wQty" min="0" max="99" value="0"></div>
       </div>
-      <div class="row" style="gap:10px;flex-wrap:wrap">
-        <div class="fld" style="flex:1 1 180px"><label>您的名稱 *</label><input type="text" id="wName" maxlength="40" placeholder="遊戲角色名或暱稱"></div>
-        <div class="fld" style="flex:1 1 180px"><label>聯絡方式（選填，只有賣家看得到）</label><input type="text" id="wContact" maxlength="60" placeholder="例如 Battle.net ID"></div>
-      </div>
-      <div class="fld"><label>補充說明（選填）</label><input type="text" id="wNote" maxlength="200" placeholder="例如：屬性至少要 +2 技能、要無形的"></div>
-      <div class="row" style="gap:8px;justify-content:flex-end"><button class="btn" id="wCancel">取消</button><button class="btn pri" id="wSubmit">送出求購</button></div>
-      <div class="muted" style="font-size:12px;margin-top:4px">送出後會開一個你和賣家的聊天室，賣家有貨會在裡面通知你。求購內容（物品、出價、名稱、說明）會公開顯示在求購板上。</div>
+      <div class="fld"><label>條件說明（選填）</label><input type="text" id="wNote" maxlength="200" placeholder="例如：屬性至少 +2 技能、要無形的、完美屬性加價"></div>
+      <div class="row" style="gap:8px;justify-content:flex-end"><button class="btn" id="wCancel">取消</button><button class="btn pri" id="wSubmit">儲存</button></div>
     </div>
     <div class="chips" id="wF" style="margin:12px 0"></div>
     <div id="wList" class="wlist"></div>
@@ -2101,7 +2097,7 @@ const Store = {
     const job = this.q.then(async()=>{
       setSync('儲存中…');
       const used = new Set(this.listings.flatMap(lcats));
-      const body = JSON.stringify({version:2, updatedAt:Date.now(), categories:customCats.filter(c=>used.has(c.id)), rangeFix:this.rangeFix, labelFix:this.labelFix, chat:publicChat(this.chat), styleImgs:this.styleImgs||{}, runeValues:this.runeValues||{}, about:this.about||'', title:this.title||'', subtitle:this.subtitle||'', contacts:this.contacts||'', homeOff:!!this.homeOff, seller:this.seller||'', sellerAvatar:this.sellerAvatar||'', listings:this.listings}, null, 1);
+      const body = JSON.stringify({version:2, updatedAt:Date.now(), categories:customCats.filter(c=>used.has(c.id)), rangeFix:this.rangeFix, labelFix:this.labelFix, chat:publicChat(this.chat), styleImgs:this.styleImgs||{}, runeValues:this.runeValues||{}, about:this.about||'', title:this.title||'', subtitle:this.subtitle||'', contacts:this.contacts||'', buys:this.buys||[], homeOff:!!this.homeOff, seller:this.seller||'', sellerAvatar:this.sellerAvatar||'', listings:this.listings}, null, 1);
       for(let attempt=0; attempt<2; attempt++){
         const r = await this.api(DATA_PATH, {method:'PUT', body:{message:msg, content:b64encUtf8(body), branch:GH.branch, ...(this.sha?{sha:this.sha}:{})}});
         if(r.ok){ const j=await r.json(); this.sha=j.content.sha; setSync('已儲存 · 網站約 1 分鐘後更新'); setTimeout(()=>setSync(''),6000); return; }
@@ -2144,6 +2140,7 @@ function parseData(text){
     Store.seller = (j && typeof j.seller==='string') ? j.seller.trim().slice(0,20) : '';
     Store.title = (j && typeof j.title==='string') ? j.title.trim().slice(0,40) : '';
     Store.contacts = (j && typeof j.contacts==='string') ? j.contacts.slice(0,1500) : '';
+    Store.buys = (j && Array.isArray(j.buys) ? j.buys : []).filter(b=>b&&typeof b.item==='string').slice(0,200).map(b=>({id:String(b.id||newId()).slice(0,40), item:b.item.slice(0,60), offer:String(b.offer||'').slice(0,60), qty:Math.max(0,Math.min(99,+b.qty||0)), note:String(b.note||'').slice(0,200), status:b.status==='done'?'done':'open', createdAt:+b.createdAt||Date.now()}));
     Store.homeOff = !!(j && j.homeOff);
     Store.subtitle = (j && typeof j.subtitle==='string') ? j.subtitle.trim().slice(0,60) : '';
     Store.sellerAvatar = (j && typeof j.sellerAvatar==='string' && /^(images\/|data:image\/)/.test(j.sellerAvatar)) ? j.sellerAvatar : '';
@@ -2417,7 +2414,7 @@ function render(){
   else { renderSide(); renderGrid(); }
   if(openDetailId) renderDetail();
   if(pendingItem && Store.loaded){ const id=pendingItem; pendingItem=null; openDetail(id); }
-  $('#bWants').style.display = Chat.be && Chat.be.wants ? '' : 'none';
+  $('#bWants').style.display = (Store.buys||[]).some(b=>b.status==='open') || Store.admin ? '' : 'none';
   applyTitle(); loadChat(); syncChat(); loadFire();
   if(Chat.be){ renderBuyerChat(); renderSellerChat(); renderNavBadge(); chatNotifyBtn(); }
 }
@@ -2437,7 +2434,7 @@ function renderHome(){
     <div class="hc-list">${items.length ? items.map((c,i)=>{ const url=/^https?:\/\/\S+$/i.test(c.v);
         return `<div class="hc-item">${c.k?`<span class="hc-k">${esc(c.k)}</span>`:''}<span class="hc-v">${url?`<a href="${esc(c.v)}" target="_blank" rel="noopener">${esc(c.v)}</a>`:esc(c.v)}</span>${url||/時間|時段/.test(c.k)?'':`<button class="btn sm" data-hcopy="${i}">複製</button>`}</div>`; }).join('')
       : `<div class="muted">${Store.admin?'尚未設定聯絡方式：到「管理後台 → 設定 → 首頁聯絡方式」填寫。':'賣家尚未提供聯絡方式。'}</div>`}</div>
-    ${chatHint}<div class="hc-btns"><button class="btn" data-hgo="all">🛒 逛全部物品</button>${Chat.be&&Chat.be.wants?'<button class="btn" data-hgo="wants">📝 求購板</button>':''}<button class="btn" id="hAbout">ℹ 網站說明</button></div>`;
+    ${chatHint}<div class="hc-btns"><button class="btn" data-hgo="all">🛒 逛全部物品</button>${(Store.buys||[]).some(b=>b.status==='open')?'<button class="btn" data-hgo="wants">📥 站長收購</button>':''}<button class="btn" id="hAbout">ℹ 網站說明</button></div>`;
   $('#hContact').querySelectorAll('[data-hcopy]').forEach(b=>b.onclick=()=>copy(items[+b.dataset.hcopy].v, '已複製'));
   $('#hAbout').onclick=showAbout;
   // one card per category that has something on sale
@@ -3050,10 +3047,10 @@ function msgHTML(m, me, r){
   if(m.kind==='inquiry' || m.kind==='want'){
     const it=r.item||{}, b=r.buyer||{}, note=(m.data&&m.data.note)||'';
     return `<div class="cm ${mine?'me':''}">${avatarHTML(m.from, r)}<div class="cw"><div class="cwho">${who}</div><div class="cinq">
-      <div class="ci-h">${m.kind==='want'?'📝 求購':'💬 詢問這件'}</div>
+      <div class="ci-h">${m.kind==='want'?'📥 我有這件（回應站長收購）':'💬 詢問這件'}</div>
       <div class="ci-n q-${esc(it.quality||'normal')}">${esc(it.name||'')}${it.base&&it.base!==it.name?`<span class="muted">（${esc(it.base)}）</span>`:''}</div>
       ${(it.lines||[]).length?`<div class="ci-l">${(it.lines||[]).map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:''}
-      <dl><dt>${m.kind==='want'?'出價':'價格'}</dt><dd class="price">${esc(it.price||'')}</dd><dt>${m.kind==='want'?'求購者':'買家'}</dt><dd>${esc(b.name||'')}</dd>${m.kind==='want'?'':`<dt>交易時間</dt><dd>${esc(b.time||'未填')}</dd>`}${b.contact?`<dt>聯絡方式</dt><dd>${esc(b.contact)}</dd>`:''}${r.listingId?`<dt>物品編號</dt><dd>${esc(r.listingId)}</dd>`:''}</dl>
+      <dl><dt>${m.kind==='want'?'收購價':'價格'}</dt><dd class="price">${esc(it.price||'')}</dd><dt>${m.kind==='want'?'賣方':'買家'}</dt><dd>${esc(b.name||'')}</dd><dt>交易時間</dt><dd>${esc(b.time||'未填')}</dd>${b.contact?`<dt>聯絡方式</dt><dd>${esc(b.contact)}</dd>`:''}${r.listingId?`<dt>物品編號</dt><dd>${esc(r.listingId)}</dd>`:''}</dl>
       ${note?`<div class="ci-note">${esc(note)}</div>`:''}
     </div><i>${fmtClock(m.at)}</i></div></div>`;
   }
@@ -3187,7 +3184,7 @@ function renderSellerChat(){
   $('#chRoom').classList.toggle('empty', !r);
   if(!r){ $('#chHead').innerHTML='<div class="muted" style="padding:40px;text-align:center">← 從左邊選一個聊天室</div>'; $('#chMsgs').innerHTML=''; $('#chFoot').innerHTML=''; $('#chFoot').dataset.room=''; $('#chMsgs').dataset.room=''; return; }
   const l=Store.listings.find(x=>x.id===r.listingId), b=r.buyer||{}, it=r.item||{};
-  const lst = r.wantId ? '<span class="rtag st-open">📝 求購</span>' : !l ? '<span class="rtag st-closed">物品已刪除</span>' : ({active:'<span class="rtag st-open">販售中</span>', sold:'<span class="rtag st-deal">已售出</span>', cancelled:'<span class="rtag st-closed">已下架</span>'}[status(l)]||'');
+  const lst = r.wantId ? '<span class="rtag st-open">📥 收購</span>' : !l ? '<span class="rtag st-closed">物品已刪除</span>' : ({active:'<span class="rtag st-open">販售中</span>', sold:'<span class="rtag st-deal">已售出</span>', cancelled:'<span class="rtag st-closed">已下架</span>'}[status(l)]||'');
   $('#chHead').innerHTML = `<div class="chh">
     <button class="btn sm chback" id="chBack">← 列表</button>
     <div class="chh1"><b class="q-${esc(it.quality||'normal')} ${l?'lnk':''}" id="chItem">${esc(it.name||'')}</b> ${lst} <span class="price">${esc(it.price||'')}</span> <span class="muted">#${esc(r.listingId||'')}</span></div>
@@ -3266,50 +3263,77 @@ async function openPendingRoom(){
   try{ await Chat.be.claim(id); buyerChatOpen(id); toast('已回到聊天室，這台裝置之後也會記得它'); }
   catch(e){ toast('打不開這個聊天室：'+(e.message||e), true); }
 }
-/* ---------- 求購板 ---------- */
-const WF = {f:'open'};
+/* ---------- 站長收購: what the seller wants to buy (public list in listings.json) ---------- */
+const WF = {f:'open', edit:null};
 function renderWants(){
-  if(!Chat.be || !Chat.be.wants){ $('#wList').innerHTML='<div class="empty">求購板需要先開啟網站聊天室（管理後台 → 設定 → 買家聊天室）。</div>'; $('#wNewBtn').style.display='none'; $('#wF').innerHTML=''; return; }
-  $('#wNewBtn').style.display='';
-  const all=Chat.be.wants(), me=Chat.be.uid && Chat.be.uid(), admin=Store.admin && Chat.be.isAdmin;
-  const cnt={open:all.filter(w=>w.status==='open').length, mine:all.filter(w=>w.uid&&w.uid===me).length, all:all.length};
-  $('#wF').innerHTML=[['open','求購中'],['mine','我的求購'],['all','全部']].filter(([k])=>k!=='mine'||cnt.mine).map(([k,t])=>`<span class="chip ${WF.f===k?'on':''}" data-wf="${k}">${t} ${cnt[k]}</span>`).join('');
+  const admin=Store.admin, all=(Store.buys||[]).slice().sort((a,b)=>(a.status!==b.status?(a.status==='open'?-1:1):0)||b.createdAt-a.createdAt);
+  $('#wNewBtn').style.display = admin ? '' : 'none';
+  const cnt={open:all.filter(b=>b.status==='open').length, all:all.length};
+  $('#wF').innerHTML = admin ? [['open','收購中'],['all','全部（含已結束）']].map(([k,t])=>`<span class="chip ${WF.f===k?'on':''}" data-wf="${k}">${t} ${cnt[k]}</span>`).join('') : '';
   $('#wF').querySelectorAll('[data-wf]').forEach(el=>el.onclick=()=>{ WF.f=el.dataset.wf; renderWants(); });
-  const list=all.filter(w=>WF.f==='all'||(WF.f==='mine'?w.uid===me:w.status==='open'));
-  $('#wList').innerHTML = list.length ? list.map(w=>{ const mine=w.uid&&w.uid===me;
-      return `<div class="wcard ${w.status!=='open'?'done':''}">
-        <div class="wc1"><b class="wi">${esc(w.item)}</b>${w.status!=='open'?'<span class="rtag st-deal">已結束</span>':''}${mine?'<span class="rtag st-open">我的</span>':''}<span class="sp"></span><i class="muted">${fmtClock(w.createdAt)}</i></div>
-        <div class="wc2"><span class="muted">出價</span> <span class="price">${esc(w.offer||'可議')}</span>　<span class="muted">求購者</span> ${esc(w.name||'')}</div>
-        ${w.note?`<div class="wc3">${esc(w.note)}</div>`:''}
-        <div class="wc4">${mine?`<button class="btn sm" data-wroom="${esc(w.room||'')}">💬 我的聊天室</button>${w.status==='open'?`<button class="btn sm" data-wst="${esc(w.id)}:done">已買到 / 結束</button>`:`<button class="btn sm" data-wst="${esc(w.id)}:open">重新開放</button>`}<button class="btn sm danger" data-wdel="${esc(w.id)}">刪除</button>`:''}
-          ${admin&&!mine?`<button class="btn sm pri" data-wseller="${esc(w.room||'')}">💬 回覆求購者</button>${w.status==='open'?`<button class="btn sm" data-wst="${esc(w.id)}:done">結束</button>`:''}<button class="btn sm danger" data-wdel="${esc(w.id)}">刪除</button>`:''}</div>
+  const list=all.filter(b=>(admin&&WF.f==='all')||b.status==='open');
+  const mine = Chat.be ? Chat.be.rooms(false) : [];
+  $('#wList').innerHTML = list.length ? list.map(b=>{ const asked=mine.find(r=>r.wantId===b.id && r.status!=='closed');
+      return `<div class="wcard ${b.status!=='open'?'done':''}">
+        <div class="wc1"><b class="wi">${esc(b.item)}</b>${b.status!=='open'?'<span class="rtag st-deal">已結束</span>':''}<span class="sp"></span>${b.qty?`<span class="muted">收 ${b.qty} 件</span>`:''}</div>
+        <div class="wc2"><span class="muted">收購價</span> <span class="price">${esc(b.offer||'可議')}</span></div>
+        ${b.note?`<div class="wc3">${esc(b.note)}</div>`:''}
+        <div class="wc4">${b.status==='open'&&!admin?`<button class="btn sm pri" data-wsell="${esc(b.id)}">💬 ${asked?'回到聊天室':'我有這件'}</button>`:''}
+          ${admin?`<button class="btn sm" data-wedit="${esc(b.id)}">編輯</button>${b.status==='open'?`<button class="btn sm" data-wst="${esc(b.id)}:done">已收到 / 結束</button>`:`<button class="btn sm" data-wst="${esc(b.id)}:open">重新開放</button>`}<button class="btn sm danger" data-wdel="${esc(b.id)}">刪除</button>`:''}</div>
       </div>`; }).join('')
-    : `<div class="empty">${WF.f==='open'?'目前沒有求購。':'沒有符合的求購。'}</div>`;
-  $('#wList').querySelectorAll('[data-wroom]').forEach(b=>b.onclick=()=>{ if(b.dataset.wroom) buyerChatOpen(b.dataset.wroom); });
-  $('#wList').querySelectorAll('[data-wseller]').forEach(b=>b.onclick=()=>{ SC.room=b.dataset.wseller; location.hash='chat'; });
-  $('#wList').querySelectorAll('[data-wst]').forEach(b=>b.onclick=()=>{ const [id,st]=b.dataset.wst.split(':'); Chat.be.setWant(id, st); });
-  $('#wList').querySelectorAll('[data-wdel]').forEach(b=>b.onclick=async()=>{ if(await askConfirm('刪除這筆求購？（聊天室會保留）')) Chat.be.removeWant(b.dataset.wdel); });
+    : `<div class="empty">${admin?'還沒有收購項目，按右上「＋ 新增收購」加入。':'目前沒有收購項目。'}</div>`;
+  $('#wList').querySelectorAll('[data-wsell]').forEach(el=>el.onclick=()=>askBuy(Store.buys.find(b=>b.id===el.dataset.wsell)));
+  $('#wList').querySelectorAll('[data-wedit]').forEach(el=>el.onclick=()=>openBuyForm(Store.buys.find(b=>b.id===el.dataset.wedit)));
+  $('#wList').querySelectorAll('[data-wst]').forEach(el=>el.onclick=async()=>{ const [id,st]=el.dataset.wst.split(':'); const b=Store.buys.find(x=>x.id===id); if(!b) return; b.status=st; await saveBuys(st==='done'?'已結束這項收購':'已重新開放'); });
+  $('#wList').querySelectorAll('[data-wdel]').forEach(el=>el.onclick=async()=>{ if(!await askConfirm('刪除這項收購？')) return; Store.buys=Store.buys.filter(b=>b.id!==el.dataset.wdel); await saveBuys('已刪除'); });
 }
-$('#wNewBtn').onclick=()=>{ const me=ls.get('d2r_buyer',{}); if(!$('#wName').value) $('#wName').value=me.name||''; if(!$('#wContact').value) $('#wContact').value=me.contact||''; $('#wForm').style.display=''; $('#wItem').focus(); };
-$('#wCancel').onclick=()=>{ $('#wForm').style.display='none'; };
+async function saveBuys(msg){ try{ await Store.commit('Update buy list'); toast(msg); }catch(e){ toast('儲存失敗：'+(e.message||e), true); } render(); }
+function openBuyForm(b){
+  WF.edit = b ? b.id : null;
+  $('#wItem').value=b?b.item:''; $('#wOffer').value=b?b.offer:''; $('#wQty').value=b?b.qty:0; $('#wNote').value=b?b.note:'';
+  $('#wSubmit').textContent = b ? '儲存修改' : '新增收購';
+  $('#wForm').style.display=''; $('#wForm').scrollIntoView({block:'nearest'}); $('#wItem').focus();
+}
+$('#wNewBtn').onclick=()=>openBuyForm(null);
+$('#wCancel').onclick=()=>{ $('#wForm').style.display='none'; WF.edit=null; };
 attachNameSug($('#wItem'), ()=>{});
 $('#wSubmit').onclick=async()=>{
-  const item=$('#wItem').value.trim(), offer=$('#wOffer').value.trim(), name=$('#wName').value.trim(), contact=$('#wContact').value.trim(), note=$('#wNote').value.trim();
-  if(!item){ toast('請填寫想要的物品', true); $('#wItem').focus(); return; }
-  if(!name){ toast('請填寫您的名稱', true); $('#wName').focus(); return; }
-  const mineOpen=Chat.be.wants().filter(w=>w.uid===Chat.be.uid() && w.status==='open').length;
-  if(mineOpen>=10){ toast('你已經有 10 筆求購中，請先結束一些', true); return; }
-  ls.set('d2r_buyer', {...ls.get('d2r_buyer',{}), name, contact});
-  const btn=$('#wSubmit'); btn.disabled=true;
-  try{
-    const rid = await Chat.be.addWant({item:item.slice(0,60), offer:offer.slice(0,60), name:name.slice(0,40), note:note.slice(0,200)},
-      {listingId:'', item:{name:'求購：'+item.slice(0,50), base:'', quality:'normal', price:offer||'可議', lines:[]}, buyer:{name, time:'', contact}},
-      {kind:'want', text:`求購：${item}`.slice(0,200), data:{note:note.slice(0,200)}});
-    ['#wItem','#wOffer','#wNote'].forEach(k=>$(k).value=''); $('#wForm').style.display='none';
-    toast('已送出求購，賣家有貨會在聊天室通知你'); buyerChatOpen(rid);
-  }catch(e){ console.warn(e); toast('送出失敗：'+(e.message||e), true); }
-  btn.disabled=false;
+  const item=$('#wItem').value.trim(); if(!item){ toast('請填寫要收的物品', true); $('#wItem').focus(); return; }
+  const v={item:item.slice(0,60), offer:$('#wOffer').value.trim().slice(0,60), qty:Math.max(0,Math.min(99,+$('#wQty').value||0)), note:$('#wNote').value.trim().slice(0,200)};
+  Store.buys=Store.buys||[];
+  const b=WF.edit && Store.buys.find(x=>x.id===WF.edit);
+  if(b) Object.assign(b, v); else Store.buys.unshift(Object.assign({id:'b'+newId(), status:'open', createdAt:Date.now()}, v));
+  $('#wForm').style.display='none'; WF.edit=null;
+  await saveBuys(b?'已更新收購':'已新增收購');
 };
+// a visitor has something the seller is buying
+function askBuy(b){
+  if(!b) return;
+  if(!Chat.be){ // no chat rooms: show how to reach the seller
+    const t=`你好，我有你在收的「${b.item}」${b.offer?'（收購價 '+b.offer+'）':''}，想賣給你。`;
+    copy(t, '訊息已複製，請用首頁的聯絡方式傳給賣家'); location.hash = Store.homeOff ? 'all' : 'home'; return;
+  }
+  const ex=Chat.be.rooms(false).find(r=>r.wantId===b.id && r.status!=='closed');
+  if(ex){ buyerChatOpen(ex.id); toast('已打開原本的聊天室'); return; }
+  const me=ls.get('d2r_buyer', {});
+  $('#askName').value=me.name||''; $('#askContact').value=me.contact||''; $('#askTime').value='';
+  $('#askPrev').style.display=''; $('#askPrev').innerHTML=`📥 站長收購：<b>${esc(b.item)}</b><span class="price" style="margin-left:8px">${esc(b.offer||'可議')}</span>`;
+  $('#askItemLbl').textContent='你的物品狀況、想賣的價格（選填）'; $('#askItem').value=''; $('#askItem').rows=3; $('#askItem').placeholder='例如：3 孔、無形，想要 #31 喬 ×1';
+  $('#askOk').textContent='確認，開啟聊天室';
+  $('#askChips').innerHTML=['現在','今晚','明天晚上','週末','都可以'].map(t=>`<button type="button" class="chip">${t}</button>`).join('');
+  $('#askChips').querySelectorAll('button').forEach(x=>x.onclick=()=>{ $('#askTime').value=x.textContent; });
+  $('#askOk').onclick=async()=>{
+    const name=$('#askName').value.trim(), time=$('#askTime').value.trim()||'未填', contact=$('#askContact').value.trim(), note=$('#askItem').value.trim().slice(0,500);
+    if(!name){ toast('請填寫您的名稱', true); $('#askName').focus(); return; }
+    ls.set('d2r_buyer', {name, contact}); closeOv('ovAsk');
+    try{
+      const id=await Chat.be.create({listingId:'', wantId:b.id, item:{name:'收購：'+b.item, base:'', quality:'normal', price:b.offer||'可議', lines:[]}, buyer:{name, time, contact}},
+        {kind:'want', text:`我有：${b.item}`.slice(0,200), data:{note}});
+      buyerChatOpen(id); toast('已開啟聊天室，站長上線後會在這裡回覆你');
+    }catch(e){ console.warn(e); toast('建立聊天室失敗：'+(e.message||e), true); }
+  };
+  openOv('ovAsk'); setTimeout(()=>($('#askName').value?$('#askTime'):$('#askName')).focus(), 50);
+}
 
 /* ---------- 分享圖卡: the item drawn like the game tooltip + price, as a PNG ---------- */
 const itemLink = l => location.origin + location.pathname + '#item-' + encodeURIComponent(l.id);
@@ -3595,24 +3619,6 @@ service cloud.firestore {
                 && request.resource.data.from == 'buyer'));
         allow delete: if isAdmin();
       }
-    }
-    // 求購板: everyone can read; buyers post their own; buyer or seller can close / delete
-    match /wants/{wantId} {
-      allow read: if true;
-      allow create: if signedIn()
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid','name','item','offer','note','status','createdAt','updatedAt','room'])
-        && request.resource.data.status == 'open'
-        && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time
-        && request.resource.data.item is string && request.resource.data.item.size() > 0 && request.resource.data.item.size() <= 60
-        && request.resource.data.offer is string && request.resource.data.offer.size() <= 60
-        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
-        && request.resource.data.note is string && request.resource.data.note.size() <= 200
-        && request.resource.data.room is string && request.resource.data.room.size() <= 40;
-      allow update: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
-        && request.resource.data.status in ['open','done']);
-      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
     }
   }
 }`;
