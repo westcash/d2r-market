@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797008059175,
+ "updatedAt": 1797169464252,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -73,6 +73,8 @@
  "about": "",
  "title": "",
  "subtitle": "",
+ "contacts": "",
+ "homeOff": false,
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
