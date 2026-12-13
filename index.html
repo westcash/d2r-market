@@ -226,7 +226,7 @@ body.pip{margin:0;background:var(--panel);overflow:auto}
 .vtoggle button+button{border-left:1px solid var(--line2)}
 .vtoggle button.on{background:#2a1e0c;color:var(--gold2)}
 .grid.list{display:flex;flex-direction:column;gap:6px}
-.grid.list .lhead,.grid.list .lrow{display:grid;grid-template-columns:56px minmax(190px,1.2fr) 2fr 150px 80px;gap:12px;align-items:center}
+.grid.list .lhead,.grid.list .lrow{display:grid;grid-template-columns:56px minmax(190px,1.2fr) 2fr 150px;gap:12px;align-items:center}
 .grid.list .lhead{font-size:12px;color:var(--muted);padding:0 12px}
 .grid.list .lrow{flex-direction:row;padding:8px 12px;background:#000c}
 .lthumb img{width:56px;height:56px;object-fit:cover;border:1px solid var(--line);display:block}
@@ -238,7 +238,7 @@ body.pip{margin:0;background:var(--panel);overflow:auto}
 .ltime{font-size:12px}
 @media (max-width:860px){
   .grid.list .lhead{display:none}
-  .grid.list .lrow{grid-template-columns:1fr auto;grid-template-areas:"name price" "stats stats" "time time";gap:6px 10px}
+  .grid.list .lrow{grid-template-columns:1fr auto;grid-template-areas:"name price" "stats stats";gap:6px 10px}
   .grid.list .lthumb{display:none}
   .lname{grid-area:name}.lprice{grid-area:price;text-align:right}.lstats{grid-area:stats}.ltime{grid-area:time}
   .tabs{overflow-x:auto;scrollbar-width:none}.tab{flex:0 0 auto;white-space:nowrap}
@@ -2347,7 +2347,6 @@ function cardHTML(l){
     </div>
     <div class="cfoot">
       <div class="price">${esc(fmtP(p))}${worthTag(p)}<small>${st==='sold'?'成交價':(isLot(l)?`整批 ${stockOf(l)} 件`:stockOf(l)>1?'每件':'售價')+(l.negotiable?' · 可議':'')}</small></div>
-      <div class="time">${esc(fmtAgo(l.createdAt))}</div>
     </div>
   </article>`;
 }
@@ -2368,7 +2367,7 @@ function renderGrid(){
   }
   const g=$('#grid'); g.classList.toggle('list', F.view==='list');
   g.innerHTML = F.view==='list'
-    ? `<div class="lhead"><span></span><span>物品</span><span>屬性</span><span>價格</span><span>上架</span></div>` + list.map(rowHTML).join('')
+    ? `<div class="lhead"><span></span><span>物品</span><span>屬性</span><span>價格</span></div>` + list.map(rowHTML).join('')
     : list.map(cardHTML).join('');
 }
 function sortLabel(v){ const o=sortOptions().find(x=>x[0]===v); return o?o[1]:'最新上架'; }
@@ -2402,7 +2401,6 @@ function rowHTML(l){
       <div class="ltags">${tags.map(t=>`<span class="tag">${esc(t)}</span>`).join('')}</div></div>
     <div class="lstats">${(l.lines||[]).slice(0,6).map(x=>`<span>${esc(x)}</span>`).join('')}${(l.lines||[]).length>6?'<span class="muted">…</span>':''}</div>
     <div class="lprice price">${esc(fmtP(p))}${worthTag(p)}<small>${st==='sold'?'成交價':(isLot(l)?`整批 ${stockOf(l)} 件`:stockOf(l)>1?'每件':'售價')+(l.negotiable?' · 可議':'')}</small></div>
-    <div class="ltime muted">${esc(fmtAgo(l.createdAt))}</div>
   </div>`;
 }
 let view='shop', pendingItem=null;
