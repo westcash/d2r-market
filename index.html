@@ -435,6 +435,41 @@ img.cav{border-color:var(--gold)}
 .srow.dragging{opacity:.4}
 .srow.drop-a{box-shadow:inset 0 2px 0 var(--gold2)}.srow.drop-b{box-shadow:inset 0 -2px 0 var(--gold2)}
 .srow.moved{background:#2a1e0c55;transition:background .5s}
+/* home */
+.hcontact{border:1px solid var(--gold);background:linear-gradient(#21180f,#120d08);border-radius:8px;padding:16px 18px;margin-bottom:20px;display:grid;grid-template-columns:auto 1fr;gap:10px 22px;align-items:center}
+.hc-me{display:flex;align-items:center;gap:12px}.hc-name{font-family:Cinzel,serif;font-size:20px;color:var(--gold2)}
+.hc-list{display:flex;flex-wrap:wrap;gap:8px}
+.hc-item{display:flex;align-items:center;gap:8px;border:1px solid var(--line2);background:#0c0a08;border-radius:4px;padding:6px 10px;min-width:0}
+.hc-k{color:var(--gold2);font-size:13px;white-space:nowrap}.hc-v{font-size:15px;overflow-wrap:anywhere}.hc-v a{color:#8ab4ff}
+.hc-tip{grid-column:1/-1;font-size:13px;color:#9fe0a9}
+.hc-btns{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.hcats-h{display:flex;align-items:baseline;gap:12px;margin-bottom:10px}.hcats-h h2{margin:0;font-size:18px;color:var(--gold2)}
+.hcat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.hcat{border:1px solid var(--line2);background:var(--panel);border-radius:6px;padding:12px 14px;cursor:pointer;transition:border-color .15s,transform .15s}
+.hcat:hover{border-color:var(--gold);transform:translateY(-2px)}
+.hcat-h{display:flex;align-items:center;gap:8px;margin-bottom:6px}.hcat-h b{font-size:17px;color:var(--gold2)}
+.hcat-i svg{width:22px;height:22px;vertical-align:middle;color:var(--gold2)}
+.hcat-h .n{font-size:12px;color:var(--muted);border:1px solid var(--line2);border-radius:9px;padding:0 7px}
+.hcat-go{font-size:12px;color:var(--gold)}
+.hcat ul{list-style:none;margin:0;padding:0}
+.hcat li{display:flex;align-items:center;gap:6px;padding:5px 2px;border-top:1px solid #241d15;font-size:14px}
+.hcat li:hover{background:#1b1510}
+.hcat li .price{font-size:13px;white-space:nowrap;max-width:45%;overflow:hidden;text-overflow:ellipsis}
+.hcat-more{font-size:12px;color:var(--muted);padding-top:6px;text-align:right}
+@media (max-width:700px){.hcontact{grid-template-columns:1fr}.hcat-grid{grid-template-columns:1fr}}
+/* 求購板 */
+.wants-h{display:flex;align-items:flex-end;gap:12px;margin-bottom:12px}.wants-h h2{margin:0 0 4px;color:var(--gold2)}
+.wform{margin-bottom:12px}
+.wlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.wcard{border:1px solid var(--line2);background:var(--panel);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.wcard.done{opacity:.6}
+.wc1{display:flex;align-items:center;gap:6px}.wc1 .wi{font-size:17px;color:var(--gold2)}.wc1 i{font-size:12px;font-style:normal}
+.wc2{font-size:14px}.wc3{font-size:13.5px;color:var(--text);background:#0c0a08;border:1px solid #241d15;border-radius:3px;padding:5px 8px;white-space:pre-wrap}
+.wc4{display:flex;gap:6px;flex-wrap:wrap}.wc4:empty{display:none}
+/* share card */
+.shprev{background:#000;border:1px solid var(--line);border-radius:4px;max-height:62vh;overflow:auto;text-align:center}
+.shprev img{max-width:100%;display:block;margin:0 auto;transition:opacity .2s}
+@media (max-width:700px){.wlist{grid-template-columns:1fr}.wants-h{flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -444,7 +479,7 @@ img.cav{border-color:var(--gold)}
       <div class="logo"><span id="siteTitle">D2R 非天梯拍賣市集</span><small id="siteSub">暗黑破壞神 II 獄火重生 · 非天梯物品交易</small></div>
       <div class="sp"></div>
       <span class="sync" id="sync"></span>
-      <span class="nav" id="infoBtns"><button class="btn" id="bRunes">💎 符文價值參考</button><button class="btn" id="bAbout">ℹ 網站說明</button></span>
+      <span class="nav" id="infoBtns"><button class="btn" id="bWants" style="display:none">📝 求購板</button><button class="btn" id="bRunes">💎 符文價值參考</button><button class="btn" id="bAbout">ℹ 網站說明</button></span>
       <span class="nav" id="navBtns"></span>
     </div>
     <nav class="tabs" id="tabs"></nav>
@@ -452,6 +487,32 @@ img.cav{border-color:var(--gold)}
 </header>
 <div class="wrap">
   <div class="banner" id="banner"></div>
+
+  <!-- ===== Home ===== -->
+  <section id="viewHome" style="display:none;padding:18px 0 60px">
+    <div class="hcontact" id="hContact"></div>
+    <div class="hcats" id="hCats"></div>
+  </section>
+
+  <!-- ===== 求購板 ===== -->
+  <section id="viewWants" style="display:none;padding:18px 0 60px">
+    <div class="wants-h"><div><h2>📝 求購板</h2><div class="muted">找不到想要的物品？留下求購，賣家有貨會在聊天室通知你。</div></div><span class="sp"></span><button class="btn pri" id="wNewBtn">＋ 我要求購</button></div>
+    <div class="apanel wform" id="wForm" style="display:none">
+      <div class="row" style="gap:10px;flex-wrap:wrap">
+        <div class="fld" style="flex:2 1 260px"><label>想要的物品 *</label><input type="text" id="wItem" maxlength="60" placeholder="例如：謎團 盔甲 3孔、+2 至專注權杖"></div>
+        <div class="fld" style="flex:1 1 180px"><label>願意出價</label><input type="text" id="wOffer" maxlength="60" placeholder="例如：#30 貝 ×1，或可議"></div>
+      </div>
+      <div class="row" style="gap:10px;flex-wrap:wrap">
+        <div class="fld" style="flex:1 1 180px"><label>您的名稱 *</label><input type="text" id="wName" maxlength="40" placeholder="遊戲角色名或暱稱"></div>
+        <div class="fld" style="flex:1 1 180px"><label>聯絡方式（選填，只有賣家看得到）</label><input type="text" id="wContact" maxlength="60" placeholder="例如 Battle.net ID"></div>
+      </div>
+      <div class="fld"><label>補充說明（選填）</label><input type="text" id="wNote" maxlength="200" placeholder="例如：屬性至少要 +2 技能、要無形的"></div>
+      <div class="row" style="gap:8px;justify-content:flex-end"><button class="btn" id="wCancel">取消</button><button class="btn pri" id="wSubmit">送出求購</button></div>
+      <div class="muted" style="font-size:12px;margin-top:4px">送出後會開一個你和賣家的聊天室，賣家有貨會在裡面通知你。求購內容（物品、出價、名稱、說明）會公開顯示在求購板上。</div>
+    </div>
+    <div class="chips" id="wF" style="margin:12px 0"></div>
+    <div id="wList" class="wlist"></div>
+  </section>
 
   <!-- ===== Shop ===== -->
   <div class="layout" id="viewShop">
@@ -556,6 +617,10 @@ img.cav{border-color:var(--gold)}
           <div class="fld"><label>網站標題（顯示在左上角和瀏覽器分頁，留空 = 「D2R 非天梯拍賣市集」）</label>
             <div class="row" style="gap:6px"><input type="text" id="sTitle" maxlength="40" placeholder="D2R 非天梯拍賣市集"><button class="btn sm pri" id="sTitleSave" style="flex:0 0 auto">儲存</button></div>
             <input type="text" id="sSub" maxlength="60" placeholder="副標題：暗黑破壞神 II 獄火重生 · 非天梯物品交易" style="margin-top:6px"></div>
+          <div class="fld"><label>首頁聯絡方式（顯示在首頁最上方，一行一項，格式「名稱：內容」；網址會變成連結）</label>
+            <textarea id="sContacts" rows="4" placeholder="Battle.net：MyName#1234&#10;Discord：myname&#10;上線時間：平日晚上 19:00～23:00"></textarea>
+            <div class="row" style="gap:8px;margin-top:6px;justify-content:flex-start"><button class="btn sm pri" id="sContactsSave" style="flex:0 0 auto">儲存</button>
+              <label class="chkline" style="flex:0 0 auto"><input type="checkbox" id="sHomeOff"> 不使用首頁（打開網站直接進拍賣所）</label></div></div>
           <div class="fld"><label>聊天室顯示的賣家名稱（買家看到你回覆時顯示的名字，留空 = 「賣家」）</label>
             <div class="row" style="gap:6px"><input type="text" id="sSeller" maxlength="20" placeholder="例如：拍賣所站長"><button class="btn sm pri" id="sSellerSave" style="flex:0 0 auto">儲存</button></div>
             <div class="row" style="gap:10px;margin-top:8px;justify-content:flex-start"><span id="sAvatarPrev" style="flex:0 0 auto"></span>
@@ -809,6 +874,31 @@ img.cav{border-color:var(--gold)}
     <div class="fld"><label>備註（只有你看得到的地方會顯示；但資料檔是公開的，不要寫個資）</label><input type="text" id="hNote" maxlength="60" placeholder="例如：約週六晚上 9 點"></div>
   </div>
   <div class="mf"><button class="btn" data-close>取消</button><button class="btn pri" id="hOk">確定</button></div>
+</div></div>
+
+<!-- Room link -->
+<div class="ov" id="ovRoomLink"><div class="modal sm">
+  <div class="mh"><h2>🔗 聊天室連結</h2><button class="x" data-close>✕</button></div>
+  <div class="mb">
+    <p style="margin-top:0">這是「<b id="rlName"></b>」的聊天室專屬連結。<br>換手機、換電腦，或清除了瀏覽紀錄，打開這個連結就能回到這個聊天室繼續談。</p>
+    <input type="text" id="rlUrl" readonly style="width:100%">
+    <p class="muted" style="font-size:12px">⚠ 拿到連結的人都能看到這個聊天室，請不要貼到公開的地方。建議存到自己的記事本，或傳給自己（LINE Keep、Email）。</p>
+  </div>
+  <div class="mf"><button class="btn" id="rlShare">分享…</button><button class="btn pri" id="rlCopy">複製連結</button></div>
+</div></div>
+
+<!-- Share card -->
+<div class="ov" id="ovShare"><div class="modal">
+  <div class="mh"><h2>🖼 分享圖卡</h2><button class="x" data-close>✕</button></div>
+  <div class="mb">
+    <div class="row" style="gap:14px;justify-content:flex-start;flex-wrap:wrap;margin-bottom:8px">
+      <label class="chkline" style="flex:0 0 auto"><input type="checkbox" id="shShot"> 附上遊戲截圖</label>
+      <label class="chkline" style="flex:0 0 auto"><input type="checkbox" id="shLink" checked> 附上物品連結</label>
+    </div>
+    <div class="shprev"><img id="shImg" alt="分享圖卡預覽"></div>
+    <div class="muted" style="font-size:12px;margin-top:6px">可以直接貼到巴哈、Discord、FB 社團或 LINE。</div>
+  </div>
+  <div class="mf"><button class="btn" id="shCopyLink">複製物品連結</button><span class="sp"></span><button class="btn" id="shShare">分享…</button><button class="btn" id="shCopy">複製圖片</button><button class="btn pri" id="shDl">下載圖片</button></div>
 </div></div>
 
 <!-- Confirm -->
@@ -2011,7 +2101,7 @@ const Store = {
     const job = this.q.then(async()=>{
       setSync('儲存中…');
       const used = new Set(this.listings.flatMap(lcats));
-      const body = JSON.stringify({version:2, updatedAt:Date.now(), categories:customCats.filter(c=>used.has(c.id)), rangeFix:this.rangeFix, labelFix:this.labelFix, chat:publicChat(this.chat), styleImgs:this.styleImgs||{}, runeValues:this.runeValues||{}, about:this.about||'', title:this.title||'', subtitle:this.subtitle||'', seller:this.seller||'', sellerAvatar:this.sellerAvatar||'', listings:this.listings}, null, 1);
+      const body = JSON.stringify({version:2, updatedAt:Date.now(), categories:customCats.filter(c=>used.has(c.id)), rangeFix:this.rangeFix, labelFix:this.labelFix, chat:publicChat(this.chat), styleImgs:this.styleImgs||{}, runeValues:this.runeValues||{}, about:this.about||'', title:this.title||'', subtitle:this.subtitle||'', contacts:this.contacts||'', homeOff:!!this.homeOff, seller:this.seller||'', sellerAvatar:this.sellerAvatar||'', listings:this.listings}, null, 1);
       for(let attempt=0; attempt<2; attempt++){
         const r = await this.api(DATA_PATH, {method:'PUT', body:{message:msg, content:b64encUtf8(body), branch:GH.branch, ...(this.sha?{sha:this.sha}:{})}});
         if(r.ok){ const j=await r.json(); this.sha=j.content.sha; setSync('已儲存 · 網站約 1 分鐘後更新'); setTimeout(()=>setSync(''),6000); return; }
@@ -2053,6 +2143,8 @@ function parseData(text){
     Store.about = (j && typeof j.about==='string') ? j.about.slice(0,8000) : '';
     Store.seller = (j && typeof j.seller==='string') ? j.seller.trim().slice(0,20) : '';
     Store.title = (j && typeof j.title==='string') ? j.title.trim().slice(0,40) : '';
+    Store.contacts = (j && typeof j.contacts==='string') ? j.contacts.slice(0,1500) : '';
+    Store.homeOff = !!(j && j.homeOff);
     Store.subtitle = (j && typeof j.subtitle==='string') ? j.subtitle.trim().slice(0,60) : '';
     Store.sellerAvatar = (j && typeof j.sellerAvatar==='string' && /^(images\/|data:image\/)/.test(j.sellerAvatar)) ? j.sellerAvatar : '';
     { const c=(j&&j.chat&&typeof j.chat==='object')?j.chat:{}, t=parseTawk(c.tawk), f=c.fire&&typeof c.fire==='object'?parseFireCfg(JSON.stringify(c.fire)):null;
@@ -2313,29 +2405,88 @@ function rowHTML(l){
     <div class="ltime muted">${esc(fmtAgo(l.createdAt))}</div>
   </div>`;
 }
-let view='shop';
+let view='shop', pendingItem=null;
 function render(){
+  if(view==='home' && Store.homeOff && location.hash.slice(1)!=='home'){ fromHash(); return; }
   renderTabs();
-  const nav = Store.admin ? [['shop','拍賣所'],...(Chat.be?[['chat','💬 聊天']]:[]),['capture','截圖上架'],['admin','管理後台']] : (view!=='shop' ? [['shop','← 回到拍賣所']] : []);
+  const home = Store.homeOff ? [] : [['home','🏠 首頁']];
+  const nav = Store.admin ? [...home,['shop','拍賣所'],...(Chat.be?[['chat','💬 聊天']]:[]),['capture','截圖上架'],['admin','管理後台']] : [...home,['shop', view==='shop'||view==='home'?'拍賣所':'← 回到拍賣所']];
   $('#navBtns').innerHTML = nav.map(([k,l])=>`<button class="btn ${view===k?'pri':''}" data-nav="${k}">${l}</button>`).join('');
   if(view==='admin') renderAdmin();
   else if(view==='capture'){ $('#capLogin').style.display = Store.admin?'none':''; $('#capBody').style.display = Store.admin?'':'none'; }
+  else if(view==='home') renderHome();
+  else if(view==='wants') renderWants();
   else { renderSide(); renderGrid(); }
   if(openDetailId) renderDetail();
+  if(pendingItem && Store.loaded){ const id=pendingItem; pendingItem=null; openDetail(id); }
+  $('#bWants').style.display = Chat.be && Chat.be.wants ? '' : 'none';
   applyTitle(); loadChat(); syncChat(); loadFire();
   if(Chat.be){ renderBuyerChat(); renderSellerChat(); renderNavBadge(); chatNotifyBtn(); }
 }
+
+/* ================= home: contact + what each category has ================= */
+// 「標籤：內容」 per line; bare URLs become links
+function contactItems(){
+  return String(Store.contacts||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,12).map(x=>{
+    const m=x.match(/^([^:：]{1,16})[:：]\s*(.+)$/); return m ? {k:m[1].trim(), v:m[2].trim()} : {k:'', v:x};
+  });
+}
+const homePick = new Map();
+function renderHome(){
+  const items=contactItems();
+  const chatHint = (Chat.be || (Store.chat&&Store.chat.tawk)) ? '<div class="hc-tip">💬 看到喜歡的物品，打開物品頁按「詢問這件」就能直接傳訊息給我。</div>' : '';
+  $('#hContact').innerHTML = `<div class="hc-me"><span class="cavbig">${avatarHTML('seller',{})}</span><div><div class="hc-name">${esc(Store.seller||siteTitle())}</div><div class="muted" style="font-size:13px">${esc(Store.subtitle||SUB_DEF)}</div></div></div>
+    <div class="hc-list">${items.length ? items.map((c,i)=>{ const url=/^https?:\/\/\S+$/i.test(c.v);
+        return `<div class="hc-item">${c.k?`<span class="hc-k">${esc(c.k)}</span>`:''}<span class="hc-v">${url?`<a href="${esc(c.v)}" target="_blank" rel="noopener">${esc(c.v)}</a>`:esc(c.v)}</span>${url||/時間|時段/.test(c.k)?'':`<button class="btn sm" data-hcopy="${i}">複製</button>`}</div>`; }).join('')
+      : `<div class="muted">${Store.admin?'尚未設定聯絡方式：到「管理後台 → 設定 → 首頁聯絡方式」填寫。':'賣家尚未提供聯絡方式。'}</div>`}</div>
+    ${chatHint}<div class="hc-btns"><button class="btn" data-hgo="all">🛒 逛全部物品</button>${Chat.be&&Chat.be.wants?'<button class="btn" data-hgo="wants">📝 求購板</button>':''}<button class="btn" id="hAbout">ℹ 網站說明</button></div>`;
+  $('#hContact').querySelectorAll('[data-hcopy]').forEach(b=>b.onclick=()=>copy(items[+b.dataset.hcopy].v, '已複製'));
+  $('#hAbout').onclick=showAbout;
+  // one card per category that has something on sale
+  const live = Store.listings.filter(l=>status(l)==='active' && canSee(l)).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  const cats = getCats().filter(c=>c.id!=='all').map(c=>({c, list:live.filter(l=>lcats(l).includes(c.id))})).filter(x=>x.list.length);
+  const none = live.filter(l=>!lcats(l).length);
+  const MAX=5;
+  // more than 5 → a random 5, picked once each time the home page is opened (not on every refresh of the page)
+  const pick = (key, list) => {
+    if(list.length<=MAX) return list;
+    const byId=new Map(list.map(l=>[l.id,l])), old=homePick.get(key);
+    if(old && old.every(id=>byId.has(id))) return old.map(id=>byId.get(id));
+    const a=list.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+    const out=a.slice(0,MAX); homePick.set(key, out.map(l=>l.id)); return out;
+  };
+  const card = (c, list) => `<div class="hcat" data-hgo="${esc(c.hash)}">
+      <div class="hcat-h">${c.icon?`<span class="hcat-i">${c.icon}</span>`:''}<b>${esc(c.label)}</b><span class="n">${list.length} 件</span><span class="sp"></span><span class="hcat-go">查看全部 →</span></div>
+      <ul>${pick(c.hash, list).map(l=>`<li data-hitem="${esc(l.id)}" data-hcat="${esc(c.hash)}"><span class="q-${esc(qualOf(l))}">${esc(l.name)}</span>${holdTag(l)}<span class="sp"></span><span class="price">${esc(fmtP(l.price))}</span></li>`).join('')}</ul>
+      ${list.length>MAX?`<div class="hcat-more">還有 ${list.length-MAX} 件…</div>`:''}</div>`;
+  $('#hCats').innerHTML = !Store.loaded ? '<div class="empty"><span class="spin"></span> 讀取中…</div>'
+    : !live.length ? '<div class="empty">目前沒有販售中的物品。</div>'
+    : `<div class="hcats-h"><h2>類別</h2><span class="muted">共 ${live.length} 件販售中 · 點類別進入拍賣所</span></div><div class="hcat-grid">${cats.map(x=>card(x.c, x.list)).join('')}${none.length?card({hash:'all', label:'其他'}, none):''}</div>`;
+}
+document.addEventListener('click', e=>{
+  if(view!=='home') return;
+  const it=e.target.closest('[data-hitem]');
+  if(it){ location.hash=it.dataset.hcat; setTimeout(()=>openDetail(it.dataset.hitem), 0); return; }
+  const g=e.target.closest('[data-hgo]'); if(g){ location.hash=g.dataset.hgo; window.scrollTo(0,0); }
+});
 
 /* ================= shop events ================= */
 function setF(patch){ Object.assign(F, patch); saveF(); render(); }
 $('#tabs').addEventListener('click', e=>{ const b=e.target.closest('[data-cat]'); if(!b) return; location.hash=getCats().find(x=>x.id===b.dataset.cat).hash; });
 function fromHash(){
   const h=location.hash.slice(1);
-  if(h==='admin') view='admin';
+  if(h.startsWith('room-')){ pendingRoom=h.slice(5).replace(/[^\w-]/g,'').slice(0,40); history.replaceState(null,'',location.pathname+location.search); openPendingRoom(); return fromHash(); }
+  if(h.startsWith('item-')){ const id=decodeURIComponent(h.slice(5)); history.replaceState(null,'',location.pathname+location.search+'#all'); fromHash(); setTimeout(()=>{ if(Store.loaded) openDetail(id); else pendingItem=id; }, 0); return; }
+  if(h==='wants'){ view='wants'; }
+  else if(h==='home' || (h==='' && !Store.homeOff)){ if(view!=='home') homePick.clear(); view='home'; }
+  else if(h==='admin') view='admin';
   else if(h==='chat') view='chat';
   else if(h==='capture') view='capture';
   else { view='shop'; const c=getCats().find(x=>x.hash===h); F.cat = c?c.id:'all'; }
   $('#viewShop').style.display = view==='shop'?'':'none';
+  $('#viewHome').style.display = view==='home'?'':'none';
+  $('#viewWants').style.display = view==='wants'?'':'none';
+  $('#tabs').style.display = (view==='home'||view==='wants')?'none':'';
   $('#viewAdmin').style.display = view==='admin'?'':'none';
   $('#viewCapture').style.display = view==='capture'?'':'none';
   $('#viewChats').style.display = view==='chat'?'':'none';
@@ -2406,6 +2557,7 @@ $('#grid').addEventListener('click', e=>{
   const c=e.target.closest('.card'); if(c) openDetail(c.dataset.id);
 });
 $('#navBtns').addEventListener('click', e=>{ const k=e.target.dataset && e.target.dataset.nav; if(!k) return; location.hash = k==='shop' ? (getCats().find(c=>c.id===F.cat)||getCats()[0]).hash : k; });
+$('#siteTitle').style.cursor='pointer'; $('#siteTitle').onclick=()=>{ location.hash = Store.homeOff ? 'all' : 'home'; };
 
 /* ================= stat ranges (D2R game data) ================= */
 // Unique / set items: min–max of every variable stat, names in official Traditional Chinese.
@@ -2708,13 +2860,14 @@ function renderDetail(){
       ${similar.length?`<div class="sec">近期同名成交</div><div class="atable">${similar.map(s=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid #241d15"><span class="price" style="font-size:14px">${esc(fmtP(s.finalPrice||s.price))}</span><span class="muted">${esc((s.lines||[]).slice(0,2).join(' / '))}</span></div>`).join('')}</div>`:''}
     </div>`;
   const canAsk = (Chat.be||(Store.chat&&Store.chat.tawk)) && st==='active';
-  let f = `<button class="btn" id="dCopy">複製交易訊息</button>${!canAsk?'':isHeld(l)&&!myHold(l)&&!Store.admin?'<button class="btn" disabled title="賣家正在和其他買家交易這件">🤝 交易進行中</button>':`<button class="btn pri" id="dAsk">💬 ${myHold(l)?'回到聊天室':'詢問這件'}</button>`}<span style="flex:1"></span>`;
+  let f = `<button class="btn" id="dCopy">複製交易訊息</button><button class="btn" id="dShare">🖼 分享圖卡</button>${!canAsk?'':isHeld(l)&&!myHold(l)&&!Store.admin?'<button class="btn" disabled title="賣家正在和其他買家交易這件">🤝 交易進行中</button>':`<button class="btn pri" id="dAsk">💬 ${myHold(l)?'回到聊天室':'詢問這件'}</button>`}<span style="flex:1"></span>`;
   if(Store.admin){
     f += `<button class="btn" id="dEdit">編輯</button>`;
     if(st==='active') f += isHeld(l) ? `<button class="btn" id="dUnhold">恢復販售中</button>` : `<button class="btn" id="dHold">設為交易進行中</button>`;
     if(st==='active') f += `<button class="btn" id="dSold">標記已售出</button>`;
   }
   $('#dFoot').innerHTML = f;
+  $('#dShare').onclick=()=>showShare(l);
   if($('#dHold')) $('#dHold').onclick=()=>openHold(l);
   if($('#dUnhold')) $('#dUnhold').onclick=()=>setHold(l, null);
   const on=(id,fn)=>{ const el=$(id); if(el) el.onclick=fn; };
@@ -2746,7 +2899,7 @@ function loadChat(){
 // only on the shop pages, not on the admin / capture pages
 function syncChat(){
   if(!chatReady || !window.Tawk_API) return;
-  try{ if(view==='shop') Tawk_API.showWidget(); else Tawk_API.hideWidget(); }catch(e){}
+  try{ if(view==='shop'||view==='home') Tawk_API.showWidget(); else Tawk_API.hideWidget(); }catch(e){}
 }
 // step 1: a small form (name / trade time / item text), step 2: hand it to the chat
 function askAbout(l){
@@ -2830,12 +2983,25 @@ const LocalChat = {
   save(d){ try{ localStorage.setItem(this.KEY, JSON.stringify(d)); }catch(e){ toast('瀏覽器儲存空間已滿', true); } this._cb&&this._cb(); },
   uid(){ let u=ls.get('d2r_chat_uid', null); if(!u){ u='u'+newId(); ls.set('d2r_chat_uid', u); } return u; },
   listen(cb){ this._cb=cb; window.addEventListener('storage', e=>{ if(e.key===this.KEY) cb(); }); },
-  rooms(all){ const d=this.db(), u=this.uid(); return Object.values(d.rooms).filter(r=>all||r.buyerUid===u).sort((a,b)=>b.updatedAt-a.updatedAt); },
+  rooms(all){ const d=this.db(), u=this.uid(); return Object.values(d.rooms).filter(r=>all||r.buyerUid===u||(r.uids||[]).includes(u)).sort((a,b)=>b.updatedAt-a.updatedAt); },
+  // opening a room link on another device: join that room
+  async claim(id){ const d=this.db(), r=d.rooms[id]; if(!r) throw new Error('找不到這個聊天室，可能已被刪除'); const u=this.uid();
+    if(r.buyerUid!==u && !(r.uids||[]).includes(u)){ r.uids=[...(r.uids||[]), u]; this.save(d); } return id; },
+  wants(){ return Object.values(this.db().wants||{}).sort((a,b)=>b.createdAt-a.createdAt); },
+  async addWant(w, room, first){
+    const d=this.db(), now=Date.now(), wid='w'+newId(), rid='r'+newId(), u=this.uid();
+    d.rooms[rid]=Object.assign({id:rid, buyerUid:u, uids:[u], createdAt:now, updatedAt:now, status:'open', unreadSeller:1, unreadBuyer:0, last:first.text, lastFrom:'buyer', wantId:wid}, room);
+    d.msgs[rid]=[Object.assign({id:newId(), from:'buyer', at:now}, first)];
+    (d.wants=d.wants||{})[wid]=Object.assign({id:wid, uid:u, status:'open', createdAt:now, updatedAt:now, room:rid}, w);
+    this.save(d); return rid;
+  },
+  async setWant(id, st){ const d=this.db(), w=(d.wants||{})[id]; if(!w) return; w.status=st; w.updatedAt=Date.now(); this.save(d); },
+  async removeWant(id){ const d=this.db(); if(d.wants) delete d.wants[id]; this.save(d); },
   room(id){ return this.db().rooms[id]||null; },
   msgs(id){ return this.db().msgs[id]||[]; },
   create(room, first){
     const d=this.db(), id='r'+newId(), now=Date.now();
-    d.rooms[id]=Object.assign({id, buyerUid:this.uid(), createdAt:now, updatedAt:now, status:'open', unreadSeller:1, unreadBuyer:0, last:first.text, lastFrom:'buyer'}, room);
+    d.rooms[id]=Object.assign({id, buyerUid:this.uid(), uids:[this.uid()], createdAt:now, updatedAt:now, status:'open', unreadSeller:1, unreadBuyer:0, last:first.text, lastFrom:'buyer'}, room);
     d.msgs[id]=[Object.assign({id:newId(), from:'buyer', at:now}, first)];
     this.save(d); return id;
   },
@@ -2883,13 +3049,13 @@ function msgHTML(m, me, r){
   if(m.from==='sys') return `<div class="cm sys"><span>${esc(m.text)}</span><i>${fmtClock(m.at)}</i></div>`;
   const mine = m.from===me;
   const who = m.from==='seller' ? `${esc(sellerName())}<span class="selltag">賣家</span>` : esc(r.buyer&&r.buyer.name||'買家');
-  if(m.kind==='inquiry'){
+  if(m.kind==='inquiry' || m.kind==='want'){
     const it=r.item||{}, b=r.buyer||{}, note=(m.data&&m.data.note)||'';
     return `<div class="cm ${mine?'me':''}">${avatarHTML(m.from, r)}<div class="cw"><div class="cwho">${who}</div><div class="cinq">
-      <div class="ci-h">💬 詢問這件</div>
+      <div class="ci-h">${m.kind==='want'?'📝 求購':'💬 詢問這件'}</div>
       <div class="ci-n q-${esc(it.quality||'normal')}">${esc(it.name||'')}${it.base&&it.base!==it.name?`<span class="muted">（${esc(it.base)}）</span>`:''}</div>
       ${(it.lines||[]).length?`<div class="ci-l">${(it.lines||[]).map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:''}
-      <dl><dt>價格</dt><dd class="price">${esc(it.price||'')}</dd><dt>買家</dt><dd>${esc(b.name||'')}</dd><dt>交易時間</dt><dd>${esc(b.time||'未填')}</dd>${b.contact?`<dt>聯絡方式</dt><dd>${esc(b.contact)}</dd>`:''}<dt>物品編號</dt><dd>${esc(r.listingId||'')}</dd></dl>
+      <dl><dt>${m.kind==='want'?'出價':'價格'}</dt><dd class="price">${esc(it.price||'')}</dd><dt>${m.kind==='want'?'求購者':'買家'}</dt><dd>${esc(b.name||'')}</dd>${m.kind==='want'?'':`<dt>交易時間</dt><dd>${esc(b.time||'未填')}</dd>`}${b.contact?`<dt>聯絡方式</dt><dd>${esc(b.contact)}</dd>`:''}${r.listingId?`<dt>物品編號</dt><dd>${esc(r.listingId)}</dd>`:''}</dl>
       ${note?`<div class="ci-note">${esc(note)}</div>`:''}
     </div><i>${fmtClock(m.at)}</i></div></div>`;
   }
@@ -2921,7 +3087,7 @@ const BC = {open:false, room:null};
 function buyerChatOpen(id){ BC.open=true; BC.room=id||null; BC.wait=id?Date.now()+10000:0; renderBuyerChat(); }
 function renderBuyerChat(){
   const dock=$('#cdock'); if(!dock) return;
-  if(!Chat.be || view!=='shop'){ dock.style.display='none'; return; }
+  if(!Chat.be || !['shop','home','wants'].includes(view)){ dock.style.display='none'; return; }
   const rooms=Chat.be.rooms(false), unread=rooms.reduce((a,r)=>a+(r.unreadBuyer||0),0);
   dock.style.display = (rooms.length||BC.open) ? '' : 'none';
   $('#cdockN').textContent = unread||''; $('#cdockN').style.display = unread?'':'none';
@@ -2947,7 +3113,8 @@ function renderBuyerChat(){
   }
   $('#cpBack').style.visibility=''; $('#cpTitle').textContent=r.item&&r.item.name||'聊天室';
   const live = Store.listings.find(l=>l.id===r.listingId);
-  $('#cpHead').innerHTML = `<div class="cph"><span class="price">${esc(r.item&&r.item.price||'')}</span>${roomTag(r)}<span class="sp"></span>${live?`<button class="btn sm" id="cpItem">查看物品</button>`:''}</div>`;
+  $('#cpHead').innerHTML = `<div class="cph"><span class="price">${esc(r.item&&r.item.price||'')}</span>${roomTag(r)}<span class="sp"></span><button class="btn sm" id="cpLink" title="換手機或電腦也能回到這個聊天室">🔗 聊天室連結</button>${live?`<button class="btn sm" id="cpItem">查看物品</button>`:''}</div>`;
+  $('#cpLink').onclick=()=>showRoomLink(r);
   if(live) $('#cpItem').onclick=()=>openDetail(live.id);
   fillMsgs($('#cpBody'), r.id, 'buyer');
   const foot=$('#cpFoot');
@@ -3022,7 +3189,7 @@ function renderSellerChat(){
   $('#chRoom').classList.toggle('empty', !r);
   if(!r){ $('#chHead').innerHTML='<div class="muted" style="padding:40px;text-align:center">← 從左邊選一個聊天室</div>'; $('#chMsgs').innerHTML=''; $('#chFoot').innerHTML=''; $('#chFoot').dataset.room=''; $('#chMsgs').dataset.room=''; return; }
   const l=Store.listings.find(x=>x.id===r.listingId), b=r.buyer||{}, it=r.item||{};
-  const lst = !l ? '<span class="rtag st-closed">物品已刪除</span>' : ({active:'<span class="rtag st-open">販售中</span>', sold:'<span class="rtag st-deal">已售出</span>', cancelled:'<span class="rtag st-closed">已下架</span>'}[status(l)]||'');
+  const lst = r.wantId ? '<span class="rtag st-open">📝 求購</span>' : !l ? '<span class="rtag st-closed">物品已刪除</span>' : ({active:'<span class="rtag st-open">販售中</span>', sold:'<span class="rtag st-deal">已售出</span>', cancelled:'<span class="rtag st-closed">已下架</span>'}[status(l)]||'');
   $('#chHead').innerHTML = `<div class="chh">
     <button class="btn sm chback" id="chBack">← 列表</button>
     <div class="chh1"><b class="q-${esc(it.quality||'normal')} ${l?'lnk':''}" id="chItem">${esc(it.name||'')}</b> ${lst} <span class="price">${esc(it.price||'')}</span> <span class="muted">#${esc(r.listingId||'')}</span></div>
@@ -3061,6 +3228,7 @@ function chatNotifyBtn(){
 /* ---------- change handling: badges, sound, desktop notification ---------- */
 let chatSeen = null;   // per-side unread totals last time we looked
 Chat.on(()=>{
+  if(pendingRoom) openPendingRoom();
   const buyer = Chat.be.rooms(false).reduce((a,r)=>a+(r.unreadBuyer||0),0);
   const seller = Store.admin ? sellerUnread() : 0;
   if(chatSeen){
@@ -3076,12 +3244,152 @@ Chat.on(()=>{
   chatSeen={buyer, seller};
   { const k=Store.listings.filter(l=>isHeld(l)&&l.hold.hide&&canSee(l)).map(l=>l.id).join(); if(k!==Chat._holdKey){ const first=Chat._holdKey===undefined; Chat._holdKey=k; if(!first) render(); } }
   renderBuyerChat(); renderSellerChat(); renderNavBadge();
+  if(view==='wants') renderWants();
 });
 function renderNavBadge(){
   const b=document.querySelector('[data-nav="chat"]'); if(!b) return;
   const n=sellerUnread(); b.innerHTML = '💬 聊天' + (n?`<span class="cbadge">${n}</span>`:'');
 }
 // buyer pressed 「確認」 in the inquiry form
+/* room links: the link carries the room id; opening it on another device joins that room */
+const roomLink = id => location.origin + location.pathname + '#room-' + id;
+function showRoomLink(r){
+  const url=roomLink(r.id);
+  $('#rlUrl').value=url; $('#rlName').textContent=(r.item&&r.item.name)||'聊天室';
+  $('#rlCopy').onclick=()=>copy(url, '已複製聊天室連結');
+  $('#rlShare').style.display = navigator.share ? '' : 'none';
+  $('#rlShare').onclick=()=>navigator.share({title:`${siteTitle()}：${(r.item&&r.item.name)||'聊天室'}`, url}).catch(()=>{});
+  openOv('ovRoomLink'); setTimeout(()=>$('#rlUrl').select(), 50);
+}
+let pendingRoom=null;
+async function openPendingRoom(){
+  if(!pendingRoom || !Chat.be) return;
+  const id=pendingRoom; pendingRoom=null;
+  try{ await Chat.be.claim(id); buyerChatOpen(id); toast('已回到聊天室，這台裝置之後也會記得它'); }
+  catch(e){ toast('打不開這個聊天室：'+(e.message||e), true); }
+}
+/* ---------- 求購板 ---------- */
+const WF = {f:'open'};
+function renderWants(){
+  if(!Chat.be || !Chat.be.wants){ $('#wList').innerHTML='<div class="empty">求購板需要先開啟網站聊天室（管理後台 → 設定 → 買家聊天室）。</div>'; $('#wNewBtn').style.display='none'; $('#wF').innerHTML=''; return; }
+  $('#wNewBtn').style.display='';
+  const all=Chat.be.wants(), me=Chat.be.uid && Chat.be.uid(), admin=Store.admin && Chat.be.isAdmin;
+  const cnt={open:all.filter(w=>w.status==='open').length, mine:all.filter(w=>w.uid&&w.uid===me).length, all:all.length};
+  $('#wF').innerHTML=[['open','求購中'],['mine','我的求購'],['all','全部']].filter(([k])=>k!=='mine'||cnt.mine).map(([k,t])=>`<span class="chip ${WF.f===k?'on':''}" data-wf="${k}">${t} ${cnt[k]}</span>`).join('');
+  $('#wF').querySelectorAll('[data-wf]').forEach(el=>el.onclick=()=>{ WF.f=el.dataset.wf; renderWants(); });
+  const list=all.filter(w=>WF.f==='all'||(WF.f==='mine'?w.uid===me:w.status==='open'));
+  $('#wList').innerHTML = list.length ? list.map(w=>{ const mine=w.uid&&w.uid===me;
+      return `<div class="wcard ${w.status!=='open'?'done':''}">
+        <div class="wc1"><b class="wi">${esc(w.item)}</b>${w.status!=='open'?'<span class="rtag st-deal">已結束</span>':''}${mine?'<span class="rtag st-open">我的</span>':''}<span class="sp"></span><i class="muted">${fmtClock(w.createdAt)}</i></div>
+        <div class="wc2"><span class="muted">出價</span> <span class="price">${esc(w.offer||'可議')}</span>　<span class="muted">求購者</span> ${esc(w.name||'')}</div>
+        ${w.note?`<div class="wc3">${esc(w.note)}</div>`:''}
+        <div class="wc4">${mine?`<button class="btn sm" data-wroom="${esc(w.room||'')}">💬 我的聊天室</button>${w.status==='open'?`<button class="btn sm" data-wst="${esc(w.id)}:done">已買到 / 結束</button>`:`<button class="btn sm" data-wst="${esc(w.id)}:open">重新開放</button>`}<button class="btn sm danger" data-wdel="${esc(w.id)}">刪除</button>`:''}
+          ${admin&&!mine?`<button class="btn sm pri" data-wseller="${esc(w.room||'')}">💬 回覆求購者</button>${w.status==='open'?`<button class="btn sm" data-wst="${esc(w.id)}:done">結束</button>`:''}<button class="btn sm danger" data-wdel="${esc(w.id)}">刪除</button>`:''}</div>
+      </div>`; }).join('')
+    : `<div class="empty">${WF.f==='open'?'目前沒有求購。':'沒有符合的求購。'}</div>`;
+  $('#wList').querySelectorAll('[data-wroom]').forEach(b=>b.onclick=()=>{ if(b.dataset.wroom) buyerChatOpen(b.dataset.wroom); });
+  $('#wList').querySelectorAll('[data-wseller]').forEach(b=>b.onclick=()=>{ SC.room=b.dataset.wseller; location.hash='chat'; });
+  $('#wList').querySelectorAll('[data-wst]').forEach(b=>b.onclick=()=>{ const [id,st]=b.dataset.wst.split(':'); Chat.be.setWant(id, st); });
+  $('#wList').querySelectorAll('[data-wdel]').forEach(b=>b.onclick=async()=>{ if(await askConfirm('刪除這筆求購？（聊天室會保留）')) Chat.be.removeWant(b.dataset.wdel); });
+}
+$('#wNewBtn').onclick=()=>{ const me=ls.get('d2r_buyer',{}); if(!$('#wName').value) $('#wName').value=me.name||''; if(!$('#wContact').value) $('#wContact').value=me.contact||''; $('#wForm').style.display=''; $('#wItem').focus(); };
+$('#wCancel').onclick=()=>{ $('#wForm').style.display='none'; };
+attachNameSug($('#wItem'), ()=>{});
+$('#wSubmit').onclick=async()=>{
+  const item=$('#wItem').value.trim(), offer=$('#wOffer').value.trim(), name=$('#wName').value.trim(), contact=$('#wContact').value.trim(), note=$('#wNote').value.trim();
+  if(!item){ toast('請填寫想要的物品', true); $('#wItem').focus(); return; }
+  if(!name){ toast('請填寫您的名稱', true); $('#wName').focus(); return; }
+  const mineOpen=Chat.be.wants().filter(w=>w.uid===Chat.be.uid() && w.status==='open').length;
+  if(mineOpen>=10){ toast('你已經有 10 筆求購中，請先結束一些', true); return; }
+  ls.set('d2r_buyer', {...ls.get('d2r_buyer',{}), name, contact});
+  const btn=$('#wSubmit'); btn.disabled=true;
+  try{
+    const rid = await Chat.be.addWant({item:item.slice(0,60), offer:offer.slice(0,60), name:name.slice(0,40), note:note.slice(0,200)},
+      {listingId:'', item:{name:'求購：'+item.slice(0,50), base:'', quality:'normal', price:offer||'可議', lines:[]}, buyer:{name, time:'', contact}},
+      {kind:'want', text:`求購：${item}`.slice(0,200), data:{note:note.slice(0,200)}});
+    ['#wItem','#wOffer','#wNote'].forEach(k=>$(k).value=''); $('#wForm').style.display='none';
+    toast('已送出求購，賣家有貨會在聊天室通知你'); buyerChatOpen(rid);
+  }catch(e){ console.warn(e); toast('送出失敗：'+(e.message||e), true); }
+  btn.disabled=false;
+};
+
+/* ---------- 分享圖卡: the item drawn like the game tooltip + price, as a PNG ---------- */
+const itemLink = l => location.origin + location.pathname + '#item-' + encodeURIComponent(l.id);
+function cssColor(cls, fallback){ const e=document.createElement('span'); e.className=cls; e.style.display='none'; document.body.appendChild(e); const c=getComputedStyle(e).color; e.remove(); return c||fallback; }
+function wrapText(g, text, maxW){
+  const out=[]; let line='';
+  for(const ch of String(text)){ if(ch==='\n'){ out.push(line); line=''; continue; }
+    if(g.measureText(line+ch).width>maxW && line){ out.push(line); line=ch.trimStart(); } else line+=ch; }
+  if(line) out.push(line); return out.length?out:[''];
+}
+async function drawShareCard(l, opt){
+  const W=1080, P=64, FONT=getComputedStyle(document.body).fontFamily||'serif';
+  try{ await document.fonts.ready; }catch(e){}
+  let shot=null;
+  if(opt.shot && l.image){ shot=await new Promise(res=>{ const im=new Image(); im.crossOrigin='anonymous'; im.onload=()=>res(im); im.onerror=()=>res(null); im.src=imgSrc(l.image); }); }
+  const c=document.createElement('canvas'), g=c.getContext('2d');
+  const qc=cssColor('q-'+qualOf(l), '#c7b377'), stat=getComputedStyle(document.documentElement).getPropertyValue('--stat').trim()||'#8a8aff';
+  // lay out first (measure), then draw
+  const rows=[]; const add=(text, size, color, gap=10, weight='')=>{ g.font=`${weight} ${size}px ${FONT}`; for(const t of wrapText(g, text, W-P*2-40)) rows.push({t, size, color, weight}); rows[rows.length-1].gap=gap; };
+  add(l.name||'', 52, qc, 8, 'bold');
+  if(l.base && l.base!==l.name) add(l.base, 36, qc, 14);
+  if(l.reqLevel) add(`需要等級: ${l.reqLevel}`, 30, '#ddd', 6);
+  if(l.unid) add('未辨識', 32, '#e05050', 6);
+  for(const ln of (l.lines||[])) add(ln, 34, stat, 6);
+  if(+l.sockets>0) add(sockLine(l), 34, stat, 6);
+  if(l.eth) add('無形（無法修復）', 32, '#9a9a9a', 6);
+  const ttH = rows.reduce((h,r)=>h+r.size*1.25+(r.gap||0), 0) + 70;
+  const st=status(l), pp=st==='sold'&&l.finalPrice?l.finalPrice:l.price, priceTxt=fmtPzh(pp), worth=worthTag(pp)?fmtWorth(priceWorth(pp)):'';
+  g.font=`bold 54px ${FONT}`; const pLines=wrapText(g, priceTxt, W-P*2-60);
+  const priceH = 64 + pLines.length*66 + (worth?44:0) + 26;
+  const shotW = W-P*2, shotH = shot ? Math.min(900, Math.round(shot.naturalHeight*shotW/shot.naturalWidth)) : 0;
+  const H = 150 + ttH + 30 + priceH + (shot?shotH+40:0) + (opt.link?150:90);
+  c.width=W; c.height=H;
+  // background + frame
+  const bg=g.createLinearGradient(0,0,0,H); bg.addColorStop(0,'#1d150d'); bg.addColorStop(1,'#0b0806'); g.fillStyle=bg; g.fillRect(0,0,W,H);
+  g.strokeStyle='#c9a45c'; g.lineWidth=4; g.strokeRect(18,18,W-36,H-36); g.strokeStyle='#c9a45c55'; g.lineWidth=1.5; g.strokeRect(30,30,W-60,H-60);
+  // header
+  g.textAlign='center'; g.fillStyle='#e8c87e'; g.font=`bold 40px ${FONT}`; g.fillText(siteTitle(), W/2, 100);
+  g.fillStyle='#8d8273'; g.font=`26px ${FONT}`; g.fillText(st==='sold'?'— 已售出 —':isHeld(l)?'— 交易進行中 —':'— 出售中 —', W/2, 138);
+  // tooltip box
+  let y=170; g.fillStyle='#000000d0'; g.fillRect(P, y, W-P*2, ttH); g.strokeStyle='#3a3022'; g.lineWidth=2; g.strokeRect(P, y, W-P*2, ttH);
+  y+=40;
+  for(const r of rows){ g.font=`${r.weight} ${r.size}px ${FONT}`; g.fillStyle=r.color; y+=r.size; g.fillText(r.t, W/2, y); y+=r.size*0.25+(r.gap||0); }
+  y=170+ttH+30;
+  // price box
+  g.fillStyle='#2a1e0c'; g.fillRect(P, y, W-P*2, priceH); g.strokeStyle='#c9a45c'; g.lineWidth=3; g.strokeRect(P, y, W-P*2, priceH);
+  g.textAlign='left'; g.fillStyle='#e8c87e'; g.font=`28px ${FONT}`; g.fillText(st==='sold'?'成交價':'售價'+(l.negotiable&&st==='active'?'（可議價）':''), P+30, y+50);
+  g.fillStyle='#ffd77a'; g.font=`bold 54px ${FONT}`; let py=y+50;
+  for(const t of pLines){ py+=66; g.fillText(t, P+30, py); }
+  if(worth){ g.fillStyle='#8d8273'; g.font=`28px ${FONT}`; g.fillText(`符文價值 ${worth}`, P+30, py+44); }
+  y+=priceH+40;
+  if(shot){ g.drawImage(shot, 0, 0, shot.naturalWidth, Math.min(shot.naturalHeight, shotH*shot.naturalWidth/shotW), P, y, shotW, shotH); g.strokeStyle='#3a3022'; g.strokeRect(P, y, shotW, shotH); y+=shotH+40; }
+  // footer
+  g.textAlign='center'; g.fillStyle='#8d8273'; g.font=`26px ${FONT}`;
+  if(opt.link){ g.fillText('物品連結', W/2, y+6); g.fillStyle='#8ab4ff'; g.font=`28px ${FONT}`; const u=wrapText(g, itemLink(l), W-P*2); u.slice(0,2).forEach((t,i)=>g.fillText(t, W/2, y+46+i*34)); }
+  else { g.fillText(location.host||'', W/2, y+20); }
+  return c;
+}
+let shareL=null, shareBlob=null;
+async function showShare(l){
+  shareL=l; $('#shShot').checked=!!l.image; $('#shShot').disabled=!l.image; $('#shShot').parentNode.style.opacity=l.image?1:.5;
+  openOv('ovShare'); await refreshShare();
+}
+async function refreshShare(){
+  const l=shareL; if(!l) return;
+  $('#shImg').style.opacity=.4;
+  const c=await drawShareCard(l, {shot:$('#shShot').checked, link:$('#shLink').checked});
+  shareBlob = await new Promise(r=>c.toBlob(r,'image/png'));
+  $('#shImg').src=URL.createObjectURL(shareBlob); $('#shImg').style.opacity=1;
+  const f = new File([shareBlob], `${(l.name||'item').replace(/[\\/:*?"<>|]/g,'')}.png`, {type:'image/png'});
+  $('#shShare').style.display = navigator.canShare && navigator.canShare({files:[f]}) ? '' : 'none';
+  $('#shShare').onclick=()=>navigator.share({files:[f], title:l.name, text:`${l.name}　${fmtPzh(l.price)}\n${itemLink(l)}`}).catch(()=>{});
+  $('#shDl').onclick=()=>{ const a=document.createElement('a'); a.href=URL.createObjectURL(shareBlob); a.download=f.name; a.click(); };
+  $('#shCopy').onclick=async()=>{ try{ await navigator.clipboard.write([new ClipboardItem({'image/png':shareBlob})]); toast('已複製圖片，可以直接貼上'); }catch(e){ toast('這個瀏覽器不能複製圖片，請改用「下載圖片」', true); } };
+  $('#shCopyLink').onclick=()=>copy(itemLink(l), '已複製物品連結');
+}
+$('#shShot').onchange=$('#shLink').onchange=refreshShare;
+
 async function startChatRoom(l, name, time, contact, note){
   let id;
   try{ id = await Chat.be.create({
@@ -3133,8 +3441,10 @@ const FireChat = {
     this._msgSubs.clear(); this._msgs.clear(); this._mine.clear(); this._all.clear();
     this.user=u; this.isAdmin=false;
     const rooms = F.collection(this.db, 'rooms');
-    if(u) this._unsubs.push(F.onSnapshot(F.query(rooms, F.where('buyerUid','==',u.uid)),
-      s=>{ this._mine = new Map(s.docs.map(d=>[d.id, this.conv(d)])); this.changed(); }, e=>console.warn('chat (mine)', e)));
+    // my rooms = the ones I opened here + the ones I joined through a room link
+    if(u){ const a=new Map(), b=new Map(), merge=()=>{ this._mine=new Map([...a, ...b]); this.changed(); };
+      this._unsubs.push(F.onSnapshot(F.query(rooms, F.where('buyerUid','==',u.uid)), s=>{ a.clear(); s.docs.forEach(d=>a.set(d.id, this.conv(d))); merge(); }, e=>console.warn('chat (mine)', e)));
+      this._unsubs.push(F.onSnapshot(F.query(rooms, F.where('uids','array-contains',u.uid)), s=>{ b.clear(); s.docs.forEach(d=>b.set(d.id, this.conv(d))); merge(); }, e=>console.warn('chat (joined)', e))); }
     // the published site only knows a hash of the seller's e-mail, never the address itself
     this._adminCheck = (u && !u.isAnonymous && u.email && this.cfg.adminHash) ? sha256hex(u.email).then(h=>{
       if(this.user!==u || h!==this.cfg.adminHash) return;
@@ -3147,6 +3457,28 @@ const FireChat = {
   },
   uid(){ return this.user && this.user.uid; },
   rooms(all){ return [...(all?this._all:this._mine).values()].sort((a,b)=>b.updatedAt-a.updatedAt); },
+  async claim(id){
+    const F=this.F, u=await this.ensureUser(), ref=F.doc(this.db,'rooms',id);
+    const snap=await F.getDoc(ref); if(!snap.exists()) throw new Error('找不到這個聊天室，可能已被刪除');
+    const r=snap.data(); if(r.buyerUid!==u.uid && !(r.uids||[]).includes(u.uid)) await F.updateDoc(ref, {uids:F.arrayUnion(u.uid)});
+    return id;
+  },
+  // public 求購板 (wanted list): everyone can read
+  _wants:[],
+  watchWants(){ if(this._wUnsub) return; const F=this.F;
+    this._wUnsub=F.onSnapshot(F.query(F.collection(this.db,'wants'), F.orderBy('createdAt','desc'), F.limit(200)),
+      s=>{ this._wants=s.docs.map(d=>this.conv(d)); this.changed(); }, e=>console.warn('wants', e)); },
+  wants(){ this.watchWants(); return this._wants; },
+  async addWant(w, room, first){
+    const F=this.F, u=await this.ensureUser(), ts=F.serverTimestamp();
+    const rref=F.doc(F.collection(this.db,'rooms')), wref=F.doc(F.collection(this.db,'wants')), b=F.writeBatch(this.db);
+    b.set(rref, Object.assign({}, room, {buyerUid:u.uid, uids:[u.uid], wantId:wref.id, status:'open', createdAt:ts, updatedAt:ts, unreadSeller:1, unreadBuyer:0, last:String(first.text).slice(0,200), lastFrom:'buyer'}));
+    b.set(F.doc(F.collection(this.db,'rooms',rref.id,'msgs')), Object.assign({}, first, {from:'buyer', at:ts}));
+    b.set(wref, Object.assign({}, w, {uid:u.uid, status:'open', createdAt:ts, updatedAt:ts, room:rref.id}));
+    await b.commit(); return rref.id;
+  },
+  async setWant(id, st){ const F=this.F; try{ await F.updateDoc(F.doc(this.db,'wants',id), {status:st, updatedAt:F.serverTimestamp()}); }catch(e){ toast('更新失敗：'+(e.message||e), true); } },
+  async removeWant(id){ const F=this.F; try{ await F.deleteDoc(F.doc(this.db,'wants',id)); }catch(e){ toast('刪除失敗：'+(e.message||e), true); } },
   room(id){ return this._all.get(id) || this._mine.get(id) || null; },
   // messages are only streamed for the rooms someone is looking at (at most 4 at a time)
   msgs(id){
@@ -3163,7 +3495,7 @@ const FireChat = {
     const F=this.F, u=await this.ensureUser(), ts=F.serverTimestamp();
     const ref = F.doc(F.collection(this.db,'rooms'));
     const b = F.writeBatch(this.db);
-    b.set(ref, Object.assign({}, room, {buyerUid:u.uid, status:'open', createdAt:ts, updatedAt:ts, unreadSeller:1, unreadBuyer:0, last:String(first.text).slice(0,200), lastFrom:'buyer'}));
+    b.set(ref, Object.assign({}, room, {buyerUid:u.uid, uids:[u.uid], status:'open', createdAt:ts, updatedAt:ts, unreadSeller:1, unreadBuyer:0, last:String(first.text).slice(0,200), lastFrom:'buyer'}));
     b.set(F.doc(F.collection(this.db,'rooms',ref.id,'msgs')), Object.assign({}, first, {from:'buyer', at:ts}));
     await b.commit();
     return ref.id;
@@ -3225,18 +3557,28 @@ service cloud.firestore {
       return signedIn() && request.auth.token.email == '${String(email||'').toLowerCase().replace(/'/g,'')}'
         && request.auth.token.email_verified == true;
     }
+    // buyer of a room: the device that opened it, or one that joined through the room link
+    function member(d) { return signedIn() && (d.buyerUid == request.auth.uid || ('uids' in d && request.auth.uid in d.uids)); }
     match /rooms/{roomId} {
-      allow read: if isAdmin() || (signedIn() && resource.data.buyerUid == request.auth.uid);
+      // the room id is the secret in the room link: anyone holding it may open that one room
+      allow get: if isAdmin() || signedIn();
+      allow list: if isAdmin() || member(resource.data);
       allow create: if signedIn()
         && request.resource.data.buyerUid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['buyerUid','listingId','item','buyer','status','createdAt','updatedAt','unreadSeller','unreadBuyer','last','lastFrom'])
+        && request.resource.data.keys().hasOnly(['buyerUid','uids','wantId','listingId','item','buyer','status','createdAt','updatedAt','unreadSeller','unreadBuyer','last','lastFrom'])
+        && (!('uids' in request.resource.data) || request.resource.data.uids == [request.auth.uid])
         && request.resource.data.status == 'open'
         && request.resource.data.unreadSeller == 1 && request.resource.data.unreadBuyer == 0
         && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time
         && request.resource.data.listingId is string && request.resource.data.listingId.size() <= 40
         && request.resource.data.buyer.name is string && request.resource.data.buyer.name.size() <= 40
         && request.resource.data.last is string && request.resource.data.last.size() <= 200;
-      allow update: if isAdmin() || (signedIn() && resource.data.buyerUid == request.auth.uid
+      allow update: if isAdmin()
+        // joining through the room link: only adds yourself to uids
+        || (signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['uids'])
+            && request.resource.data.uids.toSet() == resource.data.get('uids', []).toSet().union([request.auth.uid].toSet())
+            && request.resource.data.uids.size() <= 10)
+        || (member(resource.data)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['unreadSeller','unreadBuyer','updatedAt','last','lastFrom'])
         && request.resource.data.unreadSeller <= resource.data.unreadSeller + 1
         && request.resource.data.unreadBuyer in [0, resource.data.unreadBuyer]
@@ -3245,16 +3587,34 @@ service cloud.firestore {
 
       match /msgs/{msgId} {
         function room() { return getAfter(/databases/$(database)/documents/rooms/$(roomId)).data; }
-        allow read: if isAdmin() || (signedIn() && get(/databases/$(database)/documents/rooms/$(roomId)).data.buyerUid == request.auth.uid);
+        allow read: if isAdmin() || member(get(/databases/$(database)/documents/rooms/$(roomId)).data);
         allow create: if request.resource.data.at == request.time
           && request.resource.data.keys().hasOnly(['from','text','at','kind','data'])
           && request.resource.data.text is string && request.resource.data.text.size() <= 1000
           && (!('data' in request.resource.data) || (request.resource.data.data.note is string && request.resource.data.data.note.size() <= 500))
           && ((isAdmin() && request.resource.data.from in ['seller','sys'])
-            || (signedIn() && room().buyerUid == request.auth.uid && room().status != 'closed'
+            || (member(room()) && room().status != 'closed'
                 && request.resource.data.from == 'buyer'));
         allow delete: if isAdmin();
       }
+    }
+    // 求購板: everyone can read; buyers post their own; buyer or seller can close / delete
+    match /wants/{wantId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasOnly(['uid','name','item','offer','note','status','createdAt','updatedAt','room'])
+        && request.resource.data.status == 'open'
+        && request.resource.data.createdAt == request.time && request.resource.data.updatedAt == request.time
+        && request.resource.data.item is string && request.resource.data.item.size() > 0 && request.resource.data.item.size() <= 60
+        && request.resource.data.offer is string && request.resource.data.offer.size() <= 60
+        && request.resource.data.name is string && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40
+        && request.resource.data.note is string && request.resource.data.note.size() <= 200
+        && request.resource.data.room is string && request.resource.data.room.size() <= 40;
+      allow update: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status','updatedAt'])
+        && request.resource.data.status in ['open','done']);
+      allow delete: if isAdmin() || (signedIn() && resource.data.uid == request.auth.uid);
     }
   }
 }`;
@@ -3307,6 +3667,8 @@ function renderAdmin(){
   if(typeof fireInfo==='function') fireInfo();
   if(document.activeElement!==$('#sSeller')) $('#sSeller').value = Store.seller || '';
   if(document.activeElement!==$('#sTitle')) $('#sTitle').value = Store.title || '';
+  if(document.activeElement!==$('#sContacts')) $('#sContacts').value = Store.contacts || '';
+  $('#sHomeOff').checked = !!Store.homeOff;
   if(document.activeElement!==$('#sSub')) $('#sSub').value = Store.subtitle || '';
   avatarPrev();
   renderStyleSettings(); renderRuneSettings();
@@ -3404,6 +3766,7 @@ $('#sKey').onchange=e=>{ SET.key=e.target.value.trim(); saveSet(); };
 $('#sModel').onchange=e=>{ SET.model=e.target.value.trim()||'claude-sonnet-5-5'; saveSet(); };
 $('#aExport').onclick = exportListings;
 $('#bRunes').onclick = showRunes;
+$('#bWants').onclick = ()=>{ location.hash='wants'; };
 $('#bAbout').onclick = showAbout;
 /* admin: rune worth + about text */
 function renderRuneSettings(){
@@ -3510,6 +3873,11 @@ $('#sAvatar').onchange = async e=>{
 $('#sAvatarDel').onclick = async()=>{
   const old=Store.sellerAvatar; Store.sellerAvatar='';
   try{ await Store.commit('Remove seller avatar'); if(old) Store.delImage(old); toast('已移除頭像'); avatarPrev(); render(); }catch(err){ toast('儲存失敗：'+(err.message||err), true); }
+};
+$('#sContactsSave').onclick = async()=>{
+  Store.contacts = $('#sContacts').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean).slice(0,12).join('\n').slice(0,1500);
+  Store.homeOff = $('#sHomeOff').checked;
+  try{ await Store.commit('Update home page'); toast('已儲存首頁設定'); render(); }catch(e){ toast('儲存失敗：'+(e.message||e), true); }
 };
 $('#sTitleSave').onclick = async()=>{
   Store.title = $('#sTitle').value.trim().slice(0,40); Store.subtitle = $('#sSub').value.trim().slice(0,60);
@@ -4468,6 +4836,7 @@ $('#shot').onchange=async e=>{
   }
 };
 onCatsChanged = ()=>render();
+
 /* ================= boot ================= */
 fromHash();
 Store.load();
