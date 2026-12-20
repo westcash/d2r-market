@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797785937881,
+ "updatedAt": 1797810175890,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -2059,15 +2059,50 @@
     "negotiable": false
    },
    "negotiable": false,
-   "qty": 1,
+   "qty": 0,
    "lot": false,
    "contact": "GoldenPika#3811",
    "note": "",
    "createdAt": 1795919012901,
-   "status": "active",
+   "status": "sold",
    "image": "images/mx17t739vscmy.jpg",
    "hold": null,
-   "updatedAt": 1797785003986
+   "updatedAt": 1797785003986,
+   "sales": [
+    {
+     "at": 1797810175821,
+     "price": {
+      "type": "rune",
+      "runes": [
+       {
+        "n": 31,
+        "qty": 1
+       },
+       {
+        "n": 28,
+        "qty": 1
+       }
+      ],
+      "negotiable": false
+     },
+     "n": 1
+    }
+   ],
+   "soldAt": 1797810175821,
+   "finalPrice": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 1
+     },
+     {
+      "n": 28,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   }
   },
   {
    "id": "mx17otb1ay3at",
