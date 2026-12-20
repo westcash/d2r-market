@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797784885248,
+ "updatedAt": 1797784950698,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -1373,7 +1373,7 @@
     "ring"
    ],
    "category": "ring",
-   "style": "ring5",
+   "style": "ring1",
    "quality": "rare",
    "name": "野獸轉迴",
    "base": "戒指",
@@ -1420,7 +1420,9 @@
    "note": "",
    "createdAt": 1795925072108,
    "status": "active",
-   "image": "images/mx1bf2ek096mq.jpg"
+   "image": "images/mx1bf2ek096mq.jpg",
+   "hold": null,
+   "updatedAt": 1797784950697
   },
   {
    "id": "mx19kkl52pwyt",
