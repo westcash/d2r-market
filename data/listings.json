@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797785327649,
+ "updatedAt": 1797785804374,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -91,6 +91,62 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mxw38z6an5gq1",
+   "categories": [
+    "charm"
+   ],
+   "category": "charm",
+   "style": "cg1",
+   "quality": "unique",
+   "name": "新生火焰裂隙",
+   "base": "特大咒符",
+   "lines": [
+    "+22% 打擊恢復",
+    "敵人火焰抗性 -10%",
+    "+11 生命",
+    "火焰抗性 -70%",
+    "魔法傷害降低 9",
+    "怪物金幣掉落量提高 28%",
+    "放在物品欄以獲得其加成效果",
+    "破除怪物的火焰免疫",
+    "敵人火焰抗性(-FB) -10%"
+   ],
+   "props": {
+    "fhr": 22,
+    "fireRes": 90,
+    "life": 11,
+    "gf": 28
+   },
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 75,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 1
+     }
+    ],
+    "negotiable": true
+   },
+   "negotiable": true,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1797785802514,
+   "status": "active",
+   "image": "images/mxw38z6an5gq1.jpg"
+  },
   {
    "id": "mxw2xp4rcxcsi",
    "categories": [
