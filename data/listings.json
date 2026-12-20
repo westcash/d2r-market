@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797782460086,
+ "updatedAt": 1797782530604,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -83,6 +83,58 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mxw1at6sdovf9",
+   "categories": [
+    "circlet"
+   ],
+   "category": "circlet",
+   "style": null,
+   "quality": "rare",
+   "name": "寶冠",
+   "base": "",
+   "lines": [
+    "+2 德魯伊技能等級",
+    "+20% 施法速度",
+    "附加 17 - 54 火焰傷害",
+    "+39 生命",
+    "+75 法力"
+   ],
+   "props": {
+    "classSkills": 2,
+    "fcr": 20,
+    "life": 39,
+    "mana": 75
+   },
+   "cls": "德魯伊",
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 67,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 24,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1797782528836,
+   "status": "active",
+   "image": "images/mxw1at6sdovf9.jpg"
+  },
   {
    "id": "mxw19age6iutj",
    "categories": [
