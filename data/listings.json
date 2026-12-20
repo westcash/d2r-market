@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797782530604,
+ "updatedAt": 1797782570645,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -83,6 +83,60 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mxw1bo5qty74s",
+   "categories": [
+    "circlet"
+   ],
+   "category": "circlet",
+   "style": null,
+   "quality": "rare",
+   "name": "頭環",
+   "base": "",
+   "lines": [
+    "+2 德魯伊技能等級",
+    "+20% 施法速度",
+    "+35 生命",
+    "+60 法力",
+    "所有抗性 +20",
+    "等級 6 心靈視野(52 / 52 次)"
+   ],
+   "props": {
+    "classSkills": 2,
+    "fcr": 20,
+    "life": 35,
+    "mana": 60,
+    "allRes": 20
+   },
+   "cls": "德魯伊",
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 67,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 28,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1797782568974,
+   "status": "active",
+   "image": "images/mxw1bo5qty74s.jpg"
+  },
   {
    "id": "mxw1at6sdovf9",
    "categories": [
