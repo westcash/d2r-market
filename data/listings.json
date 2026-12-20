@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797768271753,
+ "updatedAt": 1797772717748,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -111,6 +111,10 @@
      {
       "n": 31,
       "qty": 1
+     },
+     {
+      "n": 27,
+      "qty": 1
      }
     ],
     "negotiable": false
@@ -122,7 +126,9 @@
    "note": "",
    "createdAt": 1797768269924,
    "status": "active",
-   "image": "images/mxvst6xwq2phm.jpg"
+   "image": "images/mxvst6xwq2phm.jpg",
+   "hold": null,
+   "updatedAt": 1797772717746
   },
   {
    "id": "mxvsrhvlj7984",
