@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797782610916,
+ "updatedAt": 1797782933175,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -25,6 +25,10 @@
   {
    "id": "cmxw1990j",
    "label": "鞋子"
+  },
+  {
+   "id": "cmxw1j4ef",
+   "label": "手套"
   }
  ],
  "rangeFix": {},
@@ -83,6 +87,57 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mxw1jfqfq8os7",
+   "categories": [
+    "cmxw1j4ef"
+   ],
+   "category": "cmxw1j4ef",
+   "style": null,
+   "quality": "set",
+   "name": "赫拉森的掌控",
+   "base": "",
+   "lines": [
+    "+98 準確率",
+    "附加 140 - 270 火焰傷害",
+    "+10% 機率造成粉碎打擊",
+    "+15 敏捷",
+    "+40 生命"
+   ],
+   "props": {
+    "ar": 98,
+    "dex": 15,
+    "life": 40
+   },
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 48,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 24,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1797782931303,
+   "status": "active",
+   "image": "images/mxw1jfqfq8os7.jpg"
+  },
   {
    "id": "mxw1cj776m2ru",
    "categories": [
