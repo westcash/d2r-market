@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797784867070,
+ "updatedAt": 1797784885248,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -1116,7 +1116,7 @@
     "ring"
    ],
    "category": "ring",
-   "style": "ring1",
+   "style": "ring3",
    "quality": "rare",
    "name": "戒指",
    "base": "",
@@ -1167,7 +1167,9 @@
    "note": "",
    "createdAt": 1795926791153,
    "status": "active",
-   "image": "images/mx1cfwttljwal.jpg"
+   "image": "images/mx1cfwttljwal.jpg",
+   "hold": null,
+   "updatedAt": 1797784885246
   },
   {
    "id": "mx1cdp8k2bgde",
