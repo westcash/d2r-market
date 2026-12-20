@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797785278048,
+ "updatedAt": 1797785327649,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -94,7 +94,8 @@
   {
    "id": "mxw2xp4rcxcsi",
    "categories": [
-    "ring"
+    "ring",
+    "cmww9nm94"
    ],
    "category": "ring",
    "style": "ring1",
@@ -141,7 +142,9 @@
    "note": "",
    "createdAt": 1797785276283,
    "status": "active",
-   "image": "images/mxw2xp4rcxcsi.jpg"
+   "image": "images/mxw2xp4rcxcsi.jpg",
+   "hold": null,
+   "updatedAt": 1797785327518
   },
   {
    "id": "mxw1miwtvr4h2",
