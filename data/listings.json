@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797785128589,
+ "updatedAt": 1797785278048,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -91,6 +91,58 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mxw2xp4rcxcsi",
+   "categories": [
+    "ring"
+   ],
+   "category": "ring",
+   "style": "ring1",
+   "quality": "unique",
+   "name": "烏鴉之霜",
+   "base": "",
+   "lines": [
+    "+247 準確率",
+    "附加 15 - 45 冰寒傷害",
+    "+20 敏捷",
+    "+40 法力",
+    "冰寒吸收 +20%",
+    "無法凍結"
+   ],
+   "props": {
+    "ar": 247,
+    "dex": 20,
+    "mana": 40
+   },
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 45,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 27,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1797785276283,
+   "status": "active",
+   "image": "images/mxw2xp4rcxcsi.jpg"
+  },
   {
    "id": "mxw1miwtvr4h2",
    "categories": [
