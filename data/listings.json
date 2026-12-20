@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797785841395,
+ "updatedAt": 1797785873749,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -94,10 +94,11 @@
   {
    "id": "mxw38z6an5gq1",
    "categories": [
-    "cmxw1xzkh"
+    "cmxw1xzkh",
+    "charm"
    ],
    "category": "cmxw1xzkh",
-   "style": null,
+   "style": "cg1",
    "quality": "unique",
    "name": "新生火焰裂隙",
    "base": "特大咒符",
@@ -147,7 +148,7 @@
    "status": "active",
    "image": "images/mxw38z6an5gq1.jpg",
    "hold": null,
-   "updatedAt": 1797785841268
+   "updatedAt": 1797785873748
   },
   {
    "id": "mxw2xp4rcxcsi",
