@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797785003988,
+ "updatedAt": 1797785026686,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -2208,7 +2208,7 @@
     "cmww9nm94"
    ],
    "category": "ring",
-   "style": "ring5",
+   "style": "ring1",
    "quality": "unique",
    "name": "蛋白石脈",
    "base": "戒指",
@@ -2251,7 +2251,9 @@
    "note": "",
    "createdAt": 1795916912753,
    "status": "active",
-   "image": "images/mx16k6lt5t856.jpg"
+   "image": "images/mx16k6lt5t856.jpg",
+   "hold": null,
+   "updatedAt": 1797785026684
   },
   {
    "id": "mx16jfyfuvyzc",
