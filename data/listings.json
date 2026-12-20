@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797772717748,
+ "updatedAt": 1797781474162,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -79,6 +79,58 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mxw0o61t3usxn",
+   "categories": [
+    "cmww9nm94",
+    "cmx155a57"
+   ],
+   "category": "cmww9nm94",
+   "style": null,
+   "quality": "unique",
+   "name": "獅鷲之眼",
+   "base": "",
+   "lines": [
+    "+1 所有技能",
+    "+25% 施法速度",
+    "+13% 閃電技能傷害",
+    "敵人電擊抗性 -20%",
+    "+160 防禦"
+   ],
+   "props": {
+    "allSkills": 1,
+    "fcr": 25,
+    "lightRes": 20
+   },
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 76,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1797781472417,
+   "status": "active",
+   "image": "images/mxw0o61t3usxn.jpg"
+  },
   {
    "id": "mxvst6xwq2phm",
    "categories": [
