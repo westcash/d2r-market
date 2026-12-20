@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797785873749,
+ "updatedAt": 1797785937881,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -569,7 +569,8 @@
   {
    "id": "mxw0yxodstorx",
    "categories": [
-    "cmww9nm94"
+    "cmww9nm94",
+    "cmxw1990j"
    ],
    "category": "cmww9nm94",
    "style": null,
@@ -583,7 +584,8 @@
     "+41 防禦",
     "+11 敏捷",
     "+15 能量",
-    "+1 惡魔技能(只限術士)"
+    "+1 惡魔技能(只限術士)",
+    "+1 標槍與長矛技能"
    ],
    "props": {
     "treeSkills": 2,
@@ -619,7 +621,9 @@
    "note": "",
    "createdAt": 1797781974781,
    "status": "active",
-   "image": "images/mxw0yxodstorx.jpg"
+   "image": "images/mxw0yxodstorx.jpg",
+   "hold": null,
+   "updatedAt": 1797785937880
   },
   {
    "id": "mxw0qs93rhm2m",
