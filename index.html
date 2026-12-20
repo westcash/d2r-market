@@ -470,6 +470,15 @@ img.cav{border-color:var(--gold)}
 .shprev{background:#000;border:1px solid var(--line);border-radius:4px;max-height:62vh;overflow:auto;text-align:center}
 .shprev img{max-width:100%;display:block;margin:0 auto;transition:opacity .2s}
 @media (max-width:700px){.wlist{grid-template-columns:1fr}.wants-h{flex-wrap:wrap}}
+/* tabs: single row, scroll sideways when crowded */
+.tabwrap{position:relative}
+.tabs{overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;white-space:nowrap}
+.tabarr{display:none;position:absolute;top:0;bottom:1px;width:34px;border:0;z-index:3;cursor:pointer;color:var(--gold2);font-size:26px;line-height:1;padding:0}
+.tabarr.l{left:0;background:linear-gradient(90deg,var(--bg) 55%,transparent)}.tabarr.r{right:0;background:linear-gradient(270deg,var(--bg) 55%,transparent)}
+.tabwrap.over .tabarr{display:block}.tabwrap.over.at-l .tabarr.l,.tabwrap.over.at-r .tabarr.r{display:none}
+.tabarr:hover{color:#fff}
+@media (min-width:821px){.tab{padding:10px 16px}}
 </style>
 </head>
 <body>
@@ -482,7 +491,7 @@ img.cav{border-color:var(--gold)}
       <span class="nav" id="infoBtns"><button class="btn" id="bWants" style="display:none">📥 站長收購</button><button class="btn" id="bRunes">💎 符文價值參考</button><button class="btn" id="bAbout">ℹ 網站說明</button></span>
       <span class="nav" id="navBtns"></span>
     </div>
-    <nav class="tabs" id="tabs"></nav>
+    <div class="tabwrap" id="tabWrap"><button class="tabarr l" id="tabL" aria-label="往左">‹</button><nav class="tabs" id="tabs"></nav><button class="tabarr r" id="tabR" aria-label="往右">›</button></div>
   </div>
 </header>
 <div class="wrap">
@@ -2353,7 +2362,19 @@ function renderTabs(){
   // only categories that have something on sale (plus 全部 and the one you are looking at)
   const has = new Set(Store.listings.filter(l=>status(l)==='active'&&canSee(l)).flatMap(lcats));
   $('#tabs').innerHTML = getCats().filter(c=>c.id==='all' || has.has(c.id) || (view==='shop' && F.cat===c.id)).map(c=>`<button class="tab ${view==='shop'&&F.cat===c.id?'on':''}" data-cat="${c.id}">${c.icon||''}${c.label}<span class="n">${n[c.id]||0}</span></button>`).join('');
+  requestAnimationFrame(()=>{ const on=$('#tabs .tab.on'); if(on){ const t=$('#tabs'), a=on.offsetLeft-t.offsetLeft, b=a+on.offsetWidth; if(a<t.scrollLeft) t.scrollLeft=a-30; else if(b>t.scrollLeft+t.clientWidth) t.scrollLeft=b-t.clientWidth+30; } tabArrows(); });
 }
+// one row of tabs; when they don't fit, scroll sideways (arrows / wheel / swipe) instead of squeezing names onto two lines
+function tabArrows(){
+  const t=$('#tabs'), w=$('#tabWrap'), over=t.scrollWidth>t.clientWidth+2;
+  w.classList.toggle('over', over);
+  w.classList.toggle('at-l', t.scrollLeft<=2); w.classList.toggle('at-r', t.scrollLeft+t.clientWidth>=t.scrollWidth-2);
+}
+$('#tabs').addEventListener('scroll', tabArrows, {passive:true});
+window.addEventListener('resize', tabArrows);
+$('#tabs').addEventListener('wheel', e=>{ const t=$('#tabs'); if(t.scrollWidth<=t.clientWidth || Math.abs(e.deltaX)>Math.abs(e.deltaY)) return; e.preventDefault(); t.scrollLeft+=e.deltaY; }, {passive:false});
+$('#tabL').onclick=()=>$('#tabs').scrollBy({left:-$('#tabs').clientWidth*0.7, behavior:'smooth'});
+$('#tabR').onclick=()=>$('#tabs').scrollBy({left:$('#tabs').clientWidth*0.7, behavior:'smooth'});
 function renderGrid(){
   const list = sortList(applyFilters(Store.listings));
   $('#count').textContent = `${list.length} 件`;
@@ -2481,7 +2502,7 @@ function fromHash(){
   $('#viewShop').style.display = view==='shop'?'':'none';
   $('#viewHome').style.display = view==='home'?'':'none';
   $('#viewWants').style.display = view==='wants'?'':'none';
-  $('#tabs').style.display = (view==='home'||view==='wants')?'none':'';
+  $('#tabWrap').style.display = (view==='home'||view==='wants')?'none':'';
   $('#viewAdmin').style.display = view==='admin'?'':'none';
   $('#viewCapture').style.display = view==='capture'?'':'none';
   $('#viewChats').style.display = view==='chat'?'':'none';
