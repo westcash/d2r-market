@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797781596297,
+ "updatedAt": 1797781976610,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -79,6 +79,61 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mxw0yxodstorx",
+   "categories": [
+    "cmww9nm94"
+   ],
+   "category": "cmww9nm94",
+   "style": null,
+   "quality": "unique",
+   "name": "怨靈步伐",
+   "base": "",
+   "lines": [
+    "+1 惡魔技能(只限術士)",
+    "+30% 跑步 / 行走速度",
+    "+20% 打擊恢復",
+    "+41 防禦",
+    "+11 敏捷",
+    "+15 能量",
+    "+1 惡魔技能(只限術士)"
+   ],
+   "props": {
+    "treeSkills": 2,
+    "frw": 30,
+    "fhr": 20,
+    "dex": 11,
+    "ene": 15
+   },
+   "cls": "術士",
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 67,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 23,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1797781974781,
+   "status": "active",
+   "image": "images/mxw0yxodstorx.jpg"
+  },
   {
    "id": "mxw0qs93rhm2m",
    "categories": [
