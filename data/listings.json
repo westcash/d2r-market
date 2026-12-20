@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797782933175,
+ "updatedAt": 1797783077199,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -87,6 +87,58 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mxw1miwtvr4h2",
+   "categories": [
+    "cmxw1j4ef"
+   ],
+   "category": "cmxw1j4ef",
+   "style": null,
+   "quality": "rare",
+   "name": "護臂",
+   "base": "",
+   "lines": [
+    "+2 標槍與長矛技能",
+    "攻擊速度 +20%",
+    "+12 準確率",
+    "擊中竊取 3% 法力",
+    "+71% 防禦強化",
+    "尋獲魔法物品機率提高 16%"
+   ],
+   "props": {
+    "ias": 20,
+    "ar": 12,
+    "mf": 16
+   },
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 51,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 26,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1797783075389,
+   "status": "active",
+   "image": "images/mxw1miwtvr4h2.jpg"
+  },
   {
    "id": "mxw1jfqfq8os7",
    "categories": [
