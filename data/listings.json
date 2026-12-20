@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797784788330,
+ "updatedAt": 1797784843350,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -941,7 +941,7 @@
     "ring"
    ],
    "category": "ring",
-   "style": "ring5",
+   "style": "ring1",
    "quality": "rare",
    "name": "蛇魔旋迴",
    "base": "戒指",
@@ -991,7 +991,7 @@
    "status": "active",
    "image": "images/mx4tz16robpd2.jpg",
    "hold": null,
-   "updatedAt": 1796137657705
+   "updatedAt": 1797784843349
   },
   {
    "id": "mx4tub1zo08sr",
