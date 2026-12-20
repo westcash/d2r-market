@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797782570645,
+ "updatedAt": 1797782610916,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -83,6 +83,59 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mxw1cj776m2ru",
+   "categories": [
+    "circlet"
+   ],
+   "category": "circlet",
+   "style": null,
+   "quality": "rare",
+   "name": "頭環",
+   "base": "",
+   "lines": [
+    "+2 德魯伊技能等級",
+    "+20% 施法速度",
+    "+115 準確率",
+    "+27 力量",
+    "+39 生命"
+   ],
+   "props": {
+    "classSkills": 2,
+    "fcr": 20,
+    "ar": 115,
+    "str": 27,
+    "life": 39
+   },
+   "cls": "德魯伊",
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 67,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 24,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1797782609203,
+   "status": "active",
+   "image": "images/mxw1cj776m2ru.jpg"
+  },
   {
    "id": "mxw1bo5qty74s",
    "categories": [
