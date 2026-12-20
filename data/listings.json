@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797785106230,
+ "updatedAt": 1797785128589,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -2724,7 +2724,7 @@
     "cmww9nm94"
    ],
    "category": "ring",
-   "style": "ring4",
+   "style": "ring5",
    "quality": "unique",
    "name": "蛋白石脈",
    "base": "",
@@ -2764,7 +2764,12 @@
    "createdAt": 1795620613204,
    "status": "active",
    "image": "images/mwwa5ges8t7o4.jpg",
-   "updatedAt": 1795620786062
+   "updatedAt": 1797785128588,
+   "sockets": 0,
+   "unid": false,
+   "qty": 1,
+   "lot": false,
+   "hold": null
   },
   {
    "id": "mwwa41gig1ib5",
