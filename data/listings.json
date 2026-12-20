@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797781976610,
+ "updatedAt": 1797782138698,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -79,6 +79,53 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mxw12f1sjix9g",
+   "categories": [
+    "charm"
+   ],
+   "category": "charm",
+   "style": null,
+   "quality": "normal",
+   "name": "火傷生命 小型咒符",
+   "base": "",
+   "lines": [
+    "+29 火焰傷害最大值",
+    "+13 火焰傷害最小值",
+    "+19 生命"
+   ],
+   "props": {
+    "life": 19
+   },
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 81,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1797782137264,
+   "status": "active",
+   "image": "images/mxw12f1sjix9g.jpg"
+  },
   {
    "id": "mxw0yxodstorx",
    "categories": [
