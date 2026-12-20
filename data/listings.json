@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797782138698,
+ "updatedAt": 1797782177500,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -1798,7 +1798,7 @@
     "type": "rune",
     "runes": [
      {
-      "n": 26,
+      "n": 24,
       "qty": 1
      }
     ],
@@ -1812,7 +1812,8 @@
    "createdAt": 1795918443939,
    "status": "active",
    "image": null,
-   "updatedAt": 1795918578573
+   "updatedAt": 1797782177499,
+   "hold": null
   },
   {
    "id": "mx173v3q1bmae",
