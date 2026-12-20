@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797783077199,
+ "updatedAt": 1797783615957,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -29,6 +29,10 @@
   {
    "id": "cmxw1j4ef",
    "label": "手套"
+  },
+  {
+   "id": "cmxw1xzkh",
+   "label": "破免"
   }
  ],
  "rangeFix": {},
@@ -662,9 +666,9 @@
   {
    "id": "mxvst6xwq2phm",
    "categories": [
-    "charm"
+    "cmxw1xzkh"
    ],
-   "category": "charm",
+   "category": "cmxw1xzkh",
    "style": null,
    "quality": "unique",
    "name": "潛伏分筋裂骨",
@@ -708,7 +712,7 @@
    "status": "active",
    "image": "images/mxvst6xwq2phm.jpg",
    "hold": null,
-   "updatedAt": 1797772717746
+   "updatedAt": 1797783615955
   },
   {
    "id": "mxvsrhvlj7984",
