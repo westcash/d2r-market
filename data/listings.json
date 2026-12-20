@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797768192622,
+ "updatedAt": 1797768271753,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -79,6 +79,51 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mxvst6xwq2phm",
+   "categories": [
+    "charm"
+   ],
+   "category": "charm",
+   "style": null,
+   "quality": "unique",
+   "name": "潛伏分筋裂骨",
+   "base": "特大咒符",
+   "lines": [
+    "放在物品欄以獲得其加成效果",
+    "破除怪物的物理免疫",
+    "受到的物理傷害提高 13%"
+   ],
+   "props": {},
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 75,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 31,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1797768269924,
+   "status": "active",
+   "image": "images/mxvst6xwq2phm.jpg"
+  },
   {
    "id": "mxvsrhvlj7984",
    "categories": [
