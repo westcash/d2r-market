@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1797782177500,
+ "updatedAt": 1797782460086,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -21,6 +21,10 @@
   {
    "id": "cmx17gn7d",
    "label": "其它"
+  },
+  {
+   "id": "cmxw1990j",
+   "label": "鞋子"
   }
  ],
  "rangeFix": {},
@@ -79,6 +83,58 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "mxw19age6iutj",
+   "categories": [
+    "cmxw1990j"
+   ],
+   "category": "cmxw1990j",
+   "style": null,
+   "quality": "set",
+   "name": "赫拉森的傳承",
+   "base": "",
+   "lines": [
+    "+30% 跑步 / 行走速度",
+    "+15 力量",
+    "+11 敏捷",
+    "無法凍結",
+    "魔法抗性 +29%",
+    "需求 -30%"
+   ],
+   "props": {
+    "frw": 30,
+    "str": 15,
+    "dex": 11
+   },
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 67,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 23,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1797782457902,
+   "status": "active",
+   "image": "images/mxw19age6iutj.jpg"
+  },
   {
    "id": "mxw12f1sjix9g",
    "categories": [
