@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798193480789,
+ "updatedAt": 1798193523702,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -113,15 +113,16 @@
    "name": "怨靈步伐",
    "base": "",
    "lines": [
-    "+1 至邪異轟擊 (只限術士)",
+    "+1 邪異技能(只限術士)",
     "+30% 跑步 / 行走速度",
     "+20% 打擊恢復",
     "+47 防禦",
     "+12 敏捷",
-    "+15 能量"
+    "+15 能量",
+    "+1 標槍與長矛技能"
    ],
    "props": {
-    "oneSkill": 1,
+    "treeSkills": 1,
     "frw": 30,
     "fhr": 20,
     "dex": 12,
@@ -154,7 +155,9 @@
    "note": "",
    "createdAt": 1798193354060,
    "status": "active",
-   "image": "images/my2tw7ykthu8m.jpg"
+   "image": "images/my2tw7ykthu8m.jpg",
+   "hold": null,
+   "updatedAt": 1798193523700
   },
   {
    "id": "my2tqnxasm5lw",
