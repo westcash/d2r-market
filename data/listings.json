@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798193153354,
+ "updatedAt": 1798193168597,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -200,16 +200,18 @@
       "qty": 1
      }
     ],
-    "negotiable": true
+    "negotiable": false
    },
-   "negotiable": true,
+   "negotiable": false,
    "qty": 1,
    "lot": false,
    "contact": "GoldenPika#3811",
    "note": "",
    "createdAt": 1798193053312,
    "status": "active",
-   "image": "images/my2tprwgg4145.jpg"
+   "image": "images/my2tprwgg4145.jpg",
+   "hold": null,
+   "updatedAt": 1798193168440
   },
   {
    "id": "my2seg3adjj1y",
