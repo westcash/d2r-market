@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798193061532,
+ "updatedAt": 1798193096505,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -101,6 +101,61 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "my2tqnxasm5lw",
+   "categories": [
+    "cmww9nm94",
+    "cmx155a57"
+   ],
+   "category": "cmww9nm94",
+   "style": null,
+   "quality": "unique",
+   "name": "地獄刑長的意志",
+   "base": "死亡面具",
+   "lines": [
+    "+1 所有技能",
+    "攻擊速度 +20%",
+    "+20% 施法速度",
+    "敵人魔法抗性 -8%",
+    "敵人火焰抗性 -6%",
+    "+5 擊殺法力恢復",
+    "+209% 防禦強化"
+   ],
+   "props": {
+    "allSkills": 1,
+    "ias": 20,
+    "fcr": 20,
+    "fireRes": 6
+   },
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 50,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 24,
+      "qty": 1
+     }
+    ],
+    "negotiable": true
+   },
+   "negotiable": true,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1798193094814,
+   "status": "active",
+   "image": "images/my2tqnxasm5lw.jpg"
+  },
   {
    "id": "my2tpvq277mpz",
    "categories": [
