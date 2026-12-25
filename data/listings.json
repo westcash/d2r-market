@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798190149080,
+ "updatedAt": 1798190608409,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -91,6 +91,60 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "my2s9bzjskzjw",
+   "categories": [
+    "cmww9nm94"
+   ],
+   "category": "cmww9nm94",
+   "style": null,
+   "quality": "unique",
+   "name": "曼宋的教誨",
+   "base": "",
+   "lines": [
+    "+5 所有技能",
+    "+30% 施法速度",
+    "法力恢復 10%",
+    "敵人冰寒抗性 -13%",
+    "敵人電擊抗性 -15%",
+    "敵人火焰抗性 -11%"
+   ],
+   "props": {
+    "allSkills": 5,
+    "fcr": 30,
+    "coldRes": 13,
+    "lightRes": 15,
+    "fireRes": 11
+   },
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": 82,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 28,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   },
+   "negotiable": false,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1798190606575,
+   "status": "active",
+   "image": "images/my2s9bzjskzjw.jpg"
+  },
   {
    "id": "mxw38z6an5gq1",
    "categories": [
