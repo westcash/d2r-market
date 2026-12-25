@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798191011323,
+ "updatedAt": 1798191212747,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -86,7 +86,17 @@
  "title": "",
  "subtitle": "",
  "contacts": "",
- "buys": [],
+ "buys": [
+  {
+   "id": "bmy2smbpnapnl2",
+   "status": "open",
+   "createdAt": 1798191212747,
+   "item": "20 毒珠 + (精力上限10~15)",
+   "offer": "24F",
+   "qty": 0,
+   "note": "顏色不限 無等級需求"
+  }
+ ],
  "homeOff": false,
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
