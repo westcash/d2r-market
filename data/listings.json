@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798190846777,
+ "updatedAt": 1798191011323,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -2132,9 +2132,9 @@
       "qty": 4
      }
     ],
-    "negotiable": false
+    "negotiable": true
    },
-   "negotiable": false,
+   "negotiable": true,
    "qty": 1,
    "lot": false,
    "contact": "GoldenPika#3811",
@@ -2142,7 +2142,8 @@
    "createdAt": 1795919096587,
    "status": "active",
    "image": "images/mx17uznvhijd6.jpg",
-   "updatedAt": 1795919153620
+   "updatedAt": 1798191011322,
+   "hold": null
   },
   {
    "id": "mx17toreylqpl",
