@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798193055504,
+ "updatedAt": 1798193061532,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -101,6 +101,51 @@
  "seller": "Golden Pika(站長)",
  "sellerAvatar": "images/avatar-mwzmyxl9.jpg",
  "listings": [
+  {
+   "id": "my2tpvq277mpz",
+   "categories": [
+    "cmww9nm94",
+    "cmx155a57"
+   ],
+   "category": "cmww9nm94",
+   "style": null,
+   "quality": "magic",
+   "name": "AA",
+   "base": "",
+   "lines": [
+    "信訪和",
+    "AASA"
+   ],
+   "props": {},
+   "cls": null,
+   "sockets": 0,
+   "unid": false,
+   "reqLevel": null,
+   "ilvl": null,
+   "eth": false,
+   "ladder": "nonladder",
+   "hc": "sc",
+   "platform": "PC",
+   "region": "Asia",
+   "price": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 24,
+      "qty": 1
+     }
+    ],
+    "negotiable": true
+   },
+   "negotiable": true,
+   "qty": 1,
+   "lot": false,
+   "contact": "GoldenPika#3811",
+   "note": "",
+   "createdAt": 1798193058266,
+   "status": "active",
+   "image": "images/my2tpvq277mpz.jpg"
+  },
   {
    "id": "my2tprwgg4145",
    "categories": [
