@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798473204318,
+ "updatedAt": 1798673127985,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -118,8 +118,7 @@
     "+20% 打擊恢復",
     "+47 防禦",
     "+12 敏捷",
-    "+15 能量",
-    "+1 標槍與長矛技能"
+    "+15 能量"
    ],
    "props": {
     "treeSkills": 1,
@@ -157,7 +156,7 @@
    "status": "active",
    "image": "images/my2tw7ykthu8m.jpg",
    "hold": null,
-   "updatedAt": 1798193523700
+   "updatedAt": 1798673127983
   },
   {
    "id": "my2tqnxasm5lw",
