@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updatedAt": 1798849995626,
+ "updatedAt": 1798891008976,
  "categories": [
   {
    "id": "cmww9nm94",
@@ -1095,13 +1095,41 @@
     "negotiable": false
    },
    "negotiable": false,
-   "qty": 1,
+   "qty": 0,
    "lot": false,
    "contact": "GoldenPika#3811",
    "note": "",
    "createdAt": 1797781594503,
-   "status": "active",
-   "image": "images/mxw0qs93rhm2m.jpg"
+   "status": "sold",
+   "image": "images/mxw0qs93rhm2m.jpg",
+   "sales": [
+    {
+     "at": 1798891008908,
+     "price": {
+      "type": "rune",
+      "runes": [
+       {
+        "n": 24,
+        "qty": 1
+       }
+      ],
+      "negotiable": false
+     },
+     "n": 1
+    }
+   ],
+   "hold": null,
+   "soldAt": 1798891008908,
+   "finalPrice": {
+    "type": "rune",
+    "runes": [
+     {
+      "n": 24,
+      "qty": 1
+     }
+    ],
+    "negotiable": false
+   }
   },
   {
    "id": "mxw0q2a7xp2ly",
